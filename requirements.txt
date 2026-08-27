@@ -1,0 +1,9 @@
+google-genai>=2.19.0
+pydantic>=2.7.0
+pydantic-settings>=2.2.0
+pyyaml>=6.0.1
+python-dotenv>=1.0.1
+rich>=13.7.0
+tqdm>=4.66.0
+regex>=2024.5.15
+python-dateutil>=2.9.0
