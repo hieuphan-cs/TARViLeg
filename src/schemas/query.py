@@ -25,6 +25,8 @@ class TemporalConstraint(BaseModel):
     target_date: Optional[date] = Field(default=None, description="Ngày cụ thể (e.g. 2020-07-01)")
     start_date: Optional[date] = Field(default=None, description="Mốc bắt đầu của khoảng thời gian")
     end_date: Optional[date] = Field(default=None, description="Mốc kết thúc của khoảng thời gian")
+    comparison_years: List[int] = Field(default_factory=list, description="Danh sách các năm được so sánh đối chiếu")
+    is_relative: bool = Field(default=False, description="Được suy luận từ mốc thời gian tương đối (ví dụ: cách đây 3 năm)")
     raw_temporal_expressions: List[str] = Field(default_factory=list, description="Các từ ngữ thời gian phát hiện trong câu")
 
 

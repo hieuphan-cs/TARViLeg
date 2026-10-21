@@ -171,13 +171,24 @@ def main():
     parser.add_argument("--rebuild", action="store_true", help="Bắt buộc build lại chỉ mục BM25")
     parser.add_argument("--benchmark", "-b", type=str, help="Đường dẫn file benchmark queries để đánh giá")
     parser.add_argument("--no_gen", action="store_true", help="Chỉ truy xuất, không gọi LLM sinh câu trả lời")
+    parser.add_argument(
+        "--method", "-m",
+        type=str,
+        default="pit_temporal",
+        choices=["pit_temporal", "hybrid", "dense", "hard_filter", "sparse", "temporal"],
+        help="Phương pháp retrieval: pit_temporal (mặc định), hybrid, dense, hard_filter, sparse, temporal"
+    )
 
     args = parser.parse_args()
 
     # Initialize Pipeline
     data_path = args.data or settings.data.raw_data_path
     pipeline = RetrievalPipeline(config=settings)
-    pipeline.initialize_from_data(data_path=data_path, force_rebuild=args.rebuild)
+    pipeline.initialize_from_data(
+        data_path=data_path,
+        force_rebuild=args.rebuild,
+        retriever_type=args.method
+    )
 
     # Initialize Generator
     generator = None if args.no_gen else GemmaLegalGenerator(config=settings)

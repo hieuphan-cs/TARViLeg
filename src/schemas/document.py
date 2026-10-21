@@ -45,8 +45,12 @@ class LegalMetadata(BaseModel):
     effect_date: Optional[str] = Field(default=None, description="Ngày có hiệu lực")
     expire_date: Optional[str] = Field(default=None, description="Ngày hết hiệu lực (nếu có)")
     effect_status_name: Optional[str] = Field(default=None, description="Còn hiệu lực, Hết hiệu lực, Hết hiệu lực một phần...")
+    # Lineage & Relationships
     amended_by: Optional[List[str]] = Field(default=None, description="Danh sách văn bản sửa đổi, bổ sung")
     replaced_by: Optional[str] = Field(default=None, description="Văn bản thay thế")
+    replaces_chunk_id: Optional[str] = Field(default=None, description="ID của điều luật/chunk mà điều này thay thế")
+    superseded_by_chunk_id: Optional[str] = Field(default=None, description="ID của điều luật/chunk thay thế điều này")
+    guided_statute: Optional[str] = Field(default=None, description="Số hiệu luật mà văn bản dưới luật này hướng dẫn")
 
     class Config:
         extra = "allow"

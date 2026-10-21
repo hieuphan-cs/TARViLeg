@@ -1,13 +1,14 @@
 """
-High-performance BM25 / BM25+ Inverted Index Engine with Disk Persistence.
+Sparse Lexical Indexing Module powered by rank-bm25.
+Utilizes the standard rank_bm25 library (BM25Plus / BM25Okapi) with Vietnamese Legal Tokenization.
 """
 
-import heapq
-import math
 import pickle
-from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Dict, List, Optional, Set, Tuple, Union
+from typing import Any, Dict, List, Optional, Tuple, Union
+
+import numpy as np
+from rank_bm25 import BM25Okapi, BM25Plus
 
 from src.core.exceptions import IndexingError, IndexNotFoundError
 from src.core.logger import logger
@@ -18,7 +19,8 @@ from src.schemas.document import LegalChunk
 
 class BM25Index(BaseIndex):
     """
-    Production-grade BM25+ / Okapi BM25 Index with full persistence support.
+    Standard BM25+ / Okapi BM25 Index powered by rank-bm25 library.
+    Provides fast, vectorized lexical retrieval with persistence support.
     """
 
     def __init__(
@@ -35,105 +37,80 @@ class BM25Index(BaseIndex):
         self.algorithm = algorithm.lower()
         self.tokenizer = tokenizer or default_tokenizer
 
-        # Index State
+        # Model & State
+        self.model: Optional[Union[BM25Plus, BM25Okapi]] = None
         self.num_documents: int = 0
-        self.avg_doc_length: float = 0.0
-        self.doc_lengths: List[int] = []
         self.doc_ids: List[Union[str, int]] = []
-        self.postings: Dict[str, List[Tuple[int, int]]] = defaultdict(list)
-        self.idf: Dict[str, float] = {}
         self.is_built: bool = False
 
-    def build(self, documents: List[LegalChunk]) -> None:
-        """
-        Build the inverted index from a list of LegalChunk objects.
-        """
-        logger.info(f"Building BM25 Index ({self.algorithm}) for [cyan]{len(documents):,}[/cyan] documents...")
-        self.num_documents = len(documents)
-        self.doc_lengths = []
-        self.doc_ids = []
-        self.postings = defaultdict(list)
-        self.idf = {}
+    @property
+    def avg_doc_length(self) -> float:
+        return float(self.model.avgdl) if self.model else 0.0
 
-        total_tokens = 0
+    @property
+    def doc_lengths(self) -> List[int]:
+        return list(self.model.doc_len) if self.model else []
+
+    @property
+    def idf(self) -> Dict[str, float]:
+        return dict(self.model.idf) if self.model else {}
+
+    @property
+    def postings(self) -> Dict[str, Any]:
+        """Vocabulary representation compatible with legacy code and monitoring."""
+        if self.model and hasattr(self.model, "idf"):
+            return self.model.idf
+        return {}
+
+    def build(self, documents: List[LegalChunk]) -> None:
+        """Build BM25 index using rank_bm25 library."""
+        logger.info(f"Building BM25 Index ({self.algorithm}) using rank_bm25 for {len(documents):,} documents...")
+        self.num_documents = len(documents)
+        self.doc_ids = []
+        corpus_tokens: List[List[str]] = []
 
         for doc_index, chunk in enumerate(documents):
-            # Prioritize retrieval_text over raw text
             text_to_index = chunk.retrieval_text or chunk.text
             tokens = self.tokenizer.tokenize(text_to_index)
-            term_counts = Counter(tokens)
-            doc_len = len(tokens)
-
-            self.doc_lengths.append(doc_len)
+            corpus_tokens.append(tokens)
             self.doc_ids.append(chunk.chunk_id if chunk.chunk_id is not None else doc_index)
-            total_tokens += doc_len
 
-            for term, count in term_counts.items():
-                self.postings[term].append((doc_index, count))
-
-        if self.num_documents > 0:
-            self.avg_doc_length = total_tokens / self.num_documents
-
-        # Precompute Lucene/Robertson-Jones IDF for all vocabulary terms
-        for term, posting_list in self.postings.items():
-            doc_freq = len(posting_list)
-            # Standard Robertson-Spärck Jones IDF with smoothing
-            self.idf[term] = math.log(
-                1.0 + (self.num_documents - doc_freq + 0.5) / (doc_freq + 0.5)
-            )
+        if self.algorithm == "bm25+":
+            self.model = BM25Plus(corpus_tokens, k1=self.k1, b=self.b, delta=self.delta)
+        else:
+            self.model = BM25Okapi(corpus_tokens, k1=self.k1, b=self.b)
 
         self.is_built = True
         logger.info(
-            f"BM25 Index ready. Vocabulary size: [green]{len(self.postings):,}[/green] terms, "
-            f"Avg doc length: [yellow]{self.avg_doc_length:.1f}[/yellow] tokens."
+            f"BM25 Index ready. Vocabulary size: {len(self.model.idf):,} terms, "
+            f"Avg doc length: {self.avg_doc_length:.1f} tokens."
         )
 
     def search(self, query: str, top_k: int = 5) -> List[Tuple[int, float]]:
-        """
-        Search for top_k relevant documents for a given query text.
-        Returns list of (doc_index, score) sorted descending by score.
-        """
-        if not self.is_built:
+        """Search top_k documents by BM25 score."""
+        if not self.is_built or self.model is None:
             raise IndexingError("BM25 Index has not been built or loaded yet.")
 
         tokens = self.tokenizer.tokenize(query)
-        if not tokens or self.avg_doc_length == 0 or self.num_documents == 0:
+        if not tokens or self.num_documents == 0:
             return []
 
-        query_terms = set(tokens)
-        doc_scores: Dict[int, float] = defaultdict(float)
-
-        for term in query_terms:
-            if term not in self.postings:
-                continue
-
-            term_idf = self.idf[term]
-            for doc_index, term_frequency in self.postings[term]:
-                doc_len = self.doc_lengths[doc_index]
-                
-                # Normalization factor
-                norm_factor = 1.0 - self.b + self.b * (doc_len / self.avg_doc_length)
-                denominator = term_frequency + self.k1 * norm_factor
-
-                if self.algorithm == "bm25+":
-                    # BM25+ formulation: tf_part + delta
-                    tf_part = (term_frequency * (self.k1 + 1.0)) / denominator + self.delta
-                else:
-                    # Standard Okapi BM25 formulation
-                    tf_part = (term_frequency * (self.k1 + 1.0)) / denominator
-
-                doc_scores[doc_index] += term_idf * tf_part
-
-        if not doc_scores:
-            return []
-
-        return heapq.nlargest(top_k, doc_scores.items(), key=lambda x: x[1])
+        scores = self.model.get_scores(tokens)
+        top_k = min(top_k, self.num_documents)
+        
+        # Use numpy argsort for fast vector ranking
+        top_indices = np.argsort(scores)[::-1][:top_k]
+        
+        results: List[Tuple[int, float]] = []
+        for idx in top_indices:
+            score = float(scores[idx])
+            if score > 0.0:
+                results.append((int(idx), score))
+        return results
 
     def save(self, output_dir: Union[str, Path], filename: str = "bm25_index.pkl") -> Path:
-        """
-        Serialize index to disk for instant loading in future sessions.
-        """
-        if not self.is_built:
+        """Persist BM25 model to disk."""
+        if not self.is_built or self.model is None:
             raise IndexingError("Cannot save an unbuilt index.")
 
         out_path = Path(output_dir)
@@ -141,49 +118,55 @@ class BM25Index(BaseIndex):
         file_target = out_path / filename
 
         state = {
+            "model": self.model,
             "k1": self.k1,
             "b": self.b,
             "delta": self.delta,
             "algorithm": self.algorithm,
             "num_documents": self.num_documents,
-            "avg_doc_length": self.avg_doc_length,
-            "doc_lengths": self.doc_lengths,
             "doc_ids": self.doc_ids,
-            "postings": dict(self.postings),
-            "idf": self.idf,
         }
 
         with open(file_target, "wb") as f:
             pickle.dump(state, f, protocol=pickle.HIGHEST_PROTOCOL)
 
-        logger.info(f"Persisted BM25 Index to [cyan]{file_target.resolve()}[/cyan]")
+        logger.info(f"Persisted BM25 Index to {file_target.resolve()}")
         return file_target
 
     def load(self, input_dir: Union[str, Path], filename: str = "bm25_index.pkl") -> None:
-        """
-        Load serialized index from disk.
-        """
+        """Load persisted BM25 model from disk."""
         in_path = Path(input_dir) / filename
         if not in_path.exists():
             raise IndexNotFoundError(f"BM25 index file not found at: {in_path.resolve()}")
 
-        logger.info(f"Loading BM25 Index from: [cyan]{in_path.resolve()}[/cyan]")
+        logger.info(f"Loading BM25 Index from: {in_path.resolve()}")
         with open(in_path, "rb") as f:
             state = pickle.load(f)
 
-        self.k1 = state["k1"]
-        self.b = state["b"]
+        self.k1 = state.get("k1", 1.5)
+        self.b = state.get("b", 0.75)
         self.delta = state.get("delta", 0.25)
         self.algorithm = state.get("algorithm", "bm25+")
-        self.num_documents = state["num_documents"]
-        self.avg_doc_length = state["avg_doc_length"]
-        self.doc_lengths = state["doc_lengths"]
-        self.doc_ids = state.get("doc_ids", list(range(self.num_documents)))
-        self.postings = defaultdict(list, state["postings"])
-        self.idf = state["idf"]
-        self.is_built = True
+        self.num_documents = state.get("num_documents", 0)
+        self.doc_ids = state.get("doc_ids", [])
+        
+        if "model" in state and state["model"] is not None:
+            self.model = state["model"]
+        else:
+            # Reconstruct model from legacy state if present
+            if self.algorithm == "bm25+":
+                self.model = BM25Plus([[] for _ in range(self.num_documents)], k1=self.k1, b=self.b, delta=self.delta)
+            else:
+                self.model = BM25Okapi([[] for _ in range(self.num_documents)], k1=self.k1, b=self.b)
+            if "idf" in state:
+                self.model.idf = state["idf"]
+            if "avg_doc_length" in state:
+                self.model.avgdl = state["avg_doc_length"]
+            if "doc_lengths" in state:
+                self.model.doc_len = state["doc_lengths"]
 
+        self.is_built = True
         logger.info(
-            f"Successfully loaded index with [green]{self.num_documents:,}[/green] documents and "
-            f"[green]{len(self.postings):,}[/green] terms."
+            f"Successfully loaded index with {self.num_documents:,} documents and "
+            f"{len(self.model.idf) if self.model else 0:,} terms."
         )

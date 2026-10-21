@@ -15,7 +15,9 @@
       "issue_date": "1999-12-21",
       "effect_date": "2000-07-01",
       "expire_date": "2018-01-01",
-      "effect_status_name": "Hết hiệu lực"
+      "effect_status_name": "Hết hiệu lực",
+      "replaced_by": "BLHS_2015_D321",
+      "superseded_by_chunk_id": "BLHS_2015_D321"
     }
   },
   {
@@ -34,7 +36,49 @@
       "issue_date": "2015-11-27",
       "effect_date": "2018-01-01",
       "expire_date": null,
-      "effect_status_name": "Còn hiệu lực"
+      "effect_status_name": "Còn hiệu lực",
+      "replaces_chunk_id": "BLHS_1999_D248"
+    }
+  },
+  {
+    "chunk_id": "BLHS_1999_D138",
+    "node_type": "article",
+    "text": "1. Người nào trộm cắp tài sản của người khác có giá trị từ năm trăm nghìn đồng đến dưới năm mươi triệu đồng hoặc dưới năm trăm nghìn đồng nhưng gây hậu quả nghiêm trọng hoặc đã bị xử phạt hành chính về hành vi chiếm đoạt hoặc đã bị kết án về tội chiếm đoạt tài sản, chưa được xóa án tích mà còn vi phạm, thì bị phạt cải tạo không giam giữ đến ba năm hoặc phạt tù từ sáu tháng đến ba năm.",
+    "metadata": {
+      "document_title": "Bộ luật Hình sự số 15/1999/QH10",
+      "doc_identity": "15/1999/QH10",
+      "document_type": "Bộ luật",
+      "article_number": 138,
+      "article_title": "Tội trộm cắp tài sản",
+      "clause_number": 1,
+      "hierarchy_path": ["Phần thứ hai: Các tội phạm", "Chương XIV: Các tội xâm phạm sở hữu", "Điều 138"],
+      "lead_in_text": "Quy định về Tội trộm cắp tài sản trong BLHS 1999",
+      "issue_date": "1999-12-21",
+      "effect_date": "2000-07-01",
+      "expire_date": "2018-01-01",
+      "effect_status_name": "Hết hiệu lực",
+      "replaced_by": "BLHS_2015_D173",
+      "superseded_by_chunk_id": "BLHS_2015_D173"
+    }
+  },
+  {
+    "chunk_id": "BLHS_2015_D173",
+    "node_type": "article",
+    "text": "1. Người nào trộm cắp tài sản của người khác trị giá từ 2.000.000 đồng đến dưới 50.000.000 đồng hoặc dưới 2.000.000 đồng nhưng thuộc một trong các trường hợp sau đây, thì bị phạt cải tạo không giam giữ đến 03 năm hoặc phạt tù từ 06 tháng đến 03 năm: a) Đã bị xử phạt vi phạm hành chính về hành vi chiếm đoạt tài sản mà còn vi phạm; b) Đã bị kết án về tội này hoặc về một trong các tội quy định tại các điều 168, 169, 170, 171, 172, 174, 175 và 290 của Bộ luật này...",
+    "metadata": {
+      "document_title": "Bộ luật Hình sự số 100/2015/QH13 (sửa đổi, bổ sung 2017)",
+      "doc_identity": "100/2015/QH13",
+      "document_type": "Bộ luật",
+      "article_number": 173,
+      "article_title": "Tội trộm cắp tài sản",
+      "clause_number": 1,
+      "hierarchy_path": ["Phần thứ hai: Các tội phạm", "Chương XVI: Các tội xâm phạm sở hữu", "Điều 173"],
+      "lead_in_text": "Quy định về Tội trộm cắp tài sản trong BLHS 2015",
+      "issue_date": "2015-11-27",
+      "effect_date": "2018-01-01",
+      "expire_date": null,
+      "effect_status_name": "Còn hiệu lực",
+      "replaces_chunk_id": "BLHS_1999_D138"
     }
   },
   {
@@ -51,7 +95,9 @@
       "issue_date": "2005-06-14",
       "effect_date": "2006-01-01",
       "expire_date": "2017-01-01",
-      "effect_status_name": "Hết hiệu lực"
+      "effect_status_name": "Hết hiệu lực",
+      "replaced_by": "BLDS_2015_D466",
+      "superseded_by_chunk_id": "BLDS_2015_D466"
     }
   },
   {
@@ -68,7 +114,8 @@
       "issue_date": "2015-11-24",
       "effect_date": "2017-01-01",
       "expire_date": null,
-      "effect_status_name": "Còn hiệu lực"
+      "effect_status_name": "Còn hiệu lực",
+      "replaces_chunk_id": "BLDS_2005_D474"
     }
   },
   {
@@ -85,7 +132,9 @@
       "issue_date": "2013-11-29",
       "effect_date": "2014-07-01",
       "expire_date": "2024-08-01",
-      "effect_status_name": "Hết hiệu lực"
+      "effect_status_name": "Hết hiệu lực",
+      "replaced_by": "LDD_2024_D45",
+      "superseded_by_chunk_id": "LDD_2024_D45"
     }
   },
   {
@@ -102,7 +151,121 @@
       "issue_date": "2024-01-18",
       "effect_date": "2024-08-01",
       "expire_date": null,
-      "effect_status_name": "Còn hiệu lực"
+      "effect_status_name": "Còn hiệu lực",
+      "replaces_chunk_id": "LDD_2013_D188"
+    }
+  },
+  {
+    "chunk_id": "BLLD_2012_D106",
+    "node_type": "article",
+    "text": "1. Làm thêm giờ là khoảng thời gian làm việc ngoài thời giờ làm việc bình thường được quy định trong luật, thỏa ước lao động tập thể hoặc theo nội quy lao động.\n2. Người sử dụng lao động được sử dụng người lao động làm thêm giờ khi đáp ứng đủ các điều kiện sau đây: a) Được sự đồng ý của người lao động; b) Bảo đảm số giờ làm thêm của người lao động không quá 50% số giờ làm việc bình thường trong 01 ngày; không quá 30 giờ trong 01 tháng và tổng số không quá 200 giờ trong 01 năm, trừ một số trường hợp đặc biệt do Chính phủ quy định thì được làm thêm giờ không quá 300 giờ trong 01 năm.",
+    "metadata": {
+      "document_title": "Bộ luật Lao động số 10/2012/QH13",
+      "doc_identity": "10/2012/QH13",
+      "document_type": "Bộ luật",
+      "article_number": 106,
+      "article_title": "Làm thêm giờ",
+      "hierarchy_path": ["Chương VII: Thời giờ làm việc, thời giờ nghỉ ngơi", "Mục 1: Thời giờ làm việc", "Điều 106"],
+      "issue_date": "2012-06-18",
+      "effect_date": "2013-05-01",
+      "expire_date": "2021-01-01",
+      "effect_status_name": "Hết hiệu lực",
+      "replaced_by": "BLLD_2019_D107",
+      "superseded_by_chunk_id": "BLLD_2019_D107"
+    }
+  },
+  {
+    "chunk_id": "BLLD_2019_D107",
+    "node_type": "article",
+    "text": "1. Thời gian làm thêm giờ là khoảng thời gian làm việc ngoài thời giờ làm việc bình thường theo quy định của pháp luật, thỏa ước lao động tập thể hoặc nội quy lao động.\n2. Người sử dụng lao động được sử dụng người lao động làm thêm giờ khi đáp ứng đầy đủ các yêu cầu sau đây: a) Phải được sự đồng ý của người lao động; b) Bảo đảm số giờ làm thêm của người lao động không quá 50% số giờ làm việc bình thường trong 01 ngày; không quá 40 giờ trong 01 tháng; c) Bảo đảm số giờ làm thêm của người lao động không quá 200 giờ trong 01 năm, trừ trường hợp quy định tại khoản 3 Điều này được làm thêm không quá 300 giờ trong 01 năm.",
+    "metadata": {
+      "document_title": "Bộ luật Lao động số 45/2019/QH14",
+      "doc_identity": "45/2019/QH14",
+      "document_type": "Bộ luật",
+      "article_number": 107,
+      "article_title": "Làm thêm giờ",
+      "hierarchy_path": ["Chương VII: Thời giờ làm việc, thời giờ nghỉ ngơi", "Mục 1: Thời giờ làm việc", "Điều 107"],
+      "issue_date": "2019-11-20",
+      "effect_date": "2021-01-01",
+      "expire_date": null,
+      "effect_status_name": "Còn hiệu lực",
+      "replaces_chunk_id": "BLLD_2012_D106"
+    }
+  },
+  {
+    "chunk_id": "LDN_2014_D44",
+    "node_type": "article",
+    "text": "1. Doanh nghiệp có quyền quyết định về hình thức, số lượng và nội dung con dấu của doanh nghiệp. Nội dung con dấu phải thể hiện những thông tin sau đây: a) Tên doanh nghiệp; b) Mã số doanh nghiệp.\n2. Trước khi sử dụng, doanh nghiệp có nghĩa vụ thông báo mẫu con dấu với cơ quan đăng ký kinh doanh để đăng tải công khai trên Cổng thông tin quốc gia về đăng ký doanh nghiệp.",
+    "metadata": {
+      "document_title": "Luật Doanh nghiệp số 68/2014/QH13",
+      "doc_identity": "68/2014/QH13",
+      "document_type": "Luật",
+      "article_number": 44,
+      "article_title": "Con dấu của doanh nghiệp",
+      "hierarchy_path": ["Chương II: Thành lập doanh nghiệp", "Điều 44"],
+      "issue_date": "2014-11-26",
+      "effect_date": "2015-07-01",
+      "expire_date": "2021-01-01",
+      "effect_status_name": "Hết hiệu lực",
+      "replaced_by": "LDN_2020_D43",
+      "superseded_by_chunk_id": "LDN_2020_D43"
+    }
+  },
+  {
+    "chunk_id": "LDN_2020_D43",
+    "node_type": "article",
+    "text": "1. Dấu bao gồm dấu được làm tại cơ sở khắc dấu hoặc dấu dưới hình thức chữ ký số theo quy định của pháp luật về giao dịch điện tử.\n2. Doanh nghiệp quyết định loại dấu, số lượng, hình thức và nội dung dấu của doanh nghiệp, chi nhánh, văn phòng đại diện và đơn vị khác của doanh nghiệp.\n3. Việc quản lý và lưu giữ dấu thực hiện theo quy định của Điều lệ công ty hoặc quy chế do doanh nghiệp ban hành. Doanh nghiệp không phải thực hiện thủ tục thông báo mẫu dấu với cơ quan đăng ký kinh doanh.",
+    "metadata": {
+      "document_title": "Luật Doanh nghiệp số 59/2020/QH14",
+      "doc_identity": "59/2020/QH14",
+      "document_type": "Luật",
+      "article_number": 43,
+      "article_title": "Dấu của doanh nghiệp",
+      "hierarchy_path": ["Chương II: Thành lập doanh nghiệp", "Điều 43"],
+      "issue_date": "2020-06-17",
+      "effect_date": "2021-01-01",
+      "expire_date": null,
+      "effect_status_name": "Còn hiệu lực",
+      "replaces_chunk_id": "LDN_2014_D44"
+    }
+  },
+  {
+    "chunk_id": "ND_43_2014_D15",
+    "node_type": "article",
+    "text": "1. Trình tự, thủ tục đăng ký đất đai, tài sản gắn liền với đất lần đầu đối với trường hợp được Nhà nước giao đất, cho thuê đất được thực hiện theo quy định tại Điều này.\n2. Người sử dụng đất nộp hồ sơ tại Văn phòng đăng ký đất đai hoặc cơ quan tiếp nhận hồ sơ theo quy định của Ủy ban nhân dân cấp tỉnh.",
+    "metadata": {
+      "document_title": "Nghị định 43/2014/NĐ-CP quy định chi tiết thi hành Luật Đất đai",
+      "doc_identity": "43/2014/NĐ-CP",
+      "document_type": "Nghị định",
+      "article_number": 15,
+      "article_title": "Đăng ký đất đai, tài sản gắn liền với đất",
+      "hierarchy_path": ["Chương III: Trình tự, thủ tục hành chính về đất đai", "Điều 15"],
+      "issue_date": "2014-05-15",
+      "effect_date": "2014-07-01",
+      "expire_date": "2024-08-01",
+      "effect_status_name": "Hết hiệu lực",
+      "guided_statute": "45/2013/QH13",
+      "replaced_by": "ND_101_2024_D18",
+      "superseded_by_chunk_id": "ND_101_2024_D18"
+    }
+  },
+  {
+    "chunk_id": "ND_101_2024_D18",
+    "node_type": "article",
+    "text": "1. Trình tự, thủ tục đăng ký đất đai, tài sản gắn liền với đất lần đầu và cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất theo quy định của Luật Đất đai 2024.\n2. Người sử dụng đất thực hiện nộp hồ sơ trực tiếp hoặc trực tuyến qua Cổng dịch vụ công quốc gia.",
+    "metadata": {
+      "document_title": "Nghị định 101/2024/NĐ-CP quy định về điều tra cơ bản đất đai; đăng ký, cấp Giấy chứng nhận quyền sử dụng đất",
+      "doc_identity": "101/2024/NĐ-CP",
+      "document_type": "Nghị định",
+      "article_number": 18,
+      "article_title": "Trình tự, thủ tục đăng ký đất đai, tài sản gắn liền với đất lần đầu",
+      "hierarchy_path": ["Chương III: Đăng ký đất đai, tài sản gắn liền với đất", "Điều 18"],
+      "issue_date": "2024-07-29",
+      "effect_date": "2024-08-01",
+      "expire_date": null,
+      "effect_status_name": "Còn hiệu lực",
+      "guided_statute": "31/2024/QH15",
+      "replaces_chunk_id": "ND_43_2014_D15"
     }
   }
 ]

@@ -1,0 +1,352 @@
+[
+  {
+    "query_id": "TL_Q01_HIST_GAMBLING_2016",
+    "category": "EXPLICIT_HISTORICAL_POINT",
+    "query_text": "Vào tháng 5 năm 2016, hành vi tham gia đánh bạc ăn tiền với số tiền 3 triệu đồng bị xử phạt hình sự theo điều khoản nào?",
+    "temporal_context": {
+      "target_year": 2016,
+      "target_date": "2016-05-15",
+      "intent": "historical_point"
+    },
+    "ground_truth": {
+      "perfect_matches": ["BLHS_1999_D248"],
+      "temporal_hard_negatives": ["BLHS_2015_D321"]
+    }
+  },
+  {
+    "query_id": "TL_Q02_HIST_THEFT_2014",
+    "category": "EXPLICIT_HISTORICAL_POINT",
+    "query_text": "Năm 2014, hành vi lén lút trộm cắp tài sản trị giá 1.5 triệu đồng thì có bị truy cứu trách nhiệm hình sự về tội trộm cắp không?",
+    "temporal_context": {
+      "target_year": 2014,
+      "target_date": "2014-06-01",
+      "intent": "historical_point"
+    },
+    "ground_truth": {
+      "perfect_matches": ["BLHS_1999_D138"],
+      "temporal_hard_negatives": ["BLHS_2015_D173"]
+    }
+  },
+  {
+    "query_id": "TL_Q03_HIST_CIVIL_LOAN_2010",
+    "category": "EXPLICIT_HISTORICAL_POINT",
+    "query_text": "Hợp đồng vay tiền cá nhân xác lập vào tháng 8 năm 2010 thì nghĩa vụ trả nợ của bên vay được điều chỉnh theo văn bản nào?",
+    "temporal_context": {
+      "target_year": 2010,
+      "target_date": "2010-08-01",
+      "intent": "historical_point"
+    },
+    "ground_truth": {
+      "perfect_matches": ["BLDS_2005_D474"],
+      "temporal_hard_negatives": ["BLDS_2015_D466"]
+    }
+  },
+  {
+    "query_id": "TL_Q04_HIST_LAND_TRANSFER_2019",
+    "category": "EXPLICIT_HISTORICAL_POINT",
+    "query_text": "Năm 2019, điều kiện để hộ gia đình, cá nhân thực hiện chuyển nhượng quyền sử dụng đất được quy định tại điều luật nào?",
+    "temporal_context": {
+      "target_year": 2019,
+      "target_date": "2019-06-01",
+      "intent": "historical_point"
+    },
+    "ground_truth": {
+      "perfect_matches": ["LDD_2013_D188"],
+      "temporal_hard_negatives": ["LDD_2024_D45"]
+    }
+  },
+  {
+    "query_id": "TL_Q05_HIST_OVERTIME_2015",
+    "category": "EXPLICIT_HISTORICAL_POINT",
+    "query_text": "Vào năm 2015, người sử dụng lao động được huy động người lao động làm thêm giờ tối đa bao nhiêu giờ trong một tháng?",
+    "temporal_context": {
+      "target_year": 2015,
+      "target_date": "2015-05-01",
+      "intent": "historical_point"
+    },
+    "ground_truth": {
+      "perfect_matches": ["BLLD_2012_D106"],
+      "temporal_hard_negatives": ["BLLD_2019_D107"]
+    }
+  },
+  {
+    "query_id": "TL_Q06_HIST_COMPANY_SEAL_2017",
+    "category": "EXPLICIT_HISTORICAL_POINT",
+    "query_text": "Năm 2017, doanh nghiệp có bắt buộc phải thông báo mẫu con dấu với cơ quan đăng ký kinh doanh trước khi sử dụng không?",
+    "temporal_context": {
+      "target_year": 2017,
+      "target_date": "2017-04-01",
+      "intent": "historical_point"
+    },
+    "ground_truth": {
+      "perfect_matches": ["LDN_2014_D44"],
+      "temporal_hard_negatives": ["LDN_2020_D43"]
+    }
+  },
+  {
+    "query_id": "TL_Q07_HIST_LAND_PROCEDURE_2018",
+    "category": "EXPLICIT_HISTORICAL_POINT",
+    "query_text": "Trình tự, thủ tục đăng ký đất đai và tài sản gắn liền với đất lần đầu vào năm 2018 được quy định chi tiết tại nghị định nào?",
+    "temporal_context": {
+      "target_year": 2018,
+      "target_date": "2018-03-01",
+      "intent": "historical_point"
+    },
+    "ground_truth": {
+      "perfect_matches": ["ND_43_2014_D15"],
+      "temporal_hard_negatives": ["ND_101_2024_D18"]
+    }
+  },
+  {
+    "query_id": "TL_Q08_CURR_GAMBLING_THRESHOLD",
+    "category": "EXPLICIT_CURRENT_LAW",
+    "query_text": "Theo quy định pháp luật hiện hành, mức tiền đánh bạc tối thiểu để bị truy cứu trách nhiệm hình sự là bao nhiêu?",
+    "temporal_context": {
+      "target_year": 2024,
+      "target_date": "2024-09-01",
+      "intent": "current_law"
+    },
+    "ground_truth": {
+      "perfect_matches": ["BLHS_2015_D321"],
+      "temporal_hard_negatives": ["BLHS_1999_D248"]
+    }
+  },
+  {
+    "query_id": "TL_Q09_CURR_THEFT_THRESHOLD",
+    "category": "EXPLICIT_CURRENT_LAW",
+    "query_text": "Quy định mới nhất hiện nay về mức định lượng tài sản bị chiếm đoạt để xử lý hình sự tội trộm cắp tài sản?",
+    "temporal_context": {
+      "target_year": 2024,
+      "target_date": "2024-09-01",
+      "intent": "current_law"
+    },
+    "ground_truth": {
+      "perfect_matches": ["BLHS_2015_D173"],
+      "temporal_hard_negatives": ["BLHS_1999_D138"]
+    }
+  },
+  {
+    "query_id": "TL_Q10_CURR_LOAN_PAYMENT_PLACE",
+    "category": "EXPLICIT_CURRENT_LAW",
+    "query_text": "Hiện nay theo quy định của Bộ luật Dân sự, nếu các bên không có thỏa thuận thì địa điểm trả nợ vay tiền được xác định ở đâu?",
+    "temporal_context": {
+      "target_year": 2024,
+      "target_date": "2024-09-01",
+      "intent": "current_law"
+    },
+    "ground_truth": {
+      "perfect_matches": ["BLDS_2015_D466"],
+      "temporal_hard_negatives": ["BLDS_2005_D474"]
+    }
+  },
+  {
+    "query_id": "TL_Q11_CURR_LAND_TRANSFER_COND",
+    "category": "EXPLICIT_CURRENT_LAW",
+    "query_text": "Quy định mới nhất hiện nay về các điều kiện bắt buộc khi chuyển nhượng quyền sử dụng đất?",
+    "temporal_context": {
+      "target_year": 2024,
+      "target_date": "2024-09-01",
+      "intent": "current_law"
+    },
+    "ground_truth": {
+      "perfect_matches": ["LDD_2024_D45"],
+      "temporal_hard_negatives": ["LDD_2013_D188"]
+    }
+  },
+  {
+    "query_id": "TL_Q12_CURR_OVERTIME_LIMIT",
+    "category": "EXPLICIT_CURRENT_LAW",
+    "query_text": "Theo Bộ luật Lao động đang áp dụng hiện hành, số giờ làm thêm tối đa của người lao động trong một tháng là bao nhiêu giờ?",
+    "temporal_context": {
+      "target_year": 2024,
+      "target_date": "2024-09-01",
+      "intent": "current_law"
+    },
+    "ground_truth": {
+      "perfect_matches": ["BLLD_2019_D107"],
+      "temporal_hard_negatives": ["BLLD_2012_D106"]
+    }
+  },
+  {
+    "query_id": "TL_Q13_CURR_COMPANY_SEAL_NOTICE",
+    "category": "EXPLICIT_CURRENT_LAW",
+    "query_text": "Theo quy định hiện nay của Luật Doanh nghiệp, công ty có phải nộp hồ sơ thông báo mẫu dấu cho cơ quan đăng ký kinh doanh không?",
+    "temporal_context": {
+      "target_year": 2024,
+      "target_date": "2024-09-01",
+      "intent": "current_law"
+    },
+    "ground_truth": {
+      "perfect_matches": ["LDN_2020_D43"],
+      "temporal_hard_negatives": ["LDN_2014_D44"]
+    }
+  },
+  {
+    "query_id": "TL_Q14_CURR_LAND_REGISTRATION",
+    "category": "EXPLICIT_CURRENT_LAW",
+    "query_text": "Nghị định mới nhất đang có hiệu lực hướng dẫn về trình tự thủ tục đăng ký đất đai lần đầu là văn bản nào?",
+    "temporal_context": {
+      "target_year": 2024,
+      "target_date": "2024-09-01",
+      "intent": "current_law"
+    },
+    "ground_truth": {
+      "perfect_matches": ["ND_101_2024_D18"],
+      "temporal_hard_negatives": ["ND_43_2014_D15"]
+    }
+  },
+  {
+    "query_id": "TL_Q15_BOUND_GAMBLING_DEC2017",
+    "category": "BOUNDARY_TRANSITIONAL",
+    "query_text": "Vụ án đánh bạc ăn tiền số tiền 4 triệu đồng bị bắt quả tang vào ngày 28/12/2017 thì áp dụng điều luật nào để khởi tố?",
+    "temporal_context": {
+      "target_year": 2017,
+      "target_date": "2017-12-28",
+      "intent": "historical_point"
+    },
+    "ground_truth": {
+      "perfect_matches": ["BLHS_1999_D248"],
+      "temporal_hard_negatives": ["BLHS_2015_D321"]
+    }
+  },
+  {
+    "query_id": "TL_Q16_BOUND_LAND_JULY2024",
+    "category": "BOUNDARY_TRANSITIONAL",
+    "query_text": "Hợp đồng chuyển nhượng quyền sử dụng đất ký công chứng vào ngày 20/07/2024 thì phải tuân thủ điều kiện chuyển nhượng theo luật nào?",
+    "temporal_context": {
+      "target_year": 2024,
+      "target_date": "2024-07-20",
+      "intent": "historical_point"
+    },
+    "ground_truth": {
+      "perfect_matches": ["LDD_2013_D188"],
+      "temporal_hard_negatives": ["LDD_2024_D45"]
+    }
+  },
+  {
+    "query_id": "TL_Q17_BOUND_LABOR_DEC2020",
+    "category": "BOUNDARY_TRANSITIONAL",
+    "query_text": "Hạn mức giờ làm thêm trong tháng 12 năm 2020 của doanh nghiệp được áp dụng theo quy định của bộ luật nào?",
+    "temporal_context": {
+      "target_year": 2020,
+      "target_date": "2020-12-15",
+      "intent": "historical_point"
+    },
+    "ground_truth": {
+      "perfect_matches": ["BLLD_2012_D106"],
+      "temporal_hard_negatives": ["BLLD_2019_D107"]
+    }
+  },
+  {
+    "query_id": "TL_Q18_COMP_GAMBLING_1999_2015",
+    "category": "TEMPORAL_COMPARATIVE",
+    "query_text": "Quy định về tội đánh bạc trong Bộ luật Hình sự 2015 có sự thay đổi gì về mức định lượng tiền khởi điểm so với Bộ luật Hình sự 1999?",
+    "temporal_context": {
+      "target_year": null,
+      "target_date": null,
+      "intent": "comparison"
+    },
+    "ground_truth": {
+      "perfect_matches": ["BLHS_1999_D248", "BLHS_2015_D321"],
+      "temporal_hard_negatives": []
+    }
+  },
+  {
+    "query_id": "TL_Q19_COMP_SEAL_2014_2020",
+    "category": "TEMPORAL_COMPARATIVE",
+    "query_text": "Quy định về con dấu doanh nghiệp trong Luật Doanh nghiệp 2020 có điểm gì mới nổi bật so với Luật Doanh nghiệp 2014?",
+    "temporal_context": {
+      "target_year": null,
+      "target_date": null,
+      "intent": "comparison"
+    },
+    "ground_truth": {
+      "perfect_matches": ["LDN_2014_D44", "LDN_2020_D43"],
+      "temporal_hard_negatives": []
+    }
+  },
+  {
+    "query_id": "TL_Q20_RETROACTIVE_THEFT_BENEFIT",
+    "category": "RETROACTIVE_BENEFICIAL_REASONING",
+    "query_text": "Hành vi trộm cắp tài sản trị giá 1.2 triệu đồng thực hiện vào tháng 10 năm 2017, nhưng đến tháng 5 năm 2018 mới bị phát hiện và xét xử. Căn cứ nguyên tắc có lợi cho người phạm tội thì xử lý thế nào?",
+    "temporal_context": {
+      "target_year": 2018,
+      "target_date": "2018-05-01",
+      "intent": "historical_point"
+    },
+    "ground_truth": {
+      "perfect_matches": ["BLHS_2015_D173", "BLHS_1999_D138"],
+      "temporal_hard_negatives": []
+    }
+  },
+  {
+    "query_id": "TL_Q21_REL_LOAN_16YRS",
+    "category": "RELATIVE_TEMPORAL_EXPRESSION",
+    "query_text": "Hợp đồng vay tiền cá nhân xác lập cách đây 16 năm thì nghĩa vụ trả nợ của bên vay được điều chỉnh theo văn bản nào?",
+    "temporal_context": {
+      "target_year": 2010,
+      "target_date": "2010-06-01",
+      "intent": "historical_point"
+    },
+    "ground_truth": {
+      "perfect_matches": ["BLDS_2005_D474"],
+      "temporal_hard_negatives": ["BLDS_2015_D466"]
+    }
+  },
+  {
+    "query_id": "TL_Q22_EVENT_COVID_OVERTIME",
+    "category": "EVENT_BASED_IMPLICIT_TIME",
+    "query_text": "Trong thời gian giãn cách xã hội do dịch bệnh Covid-19 năm 2021, giới hạn số giờ làm thêm tối đa trong một tháng của người lao động được áp dụng theo điều luật nào?",
+    "temporal_context": {
+      "target_year": 2021,
+      "target_date": "2021-06-01",
+      "intent": "historical_point"
+    },
+    "ground_truth": {
+      "perfect_matches": ["BLLD_2019_D107"],
+      "temporal_hard_negatives": ["BLLD_2012_D106"]
+    }
+  },
+  {
+    "query_id": "TL_Q23_BOUND_LAND_POST_AUG2024",
+    "category": "BOUNDARY_TRANSITIONAL",
+    "query_text": "Hợp đồng chuyển nhượng quyền sử dụng đất ký kết vào ngày 15/08/2024 thì áp dụng điều kiện chuyển nhượng theo quy định của luật đất đai nào?",
+    "temporal_context": {
+      "target_year": 2024,
+      "target_date": "2024-08-15",
+      "intent": "historical_point"
+    },
+    "ground_truth": {
+      "perfect_matches": ["LDD_2024_D45"],
+      "temporal_hard_negatives": ["LDD_2013_D188"]
+    }
+  },
+  {
+    "query_id": "TL_Q24_COMP_LABOR_OVERTIME",
+    "category": "TEMPORAL_COMPARATIVE",
+    "query_text": "So sánh mức giới hạn giờ làm thêm tối đa trong một tháng giữa Bộ luật Lao động 2019 và Bộ luật Lao động 2012?",
+    "temporal_context": {
+      "target_year": null,
+      "target_date": null,
+      "intent": "comparison"
+    },
+    "ground_truth": {
+      "perfect_matches": ["BLLD_2019_D107", "BLLD_2012_D106"],
+      "temporal_hard_negatives": []
+    }
+  },
+  {
+    "query_id": "TL_Q25_HIST_SEAL_MANAGEMENT_2018",
+    "category": "EXPLICIT_HISTORICAL_POINT",
+    "query_text": "Vào năm 2018, việc quản lý và công bố mẫu con dấu của công ty trách nhiệm hữu hạn được điều chỉnh theo quy định nào?",
+    "temporal_context": {
+      "target_year": 2018,
+      "target_date": "2018-05-01",
+      "intent": "historical_point"
+    },
+    "ground_truth": {
+      "perfect_matches": ["LDN_2014_D44"],
+      "temporal_hard_negatives": ["LDN_2020_D43"]
+    }
+  }
+]

@@ -33,7 +33,8 @@ class RetrievalPipeline:
     def initialize_from_data(
         self,
         data_path: Optional[Union[str, Path]] = None,
-        force_rebuild: bool = False
+        force_rebuild: bool = False,
+        retriever_type: Optional[str] = "pit_temporal"
     ) -> BaseRetriever:
         """
         Initialize documents and index. Tries to load persisted index from disk first.
@@ -67,8 +68,36 @@ class RetrievalPipeline:
             self.index.build(self.documents)
             self.index.save(output_dir=storage_dir, filename=index_file)
 
-        # Step 3: Setup Retriever
-        if self.config.retrieval.enable_temporal_reranking:
+        # Step 3: Setup Retriever based on retriever_type
+        from src.retrieval.dense_retriever import DenseSemanticRetriever
+        from src.retrieval.hard_filter_retriever import HardBooleanFilterRetriever
+        from src.retrieval.hybrid_retriever import HybridRRFRetriever
+        from src.retrieval.temporal_fusion import PointInTimeTemporalRetriever
+
+        rtype = (retriever_type or getattr(self.config.retrieval, "retriever_type", "pit_temporal")).lower()
+        dense = DenseSemanticRetriever(documents=self.documents)
+
+        if rtype in ("pit_temporal", "tarvileg", "pit_cd"):
+            self.retriever = PointInTimeTemporalRetriever(
+                index=self.index,
+                documents=self.documents,
+                dense_retriever=dense,
+                pool_size=self.config.retrieval.candidate_pool_size
+            )
+        elif rtype in ("hybrid", "hybrid_rrf"):
+            self.retriever = HybridRRFRetriever(
+                sparse_index=self.index,
+                dense_retriever=dense,
+                documents=self.documents
+            )
+        elif rtype in ("dense", "dense_semantic"):
+            self.retriever = dense
+        elif rtype in ("hard_filter", "strict_filter"):
+            self.retriever = HardBooleanFilterRetriever(
+                index=self.index,
+                documents=self.documents
+            )
+        elif self.config.retrieval.enable_temporal_reranking:
             self.retriever = TemporalRetriever(
                 index=self.index,
                 documents=self.documents,
