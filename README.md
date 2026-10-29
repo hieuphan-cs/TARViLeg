@@ -8,7 +8,7 @@
 
 ---
 
-## 🏛️ 1. Tại Sao Cần "Time-Aware" Trong Pháp Luật Việt Nam?
+## 1. Tại Sao Cần "Time-Aware" Trong Pháp Luật Việt Nam?
 
 Trong miền dữ liệu pháp luật, thời gian là một ràng buộc pháp lý có tính quyết định:
 1. **Sự thay thế & sửa đổi theo thời gian**: Ví dụ Bộ luật Hình sự 1999 (hết hiệu lực từ 01/01/2018) và Bộ luật Hình sự 2015 (áp dụng từ 01/01/2018).
@@ -19,29 +19,29 @@ Các hệ thống Generic RAG thông thường (Naive RAG) hoàn toàn bỏ qua 
 
 ---
 
-## 🏗️ 2. Kiến Trúc Hệ Thống
+## 2. Kiến Trúc Hệ Thống
 
 ```mermaid
 graph TD
-    UserQuery["👤 Người Dùng Nhập Câu Hỏi"] --> Parser["⏱️ Temporal Query Parser\n(Trích xuất năm, ngày, ý định tra cứu)"]
-    UserQuery --> Tokenizer["🔤 Vietnamese Legal Tokenizer\n(Chuẩn hóa NFKC, mở rộng từ viết tắt)"]
+    UserQuery["Người Dùng Nhập Câu Hỏi"] --> Parser["Temporal Query Parser\n(Trích xuất năm, ngày, ý định tra cứu)"]
+    UserQuery --> Tokenizer["Vietnamese Legal Tokenizer\n(Chuẩn hóa NFKC, mở rộng từ viết tắt)"]
     
-    Tokenizer --> BM25["📚 BM25+ Sparse Search Engine\n(Top-K Candidates Pool)"]
+    Tokenizer --> BM25["BM25+ Sparse Search Engine\n(Top-K Candidates Pool)"]
     BM25 --> Candidates["Danh sách ứng viên tiềm năng"]
     
-    Candidates --> Scorer["⚖️ Temporal Scorer & Validity Checker\n(Đánh giá hiệu lực tại mốc thời gian T)"]
+    Candidates --> Scorer["Temporal Scorer & Validity Checker\n(Đánh giá hiệu lực tại mốc thời gian T)"]
     Parser --> Scorer
     
-    Scorer --> Rerank["📈 Temporal Re-ranking & Score Blending\nFinal = α*BM25 + β*TimeScore"]
-    Rerank --> ContextBuilder["📑 Legal Context Builder\n(Giữ nguyên phân cấp Điều/Khoản & Trích dẫn)"]
+    Scorer --> Rerank["Temporal Re-ranking & Score Blending\nFinal = α*BM25 + β*TimeScore"]
+    Rerank --> ContextBuilder["Legal Context Builder\n(Giữ nguyên phân cấp Điều/Khoản & Trích dẫn)"]
     
-    ContextBuilder --> LLM["🤖 Generator (Gemma 4 via Google GenAI SDK)\n(Lọc suy nghĩ nội bộ, trích dẫn chuẩn)"]
-    LLM --> Output["💡 Câu Trả Lời Pháp Lý Chính Xác & Có Căn Cứ"]
+    ContextBuilder --> LLM["Generator (Gemma 4 via Google GenAI SDK)\n(Lọc suy nghĩ nội bộ, trích dẫn chuẩn)"]
+    LLM --> Output["Câu Trả Lời Pháp Lý Chính Xác & Có Căn Cứ"]
 ```
 
 ---
 
-## 📂 3. Cấu Trúc Thư Mục Chuẩn Hóa
+## 3. Cấu Trúc Thư Mục Chuẩn Hóa
 
 ```text
 TARViLeg/
@@ -79,7 +79,7 @@ TARViLeg/
 
 ---
 
-## 🚀 4. Hướng Dẫn Cài Đặt & Chạy
+## 4. Hướng Dẫn Cài Đặt & Chạy
 
 ### 4.1. Cài đặt môi trường
 ```bash
@@ -103,7 +103,7 @@ GOOGLE_API_KEY=AIzaSy...
 
 ---
 
-## 💻 5. Cách Sử Dụng Hệ Thống
+## 5. Cách Sử Dụng Hệ Thống
 
 ### 5.1. Chạy truy vấn đơn lẻ từ CLI
 ```bash
@@ -132,7 +132,7 @@ python -m unittest discover tests
 
 ---
 
-## 📊 6. Kết Quả Thử Nghiệm Định Lượng (Sample Benchmark)
+## 6. Kết Quả Thử Nghiệm Định Lượng (Sample Benchmark)
 
 | Chỉ Số Đánh Giá (Metric) | Kết Quả Đạt Được | Ý Nghĩa Khoa Học |
 | :--- | :---: | :--- |
@@ -144,5 +144,5 @@ python -m unittest discover tests
 
 ---
 
-## 📜 7. Giấy Phép & Tác Quyền
+## 7. Giấy Phép & Tác Quyền
 Dự án được phát triển phục vụ mục đích nghiên cứu khoa học và ứng dụng công nghệ thông tin trong lĩnh vực pháp lý Việt Nam.

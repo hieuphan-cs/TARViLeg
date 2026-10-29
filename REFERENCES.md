@@ -6,7 +6,7 @@ Mọi tài liệu dưới đây đã được **xác thực độc lập 100% qu
 
 ---
 
-## 🏛️ TRỤ CỘT 1: CÁC CÔNG TRÌNH SOTA MỚI NHẤT VỀ TEMPORAL RAG & TIME-AWARE IR (2023 – 2026)
+## TRỤ CỘT 1: CÁC CÔNG TRÌNH SOTA MỚI NHẤT VỀ TEMPORAL RAG & TIME-AWARE IR (2023 – 2026)
 
 Đây là những công trình trực tiếp truyền cảm hứng và định hình giải pháp của dự án **TARViLeg**:
 
@@ -43,7 +43,7 @@ Mọi tài liệu dưới đây đã được **xác thực độc lập 100% qu
 
 ---
 
-## ⚙️ TRỤ CỘT 2: CÁC NỀN TẢNG THUẬT TOÁN KINH ĐIỂN (CLASSICAL IR & DENSE EMBEDDINGS)
+## TRỤ CỘT 2: CÁC NỀN TẢNG THUẬT TOÁN KINH ĐIỂN (CLASSICAL IR & DENSE EMBEDDINGS)
 
 ### 4. BM25+ Lower-Bounding Term Frequency (ACM CIKM 2011)
 * **Bài báo:** *Lower-bounding term frequency normalization.*
@@ -68,7 +68,7 @@ Mọi tài liệu dưới đây đã được **xác thực độc lập 100% qu
 
 ---
 
-## ⚖️ TRỤ CỘT 3: CÁC THỬ THÁCH VÀ BENCHMARK PHÁP LÝ (LEGAL AI BENCHMARKS)
+## TRỤ CỘT 3: CÁC THỬ THÁCH VÀ BENCHMARK PHÁP LÝ (LEGAL AI BENCHMARKS)
 
 ### 8. Cuộc thi Hỏi Đáp Pháp Luật Việt Nam: ALQAC (IEEE KSE 2021 – 2024)
 * **Công trình:** *Overview of the Automated Legal Question Answering Competition (ALQAC).*

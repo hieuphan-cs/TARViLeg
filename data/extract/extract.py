@@ -1,20 +1,36 @@
+from __future__ import annotations
+
 import json
+import os
 import re
 import time
-from pathlib import Path
-import google.genai as genai
+from typing import Optional
+from google import genai
+from pydantic import BaseModel
+from dotenv import load_dotenv
 
-try:
-    from .extract_format import ExtractOutput
-except ImportError:
-    from extract_format import ExtractOutput
+load_dotenv()
+
+from data.extract.extract_format import ExtractOutput
 
 
-def clean_json(s: str) -> dict | None:
-    if not s:
-        return None
-    cleaned = re.sub(r"^```(?:json)?\s*", "", s.strip(), flags=re.IGNORECASE)
-    cleaned = re.sub(r"\s*```$", "", cleaned.strip())
+def clean_json(text: str) -> dict | None:
+    s = text.strip()
+    s = re.sub(r"^```(?:json)?\s*", "", s)
+    s = re.sub(r"\s*```$", "", s)
+    try:
+        return json.loads(s)
+    except json.JSONDecodeError:
+        pass
+
+    # Extract JSON block between first { and last }
+    start = s.find("{")
+    end = s.rfind("}")
+    if start != -1 and end != -1 and end > start:
+        cleaned = s[start : end + 1]
+    else:
+        cleaned = s
+
     try:
         return json.loads(cleaned)
     except json.JSONDecodeError:
@@ -28,15 +44,18 @@ def clean_json(s: str) -> dict | None:
 
 
 class Extraction:
+    FALLBACK_MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3-flash-preview"]
+    DISABLED_MODELS: set[str] = set()
+
     def __init__(
         self,
-        api_key: str,
-        model_name: str = "gemini-3.8-flash",
+        api_key: str | None = None,
+        model_name: str = "gemini-3.1-flash-lite",
         system_instruction: str = "",
         retry: int = 3,
-        delay: int = 3,
+        delay: float = 2.0,
     ):
-        self.api_key = api_key
+        self.api_key = api_key or os.getenv("GOOGLE_API_KEY") or os.getenv("GEMINI_API_KEY")
         self.model_name = model_name
         self.system_instruction = system_instruction
         self.retry = retry
@@ -44,40 +63,59 @@ class Extraction:
         self.client = genai.Client(api_key=self.api_key)
 
     def generate(self, content: str) -> dict | None:
-        for attempt in range(1, self.retry + 1):
-            try:
-                response = self.client.models.generate_content(
-                    model=self.model_name,
-                    contents=content,
-                    config=genai.types.GenerateContentConfig(
-                        system_instruction=self.system_instruction,
-                        response_mime_type="application/json",
-                        response_schema=ExtractOutput,
-                        temperature=0.1,
-                    ),
-                )
-                if hasattr(response, "parsed") and response.parsed:
-                    return response.parsed.model_dump()
-                return clean_json(response.text)
+        models_to_try = [self.model_name] + [m for m in self.FALLBACK_MODELS if m != self.model_name]
+        models_to_try = [m for m in models_to_try if m not in self.DISABLED_MODELS]
 
-            except Exception as e:
-                delay = self.delay * (2 ** (attempt - 1))
-                print(f"[Extract API Error {attempt}/{self.retry}]: {e}")
-                if attempt < self.retry:
-                    time.sleep(delay)
-                else:
-                    return None
+        for model in models_to_try:
+            for attempt in range(1, self.retry + 1):
+                try:
+                    response = self.client.models.generate_content(
+                        model=model,
+                        contents=content,
+                        config=genai.types.GenerateContentConfig(
+                            system_instruction=self.system_instruction,
+                            response_mime_type="application/json",
+                            response_schema=ExtractOutput,
+                            temperature=0.1,
+                        ),
+                    )
+                    if hasattr(response, "parsed") and response.parsed:
+                        return response.parsed.model_dump()
+                    res = clean_json(response.text)
+                    if res:
+                        return res
+
+                except Exception as e:
+                    err_msg = str(e)
+                    print(f"[Extract API {model} Attempt {attempt}/{self.retry}]: {err_msg[:100]}")
+
+                    # If daily quota exhausted or model not found, disable model and switch immediately
+                    if "per day limit exceeded" in err_msg or "404" in err_msg:
+                        print(f"[Extract] Model {model} exceeded daily quota / not found. Disabling for session.")
+                        self.DISABLED_MODELS.add(model)
+                        break
+
+                    delay = self.delay * (2 ** (attempt - 1))
+                    if "429" in err_msg:
+                        delay = max(delay, 5.0)  # Pacing on rate limit
+                    if attempt < self.retry:
+                        time.sleep(delay)
+                    else:
+                        break  # Try next model
+
         return None
 
 
 if __name__ == "__main__":
-    prompt_path = Path(__file__).parent / "prompt" / "extract.md"
-    prompt_text = prompt_path.read_text(encoding="utf-8") if prompt_path.exists() else ""
-    extractor = Extraction(
-        api_key="AIzaSyD7gmnWonl8NSANcSQBRPwR26Ir5BBsQCY",
-        model_name="gemini-3.8-flash",
-        system_instruction=prompt_text,
-    )
-    test_q = "Chị A được cấp giấy chứng nhận sở hữu bất động sản vào tháng 4/2012. Tháng 1/2013 sáp nhập tài sản."
-    res = extractor.generate(test_q)
-    print("Test extract result:", json.dumps(res, ensure_ascii=False, indent=2))
+    with open("data/extract/prompt/extract.md", "r", encoding="utf-8") as f:
+        instruction = f.read()
+
+    extractor = Extraction(model_name="gemini-3.1-flash-lite", system_instruction=instruction)
+
+    test_prompt = """CÂU HỎI:
+    Tháng 8/2023 tôi bị kết án 3 năm tù nhưng cho hưởng án treo. Tháng 3/2026 tôi chấp hành xong thời gian thử thách. Đến ngày 06/02/2026 tôi có hành vi trộm cắp tài sản trị giá 4 triệu đồng. Vậy tôi có phạm tội không và áp dụng quy định nào?
+
+    THỜI ĐIỂM ĐĂNG HỎI: 20/02/2026"""
+
+    result = extractor.generate(test_prompt)
+    print(json.dumps(result, ensure_ascii=False, indent=2))

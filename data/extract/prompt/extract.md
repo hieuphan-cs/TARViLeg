@@ -55,14 +55,20 @@ Hãy phân tích mục đích pháp lý cốt lõi của câu hỏi:
 - **Trường hợp A: Đánh giá tính hợp pháp, hiệu lực, trách nhiệm hoặc hệ quả của một hành vi/giao dịch/sự kiện đã diễn ra trong quá khứ**
   -> **Chọn `insert_time_type = "event_time"`**
   -> Quy định áp dụng là quy định có hiệu lực tại thời điểm sự việc/hành vi đó diễn ra (nguyên tắc áp dụng theo thời điểm thực hiện hành vi).
-  -> Dấu hiệu: Câu hỏi nhằm phán xét: "...có hợp pháp không?", "...có bị vô hiệu không?", "...có bị thu hồi/xử phạt không?", "...quyền thừa kế/tài sản phát sinh từ sự kiện đó thế nào?".
+  -> Dấu hiệu: Câu hỏi nhằm phán xét: "...có hợp pháp không?", "...có bị vô hiệu không?", "...có bị thu hồi/xử phạt không?", "...quyền thừa kế/tài sản phát sinh từ sự kiện đó thế nào?", "...đơn vị xử lý kỷ luật/chế tài đối với sự việc đó như thế nào?".
+  -> `insert_time` lấy theo mốc `event_time.time` của sự kiện kích hoạt trọng tâm.
+
 - **Trường hợp B: Yêu cầu hướng dẫn thủ tục hành chính, giải quyết quyền lợi hoặc khởi kiện ở HIỆN TẠI / TƯƠNG LAI**
   -> **Chọn `insert_time_type = "query_time"`**
   -> Mọi tình tiết trong quá khứ chỉ là bối cảnh/tình trạng nhân thân. Thủ tục hành chính, hồ sơ, trình tự áp dụng theo luật hiện hành tại thời điểm thực hiện thủ tục / thời điểm hỏi.
   -> Dấu hiệu: "...nay tôi muốn làm thủ tục thì làm thế nào?", "...bây giờ nộp hồ sơ ở đâu?", "...thời hạn giải quyết là bao lâu?".
-  -> `insert_time` lấy theo `query_time` (nếu có mốc hỏi cụ thể; nếu không có mốc hỏi cụ thể thì để `null`).
-- **Trường hợp C: Câu hỏi lý thuyết, nguyên tắc chung không gắn với vụ việc cụ thể**
-  -> **Chọn `insert_time_type = "query_time"`**, `insert_time = null`.
+  -> **Xác định `insert_time`**:
+     * Nếu trong câu hỏi hoặc ngữ cảnh có nêu thời điểm hỏi (hoặc mục "THỜI ĐIỂM ĐĂNG HỎI" / published_at): `insert_time` = `query_time`.
+     * Nếu không có thời điểm hỏi cụ thể nhưng vụ việc gắn với một sự kiện pháp lý vừa diễn ra (ví dụ: vừa bị xử phạt, vừa có bản án tuyên ngày X): lấy mốc thời gian của sự kiện đó làm neo tra cứu.
+     * Nếu hoàn toàn không có mốc thời gian nào: để `insert_time = null`.
+
+- **Trường hợp C: Câu hỏi lý thuyết, nguyên tắc chung không gắn với vụ việc hay mốc thời gian cụ thể**
+  -> **Chọn `insert_time_type = "query_time"`**, `insert_time = null` (nếu không có thời điểm đăng). Nếu có thời điểm đăng câu hỏi, lấy theo thời điểm đăng.
 
 ---
 
