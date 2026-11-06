@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-05",
+  "status": "passed",
+  "scope": "query_time_approval_consolidation_not_legal_validation",
+  "queries": 30,
+  "unique_query_ids": 30,
+  "scope_decisions_user_accepted": 30,
+  "pending_scope_decisions": 0,
+  "point_time_conventions": 21,
+  "other_time_handling": 9,
+  "newly_accepted_decisions": 22,
+  "original_query_texts_preserved": 30,
+  "decision_references_verified": 30,
+  "scope_checks": [
+    "exact_22_item_approval_plan",
+    "prior_8_decisions_preserved",
+    "q1_day_remains_unknown",
+    "q7_year_preserved",
+    "q9_history_and_lookup_day_separate",
+    "q23_since_inclusive_preserved",
+    "no_topical_or_legal_gold_claims"
+  ],
+  "protected_files_unchanged": 76,
+  "external_model_api_calls": 0,
+  "retrieval_experiments_run": 0
+}

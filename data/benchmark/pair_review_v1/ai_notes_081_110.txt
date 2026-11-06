@@ -1,0 +1,30 @@
+P081|1|điểm d khoản 2 Điều 142 Luật Đất đai|Đoạn thẩm quyền dẫn tới điều luật về cấp giấy có thể cần đối chiếu, nhưng không chứa điều kiện cấp lần đầu cho lịch sử đất người hỏi.|needs_cross_reference
+P082|0|mức độ chênh lệch tối đa|Yếu tố điều chỉnh giá đất so sánh không xác định điều kiện cấp giấy lần đầu.|different_legal_issue
+P083|0|Khi biên tập bản đồ địa chính|Kỹ thuật trình bày thửa đất trên bản đồ không giải quyết điều kiện công nhận quyền khi không còn giấy tờ.|different_legal_issue
+P084|1|không có giấy tờ về quyền sử dụng đất|Có nhóm đất không giấy tờ và dẫn Điều 138, nhưng đoạn thuộc bồi thường thu hồi và thiếu điều kiện cấp giấy cho đất do xã cấp đổi.|needs_cross_reference
+P085|0|cá nhân trực tiếp sản xuất nông nghiệp|Đoạn nói trường hợp bồi thường đất nông nghiệp không đủ điều kiện cấp giấy, khác yêu cầu cấp lần đầu cho đất ở/vườn do xã cấp đổi.|different_case_conditions
+P086|0|giám định vết thương còn sót|Thủ tục thương binh còn mảnh kim khí không liên quan công nhận quyền sử dụng đất; trùng mảnh/giấy tờ không tạo relevance.|lexical_false_positive
+P087|0|Hồ sơ chuyển đổi quyền sử dụng đất gồm hợp đồng chuyển đổi|Thủ tục chuyển đổi quyền giữa hộ/cá nhân không phải điều kiện cấp giấy lần đầu cho đất do xã cấp đổi không còn hồ sơ.|different_legal_transaction
+P088|1|đất có vi phạm pháp luật về đất đai trước ngày 01 tháng 7 năm 2014|Dẫn nhóm xem xét cấp giấy cho đất có vi phạm là thông tin định hướng, nhưng chưa xác định trường hợp xã cấp đổi thuộc nhóm này và thiếu điều kiện ở Điều 139.|needs_case_conditions,needs_cross_reference
+P089|0|tổng hạn mức giao đất không quá năm héc ta|Hạn mức giao các loại đất nông nghiệp không trả lời điều kiện cấp giấy lần đầu của gia đình.|different_legal_issue
+P090|0|Xác định lại diện tích đất ở|Thẩm quyền xác định lại diện tích đất ở khác việc cấp giấy lần đầu khi chưa có giấy tờ.|different_procedure
+P091|0|xây dựng dự toán kinh phí|Lập dự toán chi phí học tập không xác định học sinh cư trú khó khăn học nơi thuận lợi có thuộc đối tượng hỗ trợ hay không.|different_legal_role
+P092|0|trong các cơ sở giáo dục nghề nghiệp, cơ sở giáo dục đại học|Nhóm giảm/hỗ trợ học phí cho giáo dục nghề nghiệp và đại học khác học sinh THPT xin hỗ trợ chi phí học tập.|different_school_level,different_benefit
+P093|0|là người khuyết tật|Điều kiện hỗ trợ do khuyết tật không được nêu trong tình huống hỏi theo vùng cư trú/nơi học.|different_case_conditions
+P094|0|Ngân sách trung ương hỗ trợ|Cơ chế ngân sách không trả lời điều kiện cá nhân hưởng hỗ trợ chi phí học tập.|different_legal_role
+P095|0|sinh viên sư phạm|Loại trừ người hưởng chính sách sinh viên sư phạm không phù hợp học sinh THPT được hỏi.|different_school_level
+P096|0|mức hỗ trợ học phí|Lập dự toán hỗ trợ học phí không phải điều kiện hỗ trợ chi phí học tập, dù có cụm không phân biệt nơi cư trú.|different_benefit
+P097|2|học sinh phổ thông|Quy định trực tiếp nhóm hỗ trợ chi phí học tập theo vùng khó khăn trong phiên bản cũ, có giá trị nội dung cho tiểu nhu cầu đối tượng; thời gian hiệu lực chấm riêng.|historical_version,partial_question_coverage
+P098|0|mồ côi cả cha lẫn mẹ|Nhóm hỗ trợ do mồ côi không giải quyết điều kiện vùng cư trú và nơi học đang hỏi.|different_case_conditions
+P099|2|hoặc học tại cơ sở giáo dục trên địa bàn khác|Trực tiếp quy định kết hợp nơi thường trú/nơi học và ngoại lệ học địa bàn khác khi không có cơ sở giáo dục, đúng trọng tâm tình huống.|needs_case_conditions
+P100|0|người dân tộc thiểu số rất ít người|Miễn học phí theo dân tộc rất ít người khác hỗ trợ chi phí học tập theo vùng của câu hỏi.|different_benefit
+P101|1|Các khoản phụ cấp, bổ sung khác, trợ cấp, tiền thưởng|Có thông tin về thỏa thuận thưởng/phụ cấp trong hợp đồng, nhưng không quy định khoản nào tính vào tiền lương đóng BHXH.|needs_cross_reference
+P102|0|Mức đóng bảo hiểm xã hội tự nguyện hằng tháng|Công thức đóng tự nguyện theo thu nhập lựa chọn khác tiền lương đóng bắt buộc và thưởng KPI của người lao động.|different_insurance_regime
+P103|2|không bao gồm các chế độ và phúc lợi khác như thưởng|Quy định trực tiếp khoản thưởng và phúc lợi bị loại khỏi tiền lương đóng BHXH, hỗ trợ phân loại khoản KPI; cần đối chiếu tính chất khoản thực trả và phiên bản.|needs_case_conditions,historical_version
+P104|0|Người lao động quy định tại các điểm|Đoạn chỉ dẫn nhóm đối tượng áp dụng, không xác định cấu phần lương hay thưởng đóng BHXH.|needs_cross_reference
+P105|0|người quản lý doanh nghiệp, Kiểm soát viên|Cơ chế thưởng quản lý doanh nghiệp nhà nước không xác định tiền lương đóng BHXH cho khoản KPI người lao động.|different_position
+P106|0|Mức hưởng trợ cấp tai nạn lao động, bệnh nghề nghiệp|Tính trợ cấp tai nạn/bệnh nghề nghiệp không quy định đưa thưởng KPI vào căn cứ đóng BHXH.|different_benefit
+P107|2|không bao gồm các khoản bổ sung khác phụ thuộc hoặc biến động theo năng suất lao động|Trực tiếp phân biệt khoản bổ sung ổn định với khoản phụ thuộc năng suất/chất lượng, đúng tình huống thưởng dựa KPI.|needs_case_conditions
+P108|0|khi chấm dứt hợp đồng lao động|Quyền nhận sổ xác nhận bảo hiểm thất nghiệp khi thôi việc không trả lời căn cứ đóng từ khoản thưởng.|different_legal_issue
+P109|0|0,5% vào quỹ bảo hiểm tai nạn lao động, bệnh nghề nghiệp|Tỷ lệ đóng của người sử dụng lao động không xác định thưởng KPI có thuộc tiền lương đóng BHXH hay không.|different_legal_issue
+P110|0|phù hợp với yêu cầu của vị trí việc làm được tuyển dụng|Điều kiện kinh nghiệm tuyển dụng viên chức không phải phân loại tiền thưởng làm căn cứ đóng BHXH.|different_legal_issue

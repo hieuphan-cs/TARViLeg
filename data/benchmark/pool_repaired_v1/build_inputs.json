@@ -1,0 +1,28 @@
+{
+  "repair_script_sha256": "32a62048787ba2a534e7ef28a127a96551bed798a6047550d3c6ca02e88141e1",
+  "extractor_sha256": "05005eb74636a8ce8c1207e2d41c00b7edd6f5c828284f214872246619460a1f",
+  "addition_file_sha256": "1946b8c39595e4eaa103a682712c46830a209194a815160e7192b844543a9e34",
+  "evidence_files_sha256": {
+    "sources/06_2026_gazette.pdf": "3e73bdc887ed282b686ffc8391484435ce3db83dfa8a14aa7b6d7bd037f3e8ed",
+    "sources/source_manifest.json": "cbf403946e9d0d853439e6ceaa18949ae67429639aa3d1c5f6dd934146eb95f3",
+    "sources/06_2026_gazette_p08.png": "57232114093f40f38aa3bb792ece6741c3ffdf649c40fb6f4a75058fe2d8e7f9",
+    "sources/portal_50_2026.txt": "96737249a7787a27d7a8f8aa318427dfd09e98283a4ee9cb57ee5978088c8be8",
+    "sources/06_2026_gazette_p01.png": "b80c6a8864642e473eebb2ab2d88612f981828c92798eb5859ac6588b238530d",
+    "sources/cantho_25_2025.txt": "b09c5f47bf49ce14274e8399373065a52948980d9a5730fff73f63c4491c8cfb",
+    "sources/06_2026_portal.pdf.pages.json": "e2185acfcb7b302f9279248ec31369ebf6b79ba70b8e6e2d9fdaf2f2843b33ea",
+    "sources/portal_50_2026.html": "cbd63dd5434a85498a73ff302e6abf45f1beafe4656d60fbfbd92cf54b6015bf",
+    "sources/cantho_25_2025.html": "e5fad4622f6efdb543eac708536b25ce542769b14a65b974fbbac9565f4050a5",
+    "sources/06_2026_portal_p01.png": "965ce503d4df958f9d506042e4adf1b42739725bdc96b526726e706e058f39d4",
+    "sources/06_2026_portal.pdf": "572a0769048a3c6859012bf6e9f0e6a1f7ca4074fe753905cf070e1d213221c6",
+    "sources/06_2026_gazette.pdf.pages.json": "7c1210078348b28c81918f31e8b68d45567ffd5e6b937808085b3eeb2326d98a"
+  },
+  "external_model_api_calls": 0,
+  "ranking_experiments": 0,
+  "selection_policy": "Remove verified aliases; refill to ten. Issuer-only documents with newly sourced regulation use BM25 over all its clauses; other holes use original full-corpus BM25. Query-only last request marker, first 40 distinct non-stopword tokens, OR, ascending bm25/rowid, top500; skip repeated legal key. No answer, labels, temporal filter or proposed-model scores in refill.",
+  "unresolved": [
+    "50/2026/TT-BTC source status conflict retained as two observations, both unknown",
+    "AI labels pending human/expert adjudication",
+    "repaired pool is not historical experiment pool",
+    "new admission source has inherited start, subsequent validity history unknown"
+  ]
+}

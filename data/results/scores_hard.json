@@ -1,0 +1,943 @@
+{
+  "schema_version": "tarvileg.fixed-pool-evaluation.v1",
+  "created_at_utc": "2026-11-06T14:12:04.418619+00:00",
+  "benchmark_status": "frozen_gold",
+  "scope": "fixed_candidate_pool",
+  "judgment_origin": "automated_silver_not_human_gold",
+  "metric_scale": "fraction_0_to_1",
+  "temporal_scope": "metadata_interval_compatibility_conservative",
+  "manifest_sha256": "e68084e3765ac9558af00ce46fd2252734083f9e1bef6c95d482e1741f6391b7",
+  "rankings_sha256": "c793b49540cbbdc6827477dc7bb774ae3bcd75701faaa52fd1deeac3d52d3042",
+  "evaluator_sha256": "f5b995a0374ad5ad44b9928f354f9760031cd2ddac6bdc949a64fe14521f4906",
+  "query_count": 30,
+  "topical": {
+    "Hit@1": {
+      "mean": 0.8333333333333334,
+      "n": 30,
+      "excluded": 0
+    },
+    "Hit@3": {
+      "mean": 0.9666666666666667,
+      "n": 30,
+      "excluded": 0
+    },
+    "Recall@3": {
+      "mean": 0.5349867724867725,
+      "n": 30,
+      "excluded": 0
+    },
+    "MRR@5": {
+      "mean": 0.9027777777777778,
+      "n": 30,
+      "excluded": 0
+    },
+    "NDCG@5": {
+      "mean": 0.7024090572527739,
+      "n": 30,
+      "excluded": 0
+    }
+  },
+  "temporal": {
+    "Hit@1": {
+      "mean": 0.5,
+      "n": 4,
+      "excluded": 26
+    },
+    "Hit@3": {
+      "mean": 0.75,
+      "n": 4,
+      "excluded": 26
+    },
+    "Recall@3": {
+      "mean": 0.5833333333333334,
+      "n": 4,
+      "excluded": 26
+    },
+    "MRR@5": {
+      "mean": 0.6458333333333334,
+      "n": 4,
+      "excluded": 26
+    },
+    "NDCG@5": {
+      "mean": 0.7160950540598975,
+      "n": 4,
+      "excluded": 26
+    }
+  },
+  "diagnostics": {
+    "ConfirmedTemporal@3": {
+      "mean": 0.492063492063492,
+      "n": 21,
+      "excluded": 9
+    },
+    "Unknown@3": {
+      "mean": 0.5079365079365079,
+      "n": 21,
+      "excluded": 9
+    },
+    "ReturnedCoverage@3": {
+      "mean": 1.0,
+      "n": 30,
+      "excluded": 0
+    }
+  },
+  "temporal_excluded_query_count": 26,
+  "temporal_exclusion_reason_counts": {
+    "query_time_not_eligible": 9,
+    "unknown_temporal_judgment_in_pool": 26,
+    "no_known_temporally_valid_positive": 2
+  },
+  "notes": [
+    "Macro mean over non-null values; each metric exposes its denominator.",
+    "Temporal exclusion reason counts overlap and must not be summed as query counts.",
+    "Unknown is not an invalid label. Temporal ranking scores require all pool temporal labels known.",
+    "ConfirmedTemporal@3 and Unknown@3 use denominator 3, excluding queries with ineligible target time.",
+    "ReturnedCoverage@3 uses all queries; empty rankings have zero coverage and no temporal reward.",
+    "Metrics describe the fixed candidate pool and automated silver labels, not full-corpus or human-gold performance."
+  ],
+  "per_query": [
+    {
+      "query_id": "84901",
+      "returned_count": 10,
+      "topical_positive_count": 1,
+      "known_temporal_positive_count": 1,
+      "topical": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0
+      },
+      "temporal": {
+        "Hit@1": null,
+        "Hit@3": null,
+        "Recall@3": null,
+        "MRR@5": null,
+        "NDCG@5": null
+      },
+      "temporal_exclusion_reasons": [
+        "query_time_not_eligible",
+        "unknown_temporal_judgment_in_pool"
+      ],
+      "diagnostics": {
+        "ConfirmedTemporal@3": null,
+        "Unknown@3": null,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "85203",
+      "returned_count": 10,
+      "topical_positive_count": 3,
+      "known_temporal_positive_count": 3,
+      "topical": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 0.3333333333333333,
+        "MRR@5": 1.0,
+        "NDCG@5": 0.6272764569614688
+      },
+      "temporal": {
+        "Hit@1": null,
+        "Hit@3": null,
+        "Recall@3": null,
+        "MRR@5": null,
+        "NDCG@5": null
+      },
+      "temporal_exclusion_reasons": [
+        "unknown_temporal_judgment_in_pool"
+      ],
+      "diagnostics": {
+        "ConfirmedTemporal@3": 0.6666666666666666,
+        "Unknown@3": 0.3333333333333333,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "85231",
+      "returned_count": 10,
+      "topical_positive_count": 3,
+      "known_temporal_positive_count": 1,
+      "topical": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 0.6666666666666666,
+        "MRR@5": 1.0,
+        "NDCG@5": 0.7939234660462212
+      },
+      "temporal": {
+        "Hit@1": null,
+        "Hit@3": null,
+        "Recall@3": null,
+        "MRR@5": null,
+        "NDCG@5": null
+      },
+      "temporal_exclusion_reasons": [
+        "unknown_temporal_judgment_in_pool"
+      ],
+      "diagnostics": {
+        "ConfirmedTemporal@3": 0.3333333333333333,
+        "Unknown@3": 0.6666666666666666,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "85366",
+      "returned_count": 10,
+      "topical_positive_count": 3,
+      "known_temporal_positive_count": 2,
+      "topical": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 0.3333333333333333,
+        "MRR@5": 1.0,
+        "NDCG@5": 0.6508205185601091
+      },
+      "temporal": {
+        "Hit@1": null,
+        "Hit@3": null,
+        "Recall@3": null,
+        "MRR@5": null,
+        "NDCG@5": null
+      },
+      "temporal_exclusion_reasons": [
+        "unknown_temporal_judgment_in_pool"
+      ],
+      "diagnostics": {
+        "ConfirmedTemporal@3": 0.0,
+        "Unknown@3": 1.0,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "87484",
+      "returned_count": 10,
+      "topical_positive_count": 5,
+      "known_temporal_positive_count": 4,
+      "topical": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 0.4,
+        "MRR@5": 1.0,
+        "NDCG@5": 0.7854672967601968
+      },
+      "temporal": {
+        "Hit@1": null,
+        "Hit@3": null,
+        "Recall@3": null,
+        "MRR@5": null,
+        "NDCG@5": null
+      },
+      "temporal_exclusion_reasons": [
+        "unknown_temporal_judgment_in_pool"
+      ],
+      "diagnostics": {
+        "ConfirmedTemporal@3": 0.6666666666666666,
+        "Unknown@3": 0.3333333333333333,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "87575",
+      "returned_count": 10,
+      "topical_positive_count": 2,
+      "known_temporal_positive_count": 1,
+      "topical": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 0.9639404333166532
+      },
+      "temporal": {
+        "Hit@1": null,
+        "Hit@3": null,
+        "Recall@3": null,
+        "MRR@5": null,
+        "NDCG@5": null
+      },
+      "temporal_exclusion_reasons": [
+        "unknown_temporal_judgment_in_pool"
+      ],
+      "diagnostics": {
+        "ConfirmedTemporal@3": 0.3333333333333333,
+        "Unknown@3": 0.6666666666666666,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "88055",
+      "returned_count": 10,
+      "topical_positive_count": 3,
+      "known_temporal_positive_count": 2,
+      "topical": {
+        "Hit@1": 0.0,
+        "Hit@3": 1.0,
+        "Recall@3": 0.3333333333333333,
+        "MRR@5": 0.5,
+        "NDCG@5": 0.15273311123869335
+      },
+      "temporal": {
+        "Hit@1": null,
+        "Hit@3": null,
+        "Recall@3": null,
+        "MRR@5": null,
+        "NDCG@5": null
+      },
+      "temporal_exclusion_reasons": [
+        "query_time_not_eligible",
+        "unknown_temporal_judgment_in_pool"
+      ],
+      "diagnostics": {
+        "ConfirmedTemporal@3": null,
+        "Unknown@3": null,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "88122",
+      "returned_count": 10,
+      "topical_positive_count": 8,
+      "known_temporal_positive_count": 4,
+      "topical": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 0.25,
+        "MRR@5": 1.0,
+        "NDCG@5": 0.6416121278072446
+      },
+      "temporal": {
+        "Hit@1": null,
+        "Hit@3": null,
+        "Recall@3": null,
+        "MRR@5": null,
+        "NDCG@5": null
+      },
+      "temporal_exclusion_reasons": [
+        "unknown_temporal_judgment_in_pool"
+      ],
+      "diagnostics": {
+        "ConfirmedTemporal@3": 0.3333333333333333,
+        "Unknown@3": 0.6666666666666666,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "88155",
+      "returned_count": 10,
+      "topical_positive_count": 4,
+      "known_temporal_positive_count": 1,
+      "topical": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 0.75,
+        "MRR@5": 1.0,
+        "NDCG@5": 0.9055866445611575
+      },
+      "temporal": {
+        "Hit@1": null,
+        "Hit@3": null,
+        "Recall@3": null,
+        "MRR@5": null,
+        "NDCG@5": null
+      },
+      "temporal_exclusion_reasons": [
+        "unknown_temporal_judgment_in_pool"
+      ],
+      "diagnostics": {
+        "ConfirmedTemporal@3": 0.3333333333333333,
+        "Unknown@3": 0.6666666666666666,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "88179",
+      "returned_count": 10,
+      "topical_positive_count": 2,
+      "known_temporal_positive_count": 1,
+      "topical": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 0.5,
+        "MRR@5": 1.0,
+        "NDCG@5": 0.6131471927654584
+      },
+      "temporal": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0
+      },
+      "temporal_exclusion_reasons": [],
+      "diagnostics": {
+        "ConfirmedTemporal@3": 1.0,
+        "Unknown@3": 0.0,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "88224",
+      "returned_count": 10,
+      "topical_positive_count": 3,
+      "known_temporal_positive_count": 2,
+      "topical": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 0.6666666666666666,
+        "MRR@5": 1.0,
+        "NDCG@5": 0.4635819942403664
+      },
+      "temporal": {
+        "Hit@1": null,
+        "Hit@3": null,
+        "Recall@3": null,
+        "MRR@5": null,
+        "NDCG@5": null
+      },
+      "temporal_exclusion_reasons": [
+        "unknown_temporal_judgment_in_pool"
+      ],
+      "diagnostics": {
+        "ConfirmedTemporal@3": 0.6666666666666666,
+        "Unknown@3": 0.3333333333333333,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "88528",
+      "returned_count": 10,
+      "topical_positive_count": 6,
+      "known_temporal_positive_count": 0,
+      "topical": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 0.5,
+        "MRR@5": 1.0,
+        "NDCG@5": 0.7979168917078058
+      },
+      "temporal": {
+        "Hit@1": null,
+        "Hit@3": null,
+        "Recall@3": null,
+        "MRR@5": null,
+        "NDCG@5": null
+      },
+      "temporal_exclusion_reasons": [
+        "unknown_temporal_judgment_in_pool",
+        "no_known_temporally_valid_positive"
+      ],
+      "diagnostics": {
+        "ConfirmedTemporal@3": 0.0,
+        "Unknown@3": 1.0,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "88638",
+      "returned_count": 10,
+      "topical_positive_count": 7,
+      "known_temporal_positive_count": 4,
+      "topical": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 0.2857142857142857,
+        "MRR@5": 1.0,
+        "NDCG@5": 0.74135106004144
+      },
+      "temporal": {
+        "Hit@1": null,
+        "Hit@3": null,
+        "Recall@3": null,
+        "MRR@5": null,
+        "NDCG@5": null
+      },
+      "temporal_exclusion_reasons": [
+        "unknown_temporal_judgment_in_pool"
+      ],
+      "diagnostics": {
+        "ConfirmedTemporal@3": 0.6666666666666666,
+        "Unknown@3": 0.3333333333333333,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "89020",
+      "returned_count": 10,
+      "topical_positive_count": 5,
+      "known_temporal_positive_count": 2,
+      "topical": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 0.6,
+        "MRR@5": 1.0,
+        "NDCG@5": 0.6651541613665911
+      },
+      "temporal": {
+        "Hit@1": null,
+        "Hit@3": null,
+        "Recall@3": null,
+        "MRR@5": null,
+        "NDCG@5": null
+      },
+      "temporal_exclusion_reasons": [
+        "unknown_temporal_judgment_in_pool"
+      ],
+      "diagnostics": {
+        "ConfirmedTemporal@3": 0.0,
+        "Unknown@3": 1.0,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "89214",
+      "returned_count": 10,
+      "topical_positive_count": 4,
+      "known_temporal_positive_count": 2,
+      "topical": {
+        "Hit@1": 0.0,
+        "Hit@3": 1.0,
+        "Recall@3": 0.5,
+        "MRR@5": 0.5,
+        "NDCG@5": 0.6463642229169531
+      },
+      "temporal": {
+        "Hit@1": null,
+        "Hit@3": null,
+        "Recall@3": null,
+        "MRR@5": null,
+        "NDCG@5": null
+      },
+      "temporal_exclusion_reasons": [
+        "unknown_temporal_judgment_in_pool"
+      ],
+      "diagnostics": {
+        "ConfirmedTemporal@3": 0.6666666666666666,
+        "Unknown@3": 0.3333333333333333,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "89524",
+      "returned_count": 10,
+      "topical_positive_count": 3,
+      "known_temporal_positive_count": 2,
+      "topical": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 0.6666666666666666,
+        "MRR@5": 1.0,
+        "NDCG@5": 0.9072836011519267
+      },
+      "temporal": {
+        "Hit@1": null,
+        "Hit@3": null,
+        "Recall@3": null,
+        "MRR@5": null,
+        "NDCG@5": null
+      },
+      "temporal_exclusion_reasons": [
+        "query_time_not_eligible",
+        "unknown_temporal_judgment_in_pool"
+      ],
+      "diagnostics": {
+        "ConfirmedTemporal@3": null,
+        "Unknown@3": null,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "89649",
+      "returned_count": 10,
+      "topical_positive_count": 3,
+      "known_temporal_positive_count": 2,
+      "topical": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 0.3333333333333333,
+        "MRR@5": 1.0,
+        "NDCG@5": 0.7262287617954056
+      },
+      "temporal": {
+        "Hit@1": null,
+        "Hit@3": null,
+        "Recall@3": null,
+        "MRR@5": null,
+        "NDCG@5": null
+      },
+      "temporal_exclusion_reasons": [
+        "unknown_temporal_judgment_in_pool"
+      ],
+      "diagnostics": {
+        "ConfirmedTemporal@3": 0.0,
+        "Unknown@3": 1.0,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "89671",
+      "returned_count": 10,
+      "topical_positive_count": 8,
+      "known_temporal_positive_count": 4,
+      "topical": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 0.375,
+        "MRR@5": 1.0,
+        "NDCG@5": 0.5951870365044539
+      },
+      "temporal": {
+        "Hit@1": null,
+        "Hit@3": null,
+        "Recall@3": null,
+        "MRR@5": null,
+        "NDCG@5": null
+      },
+      "temporal_exclusion_reasons": [
+        "query_time_not_eligible",
+        "unknown_temporal_judgment_in_pool"
+      ],
+      "diagnostics": {
+        "ConfirmedTemporal@3": null,
+        "Unknown@3": null,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "89737",
+      "returned_count": 10,
+      "topical_positive_count": 4,
+      "known_temporal_positive_count": 0,
+      "topical": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 0.25,
+        "MRR@5": 1.0,
+        "NDCG@5": 0.30402729049505856
+      },
+      "temporal": {
+        "Hit@1": null,
+        "Hit@3": null,
+        "Recall@3": null,
+        "MRR@5": null,
+        "NDCG@5": null
+      },
+      "temporal_exclusion_reasons": [
+        "query_time_not_eligible",
+        "unknown_temporal_judgment_in_pool",
+        "no_known_temporally_valid_positive"
+      ],
+      "diagnostics": {
+        "ConfirmedTemporal@3": null,
+        "Unknown@3": null,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "89937",
+      "returned_count": 10,
+      "topical_positive_count": 5,
+      "known_temporal_positive_count": 1,
+      "topical": {
+        "Hit@1": 0.0,
+        "Hit@3": 1.0,
+        "Recall@3": 0.2,
+        "MRR@5": 0.5,
+        "NDCG@5": 0.2927091209773204
+      },
+      "temporal": {
+        "Hit@1": null,
+        "Hit@3": null,
+        "Recall@3": null,
+        "MRR@5": null,
+        "NDCG@5": null
+      },
+      "temporal_exclusion_reasons": [
+        "unknown_temporal_judgment_in_pool"
+      ],
+      "diagnostics": {
+        "ConfirmedTemporal@3": 0.3333333333333333,
+        "Unknown@3": 0.6666666666666666,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "90022",
+      "returned_count": 10,
+      "topical_positive_count": 3,
+      "known_temporal_positive_count": 2,
+      "topical": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 0.6666666666666666,
+        "MRR@5": 1.0,
+        "NDCG@5": 0.7075790686744426
+      },
+      "temporal": {
+        "Hit@1": null,
+        "Hit@3": null,
+        "Recall@3": null,
+        "MRR@5": null,
+        "NDCG@5": null
+      },
+      "temporal_exclusion_reasons": [
+        "unknown_temporal_judgment_in_pool"
+      ],
+      "diagnostics": {
+        "ConfirmedTemporal@3": 0.3333333333333333,
+        "Unknown@3": 0.6666666666666666,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "90033",
+      "returned_count": 10,
+      "topical_positive_count": 4,
+      "known_temporal_positive_count": 3,
+      "topical": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 0.75,
+        "MRR@5": 1.0,
+        "NDCG@5": 0.9260446319296772
+      },
+      "temporal": {
+        "Hit@1": null,
+        "Hit@3": null,
+        "Recall@3": null,
+        "MRR@5": null,
+        "NDCG@5": null
+      },
+      "temporal_exclusion_reasons": [
+        "query_time_not_eligible",
+        "unknown_temporal_judgment_in_pool"
+      ],
+      "diagnostics": {
+        "ConfirmedTemporal@3": null,
+        "Unknown@3": null,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "90315",
+      "returned_count": 10,
+      "topical_positive_count": 5,
+      "known_temporal_positive_count": 5,
+      "topical": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 0.6,
+        "MRR@5": 1.0,
+        "NDCG@5": 0.9444537180991301
+      },
+      "temporal": {
+        "Hit@1": null,
+        "Hit@3": null,
+        "Recall@3": null,
+        "MRR@5": null,
+        "NDCG@5": null
+      },
+      "temporal_exclusion_reasons": [
+        "query_time_not_eligible",
+        "unknown_temporal_judgment_in_pool"
+      ],
+      "diagnostics": {
+        "ConfirmedTemporal@3": null,
+        "Unknown@3": null,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "90504",
+      "returned_count": 10,
+      "topical_positive_count": 2,
+      "known_temporal_positive_count": 1,
+      "topical": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 0.9639404333166532
+      },
+      "temporal": {
+        "Hit@1": null,
+        "Hit@3": null,
+        "Recall@3": null,
+        "MRR@5": null,
+        "NDCG@5": null
+      },
+      "temporal_exclusion_reasons": [
+        "query_time_not_eligible",
+        "unknown_temporal_judgment_in_pool"
+      ],
+      "diagnostics": {
+        "ConfirmedTemporal@3": null,
+        "Unknown@3": null,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "90617",
+      "returned_count": 10,
+      "topical_positive_count": 2,
+      "known_temporal_positive_count": 2,
+      "topical": {
+        "Hit@1": 0.0,
+        "Hit@3": 0.0,
+        "Recall@3": 0.0,
+        "MRR@5": 0.25,
+        "NDCG@5": 0.5012658353418872
+      },
+      "temporal": {
+        "Hit@1": 0.0,
+        "Hit@3": 0.0,
+        "Recall@3": 0.0,
+        "MRR@5": 0.25,
+        "NDCG@5": 0.5012658353418872
+      },
+      "temporal_exclusion_reasons": [],
+      "diagnostics": {
+        "ConfirmedTemporal@3": 1.0,
+        "Unknown@3": 0.0,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "90643",
+      "returned_count": 10,
+      "topical_positive_count": 9,
+      "known_temporal_positive_count": 4,
+      "topical": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 0.2222222222222222,
+        "MRR@5": 1.0,
+        "NDCG@5": 0.46833353769986336
+      },
+      "temporal": {
+        "Hit@1": null,
+        "Hit@3": null,
+        "Recall@3": null,
+        "MRR@5": null,
+        "NDCG@5": null
+      },
+      "temporal_exclusion_reasons": [
+        "query_time_not_eligible",
+        "unknown_temporal_judgment_in_pool"
+      ],
+      "diagnostics": {
+        "ConfirmedTemporal@3": null,
+        "Unknown@3": null,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "90776",
+      "returned_count": 10,
+      "topical_positive_count": 1,
+      "known_temporal_positive_count": 1,
+      "topical": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0
+      },
+      "temporal": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0
+      },
+      "temporal_exclusion_reasons": [],
+      "diagnostics": {
+        "ConfirmedTemporal@3": 1.0,
+        "Unknown@3": 0.0,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "90872",
+      "returned_count": 10,
+      "topical_positive_count": 5,
+      "known_temporal_positive_count": 3,
+      "topical": {
+        "Hit@1": 0.0,
+        "Hit@3": 1.0,
+        "Recall@3": 0.2,
+        "MRR@5": 0.3333333333333333,
+        "NDCG@5": 0.3031246624382913
+      },
+      "temporal": {
+        "Hit@1": 0.0,
+        "Hit@3": 1.0,
+        "Recall@3": 0.3333333333333333,
+        "MRR@5": 0.3333333333333333,
+        "NDCG@5": 0.3631143808977028
+      },
+      "temporal_exclusion_reasons": [],
+      "diagnostics": {
+        "ConfirmedTemporal@3": 1.0,
+        "Unknown@3": 0.0,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "91094",
+      "returned_count": 10,
+      "topical_positive_count": 2,
+      "known_temporal_positive_count": 1,
+      "topical": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0
+      },
+      "temporal": {
+        "Hit@1": null,
+        "Hit@3": null,
+        "Recall@3": null,
+        "MRR@5": null,
+        "NDCG@5": null
+      },
+      "temporal_exclusion_reasons": [
+        "unknown_temporal_judgment_in_pool"
+      ],
+      "diagnostics": {
+        "ConfirmedTemporal@3": 0.3333333333333333,
+        "Unknown@3": 0.6666666666666666,
+        "ReturnedCoverage@3": 1.0
+      }
+    },
+    {
+      "query_id": "91219",
+      "returned_count": 10,
+      "topical_positive_count": 3,
+      "known_temporal_positive_count": 1,
+      "topical": {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@3": 0.6666666666666666,
+        "MRR@5": 1.0,
+        "NDCG@5": 0.9832184408687481
+      },
+      "temporal": {
+        "Hit@1": null,
+        "Hit@3": null,
+        "Recall@3": null,
+        "MRR@5": null,
+        "NDCG@5": null
+      },
+      "temporal_exclusion_reasons": [
+        "unknown_temporal_judgment_in_pool"
+      ],
+      "diagnostics": {
+        "ConfirmedTemporal@3": 0.6666666666666666,
+        "Unknown@3": 0.3333333333333333,
+        "ReturnedCoverage@3": 1.0
+      }
+    }
+  ]
+}

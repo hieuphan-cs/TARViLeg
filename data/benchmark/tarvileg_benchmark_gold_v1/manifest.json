@@ -1,0 +1,55 @@
+{
+  "status": "frozen_gold",
+  "scope": "fixed_candidate_pool",
+  "version": "1.0.0-gold",
+  "created_at": "2026-11-06T21:10:29.165285",
+  "artifacts_sha256": {
+    "queries.jsonl": "70e5a23d6300ac2b6fd74012c81245cdd1e088c215fcf67b27915e1a6a3fcbe4",
+    "candidate_pools.jsonl": "573da6e53286c1eced4eb541b43afde98aaf3f022f05c4def6fb5e909a13d327",
+    "corpus.jsonl": "7e22f9e1ce7094feb65e05888f66a457aa7791d07e8a7beb87bc85a63714b0f7",
+    "cases.jsonl": "d9fb84c9ae7b7d7a09c8ba55ae202d2e92ed4bbb9ed35e940012a873f55b1cc4",
+    "judgments.jsonl": "2463bb7b48f0195dbd70eacea99e3a68390fd3b3898b8d2f5af595f87fc62569",
+    "qrels_topical.tsv": "c762cb6a1ab54c881d759db2fa08e16b1f7272c2d5916955bd84fbea600329cc",
+    "qrels_temporal.tsv": "a3cbdb65296cfe802ff1bd5398db6533e59bb9230ba0adef3e80e56bf67d37a0",
+    "statistics.json": "3bda25d0d63af370def55aac923d68950e1e884ec057e85af6571531eadce581",
+    "BENCHMARK_STATUS.md": "bbf6bd4ce31f044b00a7d10fe6294da18c40fd53cdaa12a2052dd8087e0c1d8f"
+  },
+  "files": {
+    "queries.jsonl": {
+      "bytes": 70894,
+      "sha256": "70e5a23d6300ac2b6fd74012c81245cdd1e088c215fcf67b27915e1a6a3fcbe4"
+    },
+    "candidate_pools.jsonl": {
+      "bytes": 17805,
+      "sha256": "573da6e53286c1eced4eb541b43afde98aaf3f022f05c4def6fb5e909a13d327"
+    },
+    "corpus.jsonl": {
+      "bytes": 440899,
+      "sha256": "7e22f9e1ce7094feb65e05888f66a457aa7791d07e8a7beb87bc85a63714b0f7"
+    },
+    "cases.jsonl": {
+      "bytes": 469109,
+      "sha256": "d9fb84c9ae7b7d7a09c8ba55ae202d2e92ed4bbb9ed35e940012a873f55b1cc4"
+    },
+    "judgments.jsonl": {
+      "bytes": 122509,
+      "sha256": "2463bb7b48f0195dbd70eacea99e3a68390fd3b3898b8d2f5af595f87fc62569"
+    },
+    "qrels_topical.tsv": {
+      "bytes": 16960,
+      "sha256": "c762cb6a1ab54c881d759db2fa08e16b1f7272c2d5916955bd84fbea600329cc"
+    },
+    "qrels_temporal.tsv": {
+      "bytes": 16960,
+      "sha256": "a3cbdb65296cfe802ff1bd5398db6533e59bb9230ba0adef3e80e56bf67d37a0"
+    },
+    "statistics.json": {
+      "bytes": 683,
+      "sha256": "3bda25d0d63af370def55aac923d68950e1e884ec057e85af6571531eadce581"
+    },
+    "BENCHMARK_STATUS.md": {
+      "bytes": 2762,
+      "sha256": "bbf6bd4ce31f044b00a7d10fe6294da18c40fd53cdaa12a2052dd8087e0c1d8f"
+    }
+  }
+}

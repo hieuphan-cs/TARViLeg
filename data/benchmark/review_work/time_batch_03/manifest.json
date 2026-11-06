@@ -1,0 +1,51 @@
+{
+  "batch_id": "time_batch_03",
+  "created_on": "2026-11-05",
+  "timezone": "Asia/Saigon",
+  "status": "pending_user_review",
+  "new_queries": 20,
+  "carryover_queries": 2,
+  "new_as_of_proposals": 13,
+  "new_scope_preserving_proposals": 7,
+  "combined_as_of_proposals": 14,
+  "combined_scope_or_deferred_proposals": 8,
+  "user_accepted_in_this_batch": 0,
+  "prior_accepted_time_interpretations": 8,
+  "source_pages_read": 20,
+  "source_question_matches": 20,
+  "source_date_matches": 20,
+  "external_model_api_calls": 0,
+  "human_verified_legal_judgments": 0,
+  "source_queries": {
+    "path": "data/benchmark/pilot_v0_1/queries.jsonl",
+    "sha256": "f8ba086192c2ecb8f0b2883cb616cbbc5bb7db6609c1b0ad88527e38b1727a97"
+  },
+  "protected_files_unchanged": 67,
+  "artifacts": {
+    "DUYET_CHUNG_22_CAU.md": {
+      "sha256": "7a113cf965911e84c58b0c55c548bf8fddb070567526a87aa046c1c3992c8927"
+    },
+    "approval_plan.json": {
+      "sha256": "ba2a07d7dbf5ce3c9b76e940a4d55058a648b105d86847417a1510cd49e38dab"
+    },
+    "carryover_proposals.jsonl": {
+      "sha256": "f3b52f79b6a8fdc41daa087a9465e8de1e725584a8fb22235ef9601dee9b70fe"
+    },
+    "input_protection.json": {
+      "sha256": "c25cef976918ec740cb65236a2c0e1775487cc3d10b159d9575868d781b8698b"
+    },
+    "proposals.jsonl": {
+      "sha256": "a3337ffdd7f3f5bf0f186f145bd06f37b510bdd13e224fc9e53a771aa7924e56"
+    },
+    "query_snapshot.jsonl": {
+      "sha256": "8f8e47958543158d2e3a46843f509680387b987fc6377351cf6ad0351838505a"
+    },
+    "source_checks.jsonl": {
+      "sha256": "17619eddb718baa18f93740a373657dff76bcb825362715a2fbb73e578e43997"
+    },
+    "validation.json": {
+      "sha256": "da839817c037f38b3b7a63ce75c52fd70080bb3b2750d229d52a5d4b31593539"
+    }
+  },
+  "proposal_consistency_validation": "validation.json"
+}

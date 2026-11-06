@@ -1,0 +1,30 @@
+P141|2|Hạn mức này được xác định cho từng hộ gia đình, cá nhân|Trực tiếp quy định căn cứ hạn mức do cơ quan có thẩm quyền và thời điểm quyết định chuyển mục đích, hỗ trợ cách chọn hạn mức; cần đọc quy định địa phương để phân biệt tối thiểu/tối đa.|needs_local_rule
+P142|1|được tính theo hạn mức giao đất ở cho cá nhân|Làm rõ cách tính hạn mức hộ gia đình theo cá nhân, chưa tự trả lời lựa chọn tối thiểu/tối đa của Quyết định 61.|needs_local_rule
+P143|0|đã có thông báo thu tiền sử dụng đất|Điều khoản chuyển tiếp của Bắc Giang khác quy định hạn mức tại địa phương trong Quyết định 61 Hà Nội.|different_jurisdiction
+P144|0|giá đất trên bảng giá đất|Giá đất dùng trong công thức tiền sử dụng đất khác diện tích hạn mức tối thiểu/tối đa đang hỏi.|different_legal_issue
+P145|0|được ghi nợ số tiền sử dụng đất phải nộp|Ghi nợ tiền sử dụng đất không xác định diện tích hạn mức giao đất ở.|different_legal_issue
+P146|2|Hạn mức giao đất ở để tính tiền sử dụng đất|Nêu trực tiếp căn cứ và thời điểm chọn hạn mức khi tính tiền chuyển mục đích; còn cần điều khoản cụ thể địa phương để giải quyết tối thiểu/tối đa.|needs_local_rule
+P147|0|Người sử dụng đất theo quy định tại Điều 4 Luật Đất đai.|Chỉ nêu đối tượng áp dụng, không có nguyên tắc xác định hạn mức.|boilerplate_scope_only
+P148|1|hạn mức giao đất ở mức tối thiểu|Có quy định tối thiểu đúng văn bản Hà Nội, nhưng ngữ cảnh là công nhận quyền sử dụng đất theo lịch sử sử dụng, không trực tiếp là chuyển mục đích để giảm tiền.|different_procedure,needs_cross_reference
+P149|1|hạn mức giao đất ở mức tối đa|Có quy định tối đa theo lịch sử đất khi công nhận quyền, cần phân biệt với thủ tục chuyển mục đích của người hỏi.|different_procedure,needs_cross_reference
+P150|0|phần diện tích vượt hạn mức giao đất ở tối thiểu|Quy định giá khi vượt hạn mức tại Đức Trọng, Lâm Đồng không xác định cách chọn hạn mức của Quyết định 61 Hà Nội.|different_jurisdiction
+P151|2|lần nghỉ việc hưởng chế độ ốm đau cuối cùng trước khi nghỉ dưỡng sức|Trực tiếp nêu căn cứ lần nghỉ cuối là phẫu thuật/bệnh dài ngày/khác, đúng điểm phân biệt hai ví dụ A và B.|none
+P152|0|người lao động đang nghỉ hằng năm|Loại trừ dưỡng sức khi đang nghỉ phép/không nghỉ việc không giải quyết câu hỏi phân biệt lần ốm cuối do phẫu thuật; các tình tiết này không có trong ví dụ.|different_case_conditions
+P153|0|trong năm 2025|Quy định chuyển tiếp thời gian nghỉ ốm trước 01/07/2025 khác các ví dụ năm 2026.|different_time_scenario
+P154|0|khoản 1 và khoản 2 Điều 2|Đoạn đối tượng áp dụng không chứa điều kiện dưỡng sức 7 ngày hoặc cách xác định lần phẫu thuật.|boilerplate_scope_only
+P155|0|thương tật do tai nạn lao động hoặc bệnh tật do bệnh nghề nghiệp|Dưỡng sức theo chế độ tai nạn lao động/bệnh nghề nghiệp khác dưỡng sức sau ốm đau được hỏi; không tự chuyển ví dụ tai nạn sang tai nạn lao động.|different_insurance_regime
+P156|1|Dưỡng sức, phục hồi sức khỏe sau khi ốm đau|Có dẫn chiếu đúng loại chế độ nhưng thuộc quy định người nước ngoài và không chứa tiêu chí lần nghỉ cuối hay mức 7 ngày.|needs_cross_reference
+P157|2|đã nghỉ việc hưởng chế độ ốm đau từ đủ 30 ngày trở lên trong một năm|Nêu trực tiếp điều kiện nền và cửa sổ nghỉ dưỡng sức sau đủ 30 ngày, hỗ trợ đánh giá hai ví dụ; mức phẫu thuật cần đọc khoản khác.|partial_question_coverage
+P158|0|giấy chứng nhận nghỉ dưỡng thai|Hồ sơ nghỉ dưỡng thai khác điều kiện dưỡng sức sau ốm đau/phẫu thuật.|different_benefit
+P159|0|thời gian nghỉ việc trùng với thời gian nghỉ|Quy tắc không tính trùng các chế độ không giải quyết điều kiện lần nghỉ cuối do phẫu thuật trong các ví dụ không nêu trùng ngày.|different_case_conditions
+P160|0|giấy chứng nhận nghỉ dưỡng thai|Quy tắc giấy nghỉ dưỡng thai không trả lời tiêu chí dưỡng sức sau phẫu thuật của người A/B.|different_benefit
+P161|0|giáo viên tiểu học hạng II|Điều kiện 9 năm của giáo viên tiểu học khác THCS có bằng thạc sĩ.|different_school_level
+P162|2|đủ từ 06 (sáu) năm trở lên|Đoạn trực tiếp quy định thời gian giữ hạng THCS cho trường hợp có bằng thạc sĩ đáp ứng tiêu chuẩn, đúng câu hỏi.|needs_version_reconciliation
+P163|0|thời gian giữ chức danh nghề nghiệp giáo viên trung học cơ sở hạng II|Đoạn xác định thời gian tương đương hạng II, không phải số năm giữ hạng III để lên II với bằng thạc sĩ.|different_rank_condition
+P164|1|giáo viên trung học cơ sở hạng III (mã số V.07.04.12)|Cho biết một giai đoạn hạng III cũ được tính, hỗ trợ cách cộng thời gian nhưng không nêu ngưỡng số năm riêng cho bằng thạc sĩ.|needs_cross_reference
+P165|0|Giáo viên trung học cơ sở hạng III|Chỉ nêu mã/chức danh thuộc phạm vi, chưa có điều kiện thời gian xét thăng hạng.|boilerplate_scope_only
+P166|1|giáo viên trung học cơ sở hạng III (mã số V.07.04.32)|Nêu giai đoạn được tính vào thời gian tương đương, không trả lời ngưỡng năm của trường hợp bằng thạc sĩ.|needs_cross_reference
+P167|0|giáo viên tiểu học hạng III|Thời gian tương đương cấp tiểu học khác chức danh THCS được hỏi.|different_school_level
+P168|0|giáo viên tiểu học hạng II|Quy tắc bằng thạc sĩ 6 năm dành cho tiểu học, không dùng để thay quy tắc THCS.|different_school_level
+P169|0|giáo viên trung học phổ thông hạng II|Điều kiện bằng thạc sĩ của THPT khác cấp THCS trong câu hỏi.|different_school_level
+P170|0|Giáo viên trung học cơ sở hạng II|Đoạn phạm vi chức danh không cung cấp số năm hoặc ngoại lệ bằng thạc sĩ.|boilerplate_scope_only

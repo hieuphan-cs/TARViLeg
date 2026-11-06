@@ -1,0 +1,22 @@
+{
+  "version": "final_qrels_v1",
+  "created_at": "2026-11-06T13:52:16.883062+00:00",
+  "qrels_topical_final.tsv": {
+    "sha256": "1a7c334429faec79c5f4612c695d5f3c4138c60a075a40dc232ef288b799a18e",
+    "total_pairs": 302,
+    "grade_0": 189,
+    "grade_1": 75,
+    "grade_2": 38,
+    "human_verified_count": 5,
+    "ai_reviewed_count": 282,
+    "coverage_additions": 2
+  },
+  "qrels_temporal_final.tsv": {
+    "sha256": "7593e32d83a2b29bdd24c57d3e1c1834400bd9498a9a52c5585a2a30900aafd2",
+    "source": "tarvileg_pilot_silver_v1/qrels_temporal.tsv",
+    "valid": 97,
+    "invalid": 50,
+    "unknown": 153,
+    "note": "Copied unchanged from frozen silver"
+  }
+}

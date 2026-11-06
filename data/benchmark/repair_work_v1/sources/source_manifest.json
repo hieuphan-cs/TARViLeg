@@ -1,0 +1,42 @@
+{
+  "sources": [
+    {
+      "name": "cantho_25_2025",
+      "url": "https://pbgdpl.cantho.gov.vn/thong-tu-so-252025tt-byt-huong-dan-luat-bao-hiem-xa-hoi-luat-an-toan-ve-sinh-lao-dong-ve-linh-vuc-y-te-va-luat-kham-benh-chua-benh",
+      "sha256": "e5fad4622f6efdb543eac708536b25ce542769b14a65b974fbbac9565f4050a5",
+      "read_on": "2026-11-06",
+      "scope": "relevant_metadata_and_repeal_paragraphs_only"
+    },
+    {
+      "name": "portal_50_2026",
+      "url": "https://vanban.chinhphu.vn/?docid=218092&pageid=27160",
+      "sha256": "cbd63dd5434a85498a73ff302e6abf45f1beafe4656d60fbfbd92cf54b6015bf",
+      "read_on": "2026-11-06",
+      "scope": "relevant_metadata_and_repeal_paragraphs_only"
+    },
+    {
+      "name": "06_2026_gazette",
+      "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/3/13/469029-1773305184_v1_1773394437_signed.pdf",
+      "sha256": "3e73bdc887ed282b686ffc8391484435ce3db83dfa8a14aa7b6d7bd037f3e8ed",
+      "read_on": "2026-11-06",
+      "scope": "issuer_p1_and_selected_regulation_pages; 118 clauses extracted, not all legally reviewed"
+    },
+    {
+      "name": "06_2026_portal",
+      "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/06-bgddt.pdf",
+      "sha256": "572a0769048a3c6859012bf6e9f0e6a1f7ca4074fe753905cf070e1d213221c6",
+      "read_on": "2026-11-06",
+      "scope": "issuer_p1_and_selected_regulation_pages; 118 clauses extracted, not all legally reviewed"
+    }
+  ],
+  "failed_attempts": [
+    {
+      "url": "https://emohbackup.moh.gov.vn/publish/attach/getfile/413636",
+      "result": "timeout_not_used_as_verified_evidence"
+    },
+    {
+      "url": "https://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=179729",
+      "result": "403_not_used_as_full_text_evidence"
+    }
+  ]
+}

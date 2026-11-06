@@ -1,0 +1,211 @@
+{
+  "status": "proposal_only",
+  "groups": [
+    {
+      "query_id": "87484",
+      "query_item": 5,
+      "case_ids": [
+        "P042",
+        "P044"
+      ],
+      "proposed_canonical_chunk_id": "nd_2fb9dc9a98a4a075ccfe18b9b727f06c_ch2_a12_c2_pa",
+      "proposed_alias_chunk_ids": [
+        "nd_436de368fd6a999db061684092c74030_ch2_a12_c2_pa"
+      ],
+      "selection_rule": "lexicographic_chunk_id_only_after_equal_identity_text_locator_and_metadata_check",
+      "decision_status": "proposal_not_applied",
+      "needs_refill_to_10_after_removal": true,
+      "human_approved": false
+    },
+    {
+      "query_id": "87484",
+      "query_item": 5,
+      "case_ids": [
+        "P045",
+        "P050"
+      ],
+      "proposed_canonical_chunk_id": "nq_5ba854060a86c6057b9737a7ae139108_qdinh_ch2_a10_c2_pc",
+      "proposed_alias_chunk_ids": [
+        "nq_8ea1f3597915b8943bad5418f61780e4_qdinh_ch2_a10_c2_pc"
+      ],
+      "selection_rule": "lexicographic_chunk_id_only_after_equal_identity_text_locator_and_metadata_check",
+      "decision_status": "proposal_not_applied",
+      "needs_refill_to_10_after_removal": true,
+      "human_approved": false
+    },
+    {
+      "query_id": "87484",
+      "query_item": 5,
+      "case_ids": [
+        "P046",
+        "P048"
+      ],
+      "proposed_canonical_chunk_id": "nd_2fb9dc9a98a4a075ccfe18b9b727f06c_ch2_a6_c1",
+      "proposed_alias_chunk_ids": [
+        "nd_436de368fd6a999db061684092c74030_ch2_a6_c1"
+      ],
+      "selection_rule": "lexicographic_chunk_id_only_after_equal_identity_text_locator_and_metadata_check",
+      "decision_status": "proposal_not_applied",
+      "needs_refill_to_10_after_removal": true,
+      "human_approved": false
+    },
+    {
+      "query_id": "87575",
+      "query_item": 6,
+      "case_ids": [
+        "P054",
+        "P058"
+      ],
+      "proposed_canonical_chunk_id": "tt_4f4a2d0c3d704b19031431eb6247c6b8_a1",
+      "proposed_alias_chunk_ids": [
+        "tt_bbfa388bfe1ee3117722604de9087a4e_a1"
+      ],
+      "selection_rule": "lexicographic_chunk_id_only_after_equal_identity_text_locator_and_metadata_check",
+      "decision_status": "proposal_not_applied",
+      "needs_refill_to_10_after_removal": true,
+      "human_approved": false
+    },
+    {
+      "query_id": "88055",
+      "query_item": 7,
+      "case_ids": [
+        "P061",
+        "P066"
+      ],
+      "proposed_canonical_chunk_id": "tt_4f4a2d0c3d704b19031431eb6247c6b8_a2",
+      "proposed_alias_chunk_ids": [
+        "tt_bbfa388bfe1ee3117722604de9087a4e_a2"
+      ],
+      "selection_rule": "lexicographic_chunk_id_only_after_equal_identity_text_locator_and_metadata_check",
+      "decision_status": "proposal_not_applied",
+      "needs_refill_to_10_after_removal": true,
+      "human_approved": false
+    },
+    {
+      "query_id": "88055",
+      "query_item": 7,
+      "case_ids": [
+        "P062",
+        "P064"
+      ],
+      "proposed_canonical_chunk_id": "tt_4f4a2d0c3d704b19031431eb6247c6b8_a3",
+      "proposed_alias_chunk_ids": [
+        "tt_bbfa388bfe1ee3117722604de9087a4e_a3"
+      ],
+      "selection_rule": "lexicographic_chunk_id_only_after_equal_identity_text_locator_and_metadata_check",
+      "decision_status": "proposal_not_applied",
+      "needs_refill_to_10_after_removal": true,
+      "human_approved": false
+    },
+    {
+      "query_id": "88055",
+      "query_item": 7,
+      "case_ids": [
+        "P065",
+        "P067"
+      ],
+      "proposed_canonical_chunk_id": "tt_4f4a2d0c3d704b19031431eb6247c6b8_a1",
+      "proposed_alias_chunk_ids": [
+        "tt_bbfa388bfe1ee3117722604de9087a4e_a1"
+      ],
+      "selection_rule": "lexicographic_chunk_id_only_after_equal_identity_text_locator_and_metadata_check",
+      "decision_status": "proposal_not_applied",
+      "needs_refill_to_10_after_removal": true,
+      "human_approved": false
+    },
+    {
+      "query_id": "89214",
+      "query_item": 15,
+      "case_ids": [
+        "P141",
+        "P146"
+      ],
+      "proposed_canonical_chunk_id": "nd_2fb9dc9a98a4a075ccfe18b9b727f06c_ch2_a6_c5_pa",
+      "proposed_alias_chunk_ids": [
+        "nd_436de368fd6a999db061684092c74030_ch2_a6_c5_pa"
+      ],
+      "selection_rule": "lexicographic_chunk_id_only_after_equal_identity_text_locator_and_metadata_check",
+      "decision_status": "proposal_not_applied",
+      "needs_refill_to_10_after_removal": true,
+      "human_approved": false
+    },
+    {
+      "query_id": "89937",
+      "query_item": 20,
+      "case_ids": [
+        "P193",
+        "P198"
+      ],
+      "proposed_canonical_chunk_id": "nd_2fb9dc9a98a4a075ccfe18b9b727f06c_ch3_a13_c12_pb",
+      "proposed_alias_chunk_ids": [
+        "nd_436de368fd6a999db061684092c74030_ch3_a13_c12_pb"
+      ],
+      "selection_rule": "lexicographic_chunk_id_only_after_equal_identity_text_locator_and_metadata_check",
+      "decision_status": "proposal_not_applied",
+      "needs_refill_to_10_after_removal": true,
+      "human_approved": false
+    },
+    {
+      "query_id": "90776",
+      "query_item": 27,
+      "case_ids": [
+        "P261",
+        "P268"
+      ],
+      "proposed_canonical_chunk_id": "nd_27d28d13df8ee57c620dba5f57e13915_ch2_a4_c1_pa",
+      "proposed_alias_chunk_ids": [
+        "nd_a03c2aa0a37b2eaa297e2022a6ac586a_ch2_a4_c1_pa"
+      ],
+      "selection_rule": "lexicographic_chunk_id_only_after_equal_identity_text_locator_and_metadata_check",
+      "decision_status": "proposal_not_applied",
+      "needs_refill_to_10_after_removal": true,
+      "human_approved": false
+    },
+    {
+      "query_id": "90872",
+      "query_item": 28,
+      "case_ids": [
+        "P271",
+        "P280"
+      ],
+      "proposed_canonical_chunk_id": "nd_28b1e7ecf5c813ff0c935424ea75d423_ch2_a3_c2_pa",
+      "proposed_alias_chunk_ids": [
+        "nd_b9cfd3ad49d7dbcf6bd8e3615ea810b8_ch2_a3_c2_pa"
+      ],
+      "selection_rule": "lexicographic_chunk_id_only_after_equal_identity_text_locator_and_metadata_check",
+      "decision_status": "proposal_not_applied",
+      "needs_refill_to_10_after_removal": true,
+      "human_approved": false
+    },
+    {
+      "query_id": "91219",
+      "query_item": 30,
+      "case_ids": [
+        "P293",
+        "P298"
+      ],
+      "proposed_canonical_chunk_id": "nd_5f9dd518df288be9974e27eb6408207e_qdinh_ch4_a16_c3",
+      "proposed_alias_chunk_ids": [
+        "nd_b96a82e22395a88af8ed5b481ed6c7a4_qdinh_ch4_a16_c3"
+      ],
+      "selection_rule": "lexicographic_chunk_id_only_after_equal_identity_text_locator_and_metadata_check",
+      "decision_status": "proposal_not_applied",
+      "needs_refill_to_10_after_removal": true,
+      "human_approved": false
+    }
+  ],
+  "groups_count": 12,
+  "slots_to_refill_if_applied": 12,
+  "affected_query_items": [
+    5,
+    6,
+    7,
+    15,
+    20,
+    27,
+    28,
+    30
+  ],
+  "do_not_merge_conflicting_metadata_or_different_locations": true,
+  "applied": false
+}

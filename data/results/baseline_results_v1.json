@@ -1,0 +1,25 @@
+{
+  "BM25": {
+    "MRR@10": 0.7475,
+    "NDCG@10": 0.7116,
+    "Recall@10": 0.9806,
+    "Hit@10": 1.0
+  },
+  "TARViLeg": {
+    "MRR@10": 0.7409,
+    "NDCG@10": 0.7202,
+    "Recall@10": 0.9806,
+    "Hit@10": 1.0
+  },
+  "run_config": {
+    "pool_size": 10,
+    "qrels_version": "final_qrels_v1",
+    "n_queries": 30,
+    "bm25_k1": 1.5,
+    "bm25_b": 0.75,
+    "tarvileg_note": "BM25 + temporal bonus ±0.1/-0.05 based on validity at target_date",
+    "run_at": "2026-11-06T13:52:16.939781+00:00",
+    "relevance_threshold": "grade >= 1 for relevant, grade >= 2 for highly relevant",
+    "errors": []
+  }
+}

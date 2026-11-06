@@ -1,0 +1,207 @@
+{
+  "schema_version": "tarvileg.frozen-silver.v1",
+  "status": "frozen_silver",
+  "scope": "fixed_candidate_pool",
+  "quality_tier": "automated_silver_not_human_gold",
+  "release_date": "2026-11-04",
+  "created_at_utc": "2026-11-04T10:30:34.203516+00:00",
+  "statistics": {
+    "queries": 30,
+    "judged_pairs": 300,
+    "pooled_chunks": 271,
+    "point_target_queries": 22,
+    "temporal_primary_queries": 4,
+    "topical_label_counts": {
+      "0": 174,
+      "2": 86,
+      "1": 40
+    },
+    "temporal_label_counts": {
+      "unknown": 153,
+      "valid": 97,
+      "invalid": 50
+    },
+    "human_verified_judgments": 0,
+    "applied_metadata_changes": [
+      {
+        "document_id": "1eec6ca92a05d8c23aa35a888d8a44ef",
+        "field": "effect_date",
+        "old_value": null,
+        "new_value": "2026-01-01",
+        "chunks_affected": 1
+      },
+      {
+        "document_id": "42c327264be29d4388ee48278090efde",
+        "field": "effect_date",
+        "old_value": null,
+        "new_value": "2026-01-01",
+        "chunks_affected": 2
+      },
+      {
+        "document_id": "6ee6c4e128ba8acfd6f9dd1826b49b04",
+        "field": "expire_date",
+        "old_value": null,
+        "new_value": "2025-09-03",
+        "chunks_affected": 2
+      },
+      {
+        "document_id": "182043354303c073046c18c3221f108d",
+        "field": "expire_date",
+        "old_value": null,
+        "new_value": "2024-11-20",
+        "chunks_affected": 5
+      }
+    ]
+  },
+  "split_policy": "pilot_dev_only",
+  "protocol": "PROTOCOL.md",
+  "inputs": {
+    "pilot_manifest": {
+      "path_from_manifest_directory": "../pilot_v0_1/manifest.json",
+      "sha256": "a8a0c8d51ca5482b8f4ed3e0b434b8e76d02f37b0c6373e5c944f98f565c23a7"
+    },
+    "query_time_review": {
+      "path_from_manifest_directory": "../review_work/query_time_ai_review.jsonl",
+      "sha256": "e599baede455f2037096fb57e997620ba5933858c52fff631e040544d9a7c573"
+    },
+    "metadata_review": {
+      "path_from_manifest_directory": "../review_work/metadata_review.json",
+      "sha256": "8aa91d5d7ca7d9664a60d4fe21c5546c80ac019cd731cfa1ca0d68cb400b8c0a"
+    },
+    "protocol": {
+      "path_from_manifest_directory": "../../../docs/BENCHMARK_PROTOCOL_V1.md",
+      "sha256": "0437e47be07445976f0545f53eb07282f176a723d5e1f6b7258bb6efecb34b02"
+    },
+    "freezer": {
+      "path_from_manifest_directory": "../../../scripts/freeze_benchmark.py",
+      "sha256": "55227ee068798a64ac163dc064eabad063038fdbd4b391a77dbf17ca136c2852"
+    },
+    "evaluator": {
+      "path_from_manifest_directory": "../../../scripts/evaluate_frozen_benchmark.py",
+      "sha256": "8eee6148f8dac09961d2924f92a66c133347f1efa22ef24872b38eded4228105"
+    }
+  },
+  "source_corpus_sha256": "6f0758afd90c858f5f32487cb7396852db0b15239e83baf36f5733a8616c2920",
+  "source_pilot_manifest": {
+    "schema_version": "tarvileg.pilot-review.v0.2",
+    "status": "draft_needs_adjudication",
+    "created_at_utc": "2026-11-03T19:19:16.481351+00:00",
+    "generator_sha256": "76e798acae5afc450565619fa5fe37e2fe944f5901ef905f830427aaece16ebb",
+    "generator_snapshot": "generator_source.txt",
+    "review_order_seed": "20261104",
+    "inputs": {
+      "corpus": {
+        "path_from_manifest_directory": "../../../../CitationChunks.json",
+        "sha256_bytes": "6f0758afd90c858f5f32487cb7396852db0b15239e83baf36f5733a8616c2920"
+      },
+      "queries_30.jsonl": {
+        "path_from_manifest_directory": "../../../../outputs/qrels_300_20260917/queries_30.jsonl",
+        "sha256_bytes": "e2a0ab2a1f5cfcf2d92a1e394e7b5d646ad2c0afb7446cf038cd70bb6e6e2ed2"
+      },
+      "selected_topics.json": {
+        "path_from_manifest_directory": "../../../../outputs/qrels_300_20260917/selected_topics.json",
+        "sha256_bytes": "e648376f9bb38d94879981f143d05c02f3e318f509419d9446232fdcd163575f"
+      },
+      "qrels_test.tsv": {
+        "path_from_manifest_directory": "../../../../outputs/qrels_300_20260917/qrels_test.tsv",
+        "sha256_bytes": "5ed94e60f2a29093f654bdd9e65d32001b0a8078dfc6e2266fff28eaab122b77"
+      },
+      "annotation_300_labeled.csv": {
+        "path_from_manifest_directory": "../../../../outputs/qrels_300_20260917/annotation_300_labeled.csv",
+        "sha256_bytes": "ee2aaa4ab5098524ca40fb3230fe4b01bf5ececb741e652dda3a98981c4fd0db"
+      },
+      "pool_provenance.json": {
+        "path_from_manifest_directory": "../../../../outputs/qrels_300_20260917/pool_provenance.json",
+        "sha256_bytes": "335e31fbce46f85a63930251e010095e127e226dc10cf4ad7497f0fda35c0513"
+      },
+      "manifest.json": {
+        "path_from_manifest_directory": "../../../../outputs/qrels_300_20260917/manifest.json",
+        "sha256_bytes": "d6e91f32355beb162c3d2db322a058fd8e1f91ec561399e8a17b6fd77d0200e4"
+      }
+    },
+    "corpus": {
+      "documents": 2167,
+      "documents_missing_effect_date": 14,
+      "documents_empty_expire_date": 1362,
+      "nonempty_chunks": 172400,
+      "id_text_fingerprint_sha256": "e1a7cb1e691ac4264dd039b08175df6055abf859cef156b0231d4d40581a1169",
+      "metadata_integrity": "covered_by_full_file_sha256_bytes",
+      "snapshot_scope": "pooled_candidates_only",
+      "candidate_snapshot_count": 271
+    },
+    "diagnostic_interval_convention": "[effect_date,expire_date); blank end is an unverified open-end assumption",
+    "known_provenance_issue": "Source manifest mentions auto-promotion; current source script differs. Historical generation not fully reconstructed.",
+    "split_policy": "pilot_review_only; do not use as held-out test after tuning or manual inspection",
+    "summary": {
+      "queries": 30,
+      "judged_pairs_suggested": 300,
+      "candidate_snapshot_chunks": 271,
+      "candidates_per_query": {
+        "10": 30
+      },
+      "auto_label_distribution": {
+        "0": 174,
+        "2": 86,
+        "1": 40
+      },
+      "source_temporal_suggestion_counts": {
+        "Hợp lệ theo ngày": 232,
+        "Hết hiệu lực": 65,
+        "Không đủ dữ liệu": 3
+      },
+      "diagnostic_interval_counts": {
+        "compatible_under_metadata": 223,
+        "expired": 61,
+        "unknown": 12,
+        "invalid_metadata": 4
+      },
+      "positive_pairs_with_interval_issues": 17,
+      "positive_pairs_with_provision_flags": 31,
+      "positive_pairs_with_any_temporal_warning": 126,
+      "pairs_with_invalid_intervals": 4,
+      "positive_review_by_status": {
+        "expired": 12,
+        "unknown": 5
+      },
+      "human_approved_queries": 0,
+      "human_approved_pairs": 0,
+      "ready_for_final_evaluation": false
+    },
+    "prepared_artifacts_sha256": {
+      "README.md": "2c640eae2cb00adfb7057da236462055a4e42dd4b5216cde6f9c73c01accff28",
+      "REVIEW_BLIND.md": "aaf0f79b21b66247ca33449e41b378f307fc3765c1b09b7e34f55f49a5124682",
+      "REVIEW_QUEUE.md": "cef2da64913a7d5444d1e166fe5632db3242e07f6e5c3bc9b0dc56207ee76da0",
+      "audit_issues.jsonl": "a31b30602e9e5a3ab5ea48d17f5c497065893b77ca8c15967c8c7fefdceea27a",
+      "audit_summary.json": "f282cdecc8434762695f0e785c810608a7fc520c25ea827f7f111c11b3ad2855",
+      "candidate_pools.jsonl": "69f43af1932d8ee5f60f617f3de33dfca2a812bafb7f5ec538ae8a8d4a6ffd90",
+      "corpus_candidates.jsonl": "a0f1cc0325e05a34d1634b1beb4f1d6399d1dab3460f5377764ab65fdeb665af",
+      "generator_source.txt": "76e798acae5afc450565619fa5fe37e2fe944f5901ef905f830427aaece16ebb",
+      "judgments_suggested.jsonl": "84310dcec8826f6ebbc88a10e4b4d0657da1e168c41f3144b8d1f09997adb055",
+      "pool_provenance.jsonl": "55948a3fe95cc3b8c23e2fe8a3be0e23d06f19d888762ff4bee08df680af7150",
+      "queries.jsonl": "f8ba086192c2ecb8f0b2883cb616cbbc5bb7db6609c1b0ad88527e38b1727a97",
+      "review_pairs.jsonl": "545bb295ef912b9bbb81978079137ed86d162462980236fc54efd0bd7a2cadec",
+      "review_queries.jsonl": "d3728897f9e887454afedba23ea9fb5d923bbee76bbe12b2d5ec11157a77ef20",
+      "source_answers.jsonl": "7c51f2e8e943eaa23a26eec590f68f9aad0afc1804fd018bb630ab669a71e761"
+    },
+    "review_edit_policy": "Hashes describe preparation state. Keep review revisions separately and re-manifest at release."
+  },
+  "artifacts_sha256": {
+    "PROTOCOL.md": "0437e47be07445976f0545f53eb07282f176a723d5e1f6b7258bb6efecb34b02",
+    "README.md": "4d7fc8023409ec0ffac1ef77a868ca9c813163237b0ab85f5f4063fb3f8a4f43",
+    "candidate_pools.jsonl": "69f43af1932d8ee5f60f617f3de33dfca2a812bafb7f5ec538ae8a8d4a6ffd90",
+    "corpus.jsonl": "b7f8dffb954b1255e827992a5413095a936a37b7cca7f2b32e10843ce924fa4e",
+    "eligibility.jsonl": "5c77d774163fabda4aece17791f5ccbb8d570521e3d8f78d5a07cdc2008c0a50",
+    "evaluator_source.txt": "8eee6148f8dac09961d2924f92a66c133347f1efa22ef24872b38eded4228105",
+    "freezer_source.txt": "55227ee068798a64ac163dc064eabad063038fdbd4b391a77dbf17ca136c2852",
+    "judgments.jsonl": "86ae899d8d7b8b7a5fbc744bfa66acfa15dc1f63a9a996cdf88069ee88cc9e51",
+    "metadata_review.json": "8aa91d5d7ca7d9664a60d4fe21c5546c80ac019cd731cfa1ca0d68cb400b8c0a",
+    "pool_provenance.jsonl": "55948a3fe95cc3b8c23e2fe8a3be0e23d06f19d888762ff4bee08df680af7150",
+    "qrels_temporal.tsv": "7593e32d83a2b29bdd24c57d3e1c1834400bd9498a9a52c5585a2a30900aafd2",
+    "qrels_topical.tsv": "3258d91c2c8e80cd826c5f473875000f821efd4b9de715a8fa4d699c8da38f98",
+    "queries.jsonl": "ce54c8212a396b26918eca5d8492044f492131acc3e98964f802c6e8d8303420",
+    "query_time_ai_review.jsonl": "e599baede455f2037096fb57e997620ba5933858c52fff631e040544d9a7c573",
+    "source_corpus.jsonl": "a0f1cc0325e05a34d1634b1beb4f1d6399d1dab3460f5377764ab65fdeb665af",
+    "source_suggested.jsonl": "84310dcec8826f6ebbc88a10e4b4d0657da1e168c41f3144b8d1f09997adb055",
+    "statistics.json": "3a21da250112e6932a18842ffdcd63e23b58e45527ebaffd7810f1e7950acc16"
+  }
+}

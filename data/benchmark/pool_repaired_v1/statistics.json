@@ -1,0 +1,39 @@
+{
+  "status": "working_pool_repaired_AI_proposed_pending_human",
+  "created_on": "2026-11-06",
+  "queries": 30,
+  "pairs": 300,
+  "unique_snapshot_chunks": 271,
+  "candidate_count_per_query": 10,
+  "alias_pool_groups_resolved": 13,
+  "unique_alias_chunk_ids": 12,
+  "refilled_pairs": 13,
+  "topical_AI_counts": {
+    "0": 184,
+    "1": 77,
+    "2": 39
+  },
+  "temporal_metadata_counts": {
+    "unknown": 161,
+    "valid": 86,
+    "invalid": 53
+  },
+  "queries_without_AI_grade2": 9,
+  "query_items_without_AI_grade2": [
+    1,
+    2,
+    7,
+    9,
+    19,
+    21,
+    24,
+    26,
+    30
+  ],
+  "unresolved_metadata_duplicate_groups": 1,
+  "human_verified_pair_labels": 0,
+  "external_model_api_calls": 0,
+  "ranking_experiments": 0,
+  "historical_table_reproduced": false,
+  "held_out_test": false
+}

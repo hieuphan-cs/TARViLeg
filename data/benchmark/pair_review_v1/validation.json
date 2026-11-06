@@ -1,0 +1,32 @@
+{
+  "completed_on": "2026-11-06",
+  "status": "passed",
+  "scope": "annotation_artifact_integrity_and_consistency_not_legal_validation",
+  "cases": 300,
+  "unique_pairs": 300,
+  "queries": 30,
+  "unique_passages": 271,
+  "cases_per_query": 10,
+  "ai_first_pass_cases": 300,
+  "supplemental_context_revisions": 1,
+  "latest_ai_label_counts": {
+    "0": 179,
+    "1": 82,
+    "2": 39
+  },
+  "all_quote_substrings_match_passage": true,
+  "all_source_case_hashes_match": true,
+  "query_and_passage_snapshots_match_sources": true,
+  "human_review_template_pending": 300,
+  "human_confirmed_pair_labels": 0,
+  "grade_disagreements": 129,
+  "binary_disagreements": 85,
+  "equivalent_groups_same_ai_grade": 12,
+  "metadata_conflict_groups": 2,
+  "all_nonpoint_temporal_unknown": true,
+  "protected_files_unchanged": 85,
+  "parent_corpus_unchanged": true,
+  "deduplication_or_metadata_changes_applied": false,
+  "external_model_api_calls": 0,
+  "retrieval_experiments_run": 0
+}

@@ -1,0 +1,11 @@
+{
+  "status": "pending_human_review",
+  "source_pool_manifest_sha256": "109564ab48a86d5cd202893a03cb9cb02c7b97cc5589595e886151182a42f9dd",
+  "cases": 5,
+  "human_decisions": 0,
+  "artifacts": {
+    "SOURCE_CHECKS.md": "f0889fd0bf09f4dd94365adb8ac98b0e698f74126a959c421534f7a54bf32e33",
+    "PHIEU_DUYET_5_CAP.md": "03af9e94eb1c8477f8b24c28617db6bbe8e4a673918051c0b6f7c892f4b7dc1a",
+    "decisions_pending.jsonl": "6cd5361d4f08be3e038b689826909905b997ca3bf26690c924db0021b3443dea"
+  }
+}

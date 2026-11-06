@@ -1,0 +1,30 @@
+P201|1|có phạm vi hoạt động chuyên môn là khám bệnh, chữa bệnh đa khoa|Có quy tắc phạm vi bác sĩ đa khoa để đối chiếu, nhưng chứng chỉ người hỏi ghi chuyên khoa nội tiết và đoạn chưa nói điều kiện mở rộng phạm vi/kê đơn chuyên khoa khác.|needs_license_scope_context
+P202|0|Trưởng các khoa cận lâm sàng|Điều kiện làm trưởng khoa xét nghiệm/vi sinh/giải phẫu bệnh khác quyền kê đơn và mở rộng phạm vi của bác sĩ nội tiết.|different_position
+P203|0|Khám bệnh nghề nghiệp;|Mục đối tượng khám sức khỏe/bệnh nghề nghiệp không quy định phạm vi kê đơn chuyên khoa của người hỏi.|different_legal_issue
+P204|?|Không được kê đơn và sử dụng thuốc hóa dược|Đoạn cấm bị tách khỏi phần xác định chủ thể tại khoản 14; chưa biết áp cho chức danh nào nên không tự áp lệnh cấm cho bác sĩ nội tiết hoặc chấm 0 khi thiếu ngữ cảnh.|missing_parent_subject
+P205|0|Y sỹ đa khoa|Phạm vi của y sĩ khác chức danh bác sĩ nội tiết trong câu hỏi.|different_occupation
+P206|0|chức danh nghề nghiệp kỹ thuật y|Chứng chỉ tiêu chuẩn kỹ thuật y khác điều kiện bác sĩ mở rộng chuyên khoa.|different_occupation
+P207|0|chức danh nghề nghiệp điều dưỡng|Tiêu chuẩn điều dưỡng không xác định phạm vi kê đơn của bác sĩ nội tiết.|different_occupation
+P208|0|Người chịu trách nhiệm chuyên môn kỹ thuật của phòng khám chuyên khoa|Điều kiện người phụ trách phòng khám là vai trò cấp phép cơ sở khác hoạt động chuyên môn cá nhân đang hỏi.|different_legal_role
+P209|1|kê đơn thuốc|Nguyên tắc phạm vi bao gồm kê đơn theo chức danh giúp xác định vấn đề cần xét, nhưng chưa nêu chuyên khoa cụ thể hoặc thủ tục bổ sung phạm vi.|needs_cross_reference
+P210|0|chức danh nghề nghiệp kỹ thuật y|Chứng chỉ nghề kỹ thuật y không giải quyết quyền hành nghề chuyên khoa khác của bác sĩ.|different_occupation
+P211|0|Giấy chứng nhận quyền sử dụng đất, quyền và những hạn chế|Liệt kê thông tin trong hồ sơ địa chính không quy định thủ tục cho diện tích tăng thêm hay xử phạt.|boilerplate_list_only
+P212|0|chuyển quyền sử dụng một phần thửa đất|Cách ghi sổ khi chuyển quyền/tách thửa do giao dịch khác việc công nhận phần đất đang sử dụng tăng thêm so với giấy cũ.|different_legal_transaction
+P213|0|do Bộ Tài nguyên và Môi trường phát hành|Cơ quan phát hành mẫu giấy không giải quyết diện tích tăng thêm, nguồn gốc vườn hay xử phạt.|different_legal_issue
+P214|1|đất đã được sử dụng ổn định từ trước ngày 15 tháng 10 năm 1993|Điều kiện cấp giấy không có giấy tờ trong luật cũ cung cấp bối cảnh công nhận quyền, nhưng khác phần tăng thêm đã sử dụng từ 1996 và thiếu quy trình xử lý diện tích tăng.|historical_version,different_case_conditions
+P215|0|diện tích thửa đất nhỏ hơn diện tích tối thiểu|Ngoại lệ tách thửa nhỏ hơn mức tối thiểu khác thửa có diện tích tăng lớn hơn giấy cũ.|different_case_conditions
+P216|0|được hợp thửa đất tối đa không quá 03 thửa|Hợp thửa nhiều lô đã có giấy khác công nhận phần diện tích tăng trong thửa đang sử dụng.|different_procedure
+P217|2|cho toàn bộ diện tích thửa đất|Quy định trực tiếp cấp giấy cho toàn bộ thửa khi phần tăng đáp ứng điều kiện, hỗ trợ tiểu nhu cầu cấp đổi/cấp toàn thửa thay vì bắt tách riêng.|needs_case_conditions,partial_question_coverage
+P218|1|thể hiện loại đất theo Giấy chứng nhận|Cách thể hiện loại đất trên bản đồ giúp đối chiếu hồ sơ nhưng không trực tiếp xác định đất vườn hay xử phạt/phương thức cấp giấy phần tăng.|needs_cross_reference
+P219|2|đã được cấp Giấy chứng nhận đối với một phần diện tích của thửa đất|Trực tiếp xử lý phần còn lại trước chưa đủ điều kiện nay đủ, đúng tiểu nhu cầu cấp giấy diện tích tăng thêm.|needs_case_conditions,partial_question_coverage
+P220|0|phân chia quyền sử dụng đất, tài sản gắn liền với đất|Ghi nhận chia quyền cho thành viên hộ/nhóm là giao dịch phân chia, không phải xử lý sai khác/tăng diện tích thửa.|different_legal_transaction
+P221|2|thuộc đối tượng tham gia bảo hiểm xã hội bắt buộc từ ngày 01 tháng 7 năm 2029|Nêu trực tiếp nhóm chủ hộ còn lại và lộ trình tham gia, hỗ trợ yêu cầu hướng dẫn chung từ năm 2026; cần đọc điểm a để phân nhóm đầy đủ.|partial_question_coverage,needs_cross_reference
+P222|0|Chi phí tiền lương, tiền công, tiền thưởng|Khoản chi được tính khi xác định thuế không quy định đối tượng, mức hay thủ tục tham gia BHXH bắt buộc.|different_tax_or_fee
+P223|0|Cung cấp thông tin, tài liệu về doanh nghiệp|Nghĩa vụ cung cấp hồ sơ cho cơ quan hỗ trợ kinh tế tư nhân không hướng dẫn BHXH cho chủ hộ/người lao động.|different_legal_issue
+P224|1|người sử dụng lao động không còn khả năng đóng bảo hiểm xã hội|Nhóm chuyển tiếp liên quan quyền BHXH người lao động nhưng chỉ trường hợp đặc biệt nợ trước 2024, không phải hướng dẫn chung cho mọi chủ hộ/người lao động.|special_transition_case
+P225|0|Nữ quân nhân, nữ công an nhân dân|Thai sản mang thai hộ của lực lượng vũ trang khác đối tượng hộ kinh doanh và người lao động đang hỏi.|different_occupation
+P226|1|Người sử dụng lao động quy định tại khoản 3 Điều 2|Dẫn chiếu nhóm người sử dụng lao động cung cấp hướng tra cứu đối tượng liên quan, nhưng không chứa đầy đủ quy tắc cho chủ hộ và người làm công.|needs_cross_reference
+P227|0|phản ánh kịp thời về Bộ Tài chính|Điều khoản phản ánh vướng mắc quản lý thuế không phải hướng dẫn chế độ BHXH.|different_legal_issue
+P228|0|phản ánh kịp thời về Bộ Tài chính|Quy định liên hệ giải quyết vướng mắc thuế không nêu nghĩa vụ BHXH của chủ hộ/người lao động.|different_legal_issue
+P229|2|người lao động làm việc theo hợp đồng thử việc|Trực tiếp nêu loại trừ thử việc và điều kiện thu nhập người làm không trọn thời gian, hỗ trợ hướng dẫn xác định đối tượng lao động phải đóng.|partial_question_coverage
+P230|2|Chủ hộ kinh doanh của hộ kinh doanh có đăng ký kinh doanh nộp thuế theo phương pháp kê khai|Xác định trực tiếp nhóm chủ hộ thuộc diện tham gia, đúng một tiểu nhu cầu của hướng dẫn chung.|partial_question_coverage

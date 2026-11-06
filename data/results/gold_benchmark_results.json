@@ -1,0 +1,44 @@
+{
+  "benchmark": "tarvileg_benchmark_gold_v1",
+  "eval_date": "2026-11-06T21:08:52.848800",
+  "queries_count": 30,
+  "pool_size": 10,
+  "metrics_summary_pct": {
+    "BM25": {
+      "Hit@1": 73.33,
+      "Hit@3": 96.67,
+      "Recall@3": 44.97,
+      "MRR@5": 84.44,
+      "NDCG@5": 59.46,
+      "Hit@10": 100.0,
+      "Recall@10": 100.0,
+      "MRR@10": 84.92,
+      "NDCG@10": 74.23,
+      "Temporal_Validity": 60.0
+    },
+    "Hard_Temporal_Filter": {
+      "Hit@1": 83.33,
+      "Hit@3": 96.67,
+      "Recall@3": 53.5,
+      "MRR@5": 90.28,
+      "NDCG@5": 70.24,
+      "Hit@10": 100.0,
+      "Recall@10": 100.0,
+      "MRR@10": 90.28,
+      "NDCG@10": 79.78,
+      "Temporal_Validity": 95.56
+    },
+    "TARViLeg": {
+      "Hit@1": 83.33,
+      "Hit@3": 96.67,
+      "Recall@3": 53.5,
+      "MRR@5": 90.28,
+      "NDCG@5": 70.0,
+      "Hit@10": 100.0,
+      "Recall@10": 100.0,
+      "MRR@10": 90.28,
+      "NDCG@10": 79.98,
+      "Temporal_Validity": 93.33
+    }
+  }
+}

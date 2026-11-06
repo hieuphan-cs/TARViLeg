@@ -1,0 +1,103 @@
+{
+  "batch_id": "time_batch_02",
+  "created_on": "2026-11-05",
+  "timezone": "Asia/Saigon",
+  "status": "pending_user_review",
+  "selection": "positions_6_to_10_sorted_by_numeric_query_id",
+  "query_ids": [
+    "87575",
+    "88055",
+    "88122",
+    "88155",
+    "88179"
+  ],
+  "global_items": [
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "source_queries": {
+    "path": "data/benchmark/pilot_v0_1/queries.jsonl",
+    "sha256": "f8ba086192c2ecb8f0b2883cb616cbbc5bb7db6609c1b0ad88527e38b1727a97"
+  },
+  "external_model_api_calls": 0,
+  "accepted_user_decisions": 0,
+  "point_time_proposals": 4,
+  "explicit_year_scope_proposals": 1,
+  "source_dates_match_jsonld": 5,
+  "protected_files_unchanged": 56,
+  "protected_source_hashes": {
+    "data/benchmark/pilot_v0/README.md": "8f84259c9bc1ec8b42c4cf88887301169750b3c1bd2b88fd155bae03349946e2",
+    "data/benchmark/pilot_v0/REVIEW_QUEUE.md": "4eae4cccef54b55f04395ba8870eebce25826644ced1211c4d5d4d3d028d0f50",
+    "data/benchmark/pilot_v0/audit_issues.jsonl": "a31b30602e9e5a3ab5ea48d17f5c497065893b77ca8c15967c8c7fefdceea27a",
+    "data/benchmark/pilot_v0/audit_summary.json": "d3083edb8ac23f58e447d998a8cd55330d529d2a066e333cc6138cda26184d84",
+    "data/benchmark/pilot_v0/candidate_pools.jsonl": "69f43af1932d8ee5f60f617f3de33dfca2a812bafb7f5ec538ae8a8d4a6ffd90",
+    "data/benchmark/pilot_v0/corpus_candidates.jsonl": "a0f1cc0325e05a34d1634b1beb4f1d6399d1dab3460f5377764ab65fdeb665af",
+    "data/benchmark/pilot_v0/judgments_suggested.jsonl": "84310dcec8826f6ebbc88a10e4b4d0657da1e168c41f3144b8d1f09997adb055",
+    "data/benchmark/pilot_v0/manifest.json": "e4509889506ed1e11d4c9c8ce5d5cf0b27da7b72a813608df6a1d6951c2e5eae",
+    "data/benchmark/pilot_v0/pool_provenance.jsonl": "55948a3fe95cc3b8c23e2fe8a3be0e23d06f19d888762ff4bee08df680af7150",
+    "data/benchmark/pilot_v0/queries.jsonl": "f8ba086192c2ecb8f0b2883cb616cbbc5bb7db6609c1b0ad88527e38b1727a97",
+    "data/benchmark/pilot_v0/review_pairs.jsonl": "545bb295ef912b9bbb81978079137ed86d162462980236fc54efd0bd7a2cadec",
+    "data/benchmark/pilot_v0/review_queries.jsonl": "d3728897f9e887454afedba23ea9fb5d923bbee76bbe12b2d5ec11157a77ef20",
+    "data/benchmark/pilot_v0/source_answers.jsonl": "7c51f2e8e943eaa23a26eec590f68f9aad0afc1804fd018bb630ab669a71e761",
+    "data/benchmark/pilot_v0_1/README.md": "2c640eae2cb00adfb7057da236462055a4e42dd4b5216cde6f9c73c01accff28",
+    "data/benchmark/pilot_v0_1/REVIEW_BLIND.md": "aaf0f79b21b66247ca33449e41b378f307fc3765c1b09b7e34f55f49a5124682",
+    "data/benchmark/pilot_v0_1/REVIEW_QUEUE.md": "cef2da64913a7d5444d1e166fe5632db3242e07f6e5c3bc9b0dc56207ee76da0",
+    "data/benchmark/pilot_v0_1/audit_issues.jsonl": "a31b30602e9e5a3ab5ea48d17f5c497065893b77ca8c15967c8c7fefdceea27a",
+    "data/benchmark/pilot_v0_1/audit_summary.json": "f282cdecc8434762695f0e785c810608a7fc520c25ea827f7f111c11b3ad2855",
+    "data/benchmark/pilot_v0_1/candidate_pools.jsonl": "69f43af1932d8ee5f60f617f3de33dfca2a812bafb7f5ec538ae8a8d4a6ffd90",
+    "data/benchmark/pilot_v0_1/corpus_candidates.jsonl": "a0f1cc0325e05a34d1634b1beb4f1d6399d1dab3460f5377764ab65fdeb665af",
+    "data/benchmark/pilot_v0_1/generator_source.txt": "76e798acae5afc450565619fa5fe37e2fe944f5901ef905f830427aaece16ebb",
+    "data/benchmark/pilot_v0_1/judgments_suggested.jsonl": "84310dcec8826f6ebbc88a10e4b4d0657da1e168c41f3144b8d1f09997adb055",
+    "data/benchmark/pilot_v0_1/manifest.json": "a8a0c8d51ca5482b8f4ed3e0b434b8e76d02f37b0c6373e5c944f98f565c23a7",
+    "data/benchmark/pilot_v0_1/pool_provenance.jsonl": "55948a3fe95cc3b8c23e2fe8a3be0e23d06f19d888762ff4bee08df680af7150",
+    "data/benchmark/pilot_v0_1/queries.jsonl": "f8ba086192c2ecb8f0b2883cb616cbbc5bb7db6609c1b0ad88527e38b1727a97",
+    "data/benchmark/pilot_v0_1/review_pairs.jsonl": "545bb295ef912b9bbb81978079137ed86d162462980236fc54efd0bd7a2cadec",
+    "data/benchmark/pilot_v0_1/review_queries.jsonl": "d3728897f9e887454afedba23ea9fb5d923bbee76bbe12b2d5ec11157a77ef20",
+    "data/benchmark/pilot_v0_1/source_answers.jsonl": "7c51f2e8e943eaa23a26eec590f68f9aad0afc1804fd018bb630ab669a71e761",
+    "data/benchmark/review_work/metadata_review.json": "8aa91d5d7ca7d9664a60d4fe21c5546c80ac019cd731cfa1ca0d68cb400b8c0a",
+    "data/benchmark/review_work/query_time_ai_review.jsonl": "e599baede455f2037096fb57e997620ba5933858c52fff631e040544d9a7c573",
+    "data/benchmark/review_work/time_batch_01/DUYET_5_CAU.md": "ce5aa5033f102ba4f46a9d0313ecf5dc24d3cd92cef90d0d6072743c62850927",
+    "data/benchmark/review_work/time_batch_01/KET_QUA_DUYET_V1.md": "e2fa4059bf316265c82d9e6995b237c789ac089a76d06f8d372c0ba38de3d7d9",
+    "data/benchmark/review_work/time_batch_01/manifest.json": "8ffb8347bcaae1748ba6d5cd66d429a2507da98adc40f79f6b164d5acedbee86",
+    "data/benchmark/review_work/time_batch_01/proposals.jsonl": "8b99c0eb88d7f51aa8fbae4d61b283b0c15adea66ac99ec19f896dd8bd7d2218",
+    "data/benchmark/review_work/time_batch_01/query_snapshot.jsonl": "db518577ad209e94e08c333f9826f7696e8809cfeb28585e587c620bf88d7879",
+    "data/benchmark/review_work/time_batch_01/source_checks.jsonl": "38de9877503c929da5dc202d6b711cd95ea392c79c99909acb48cb396dd27402",
+    "data/benchmark/review_work/time_batch_01/user_decisions_manifest_v1.json": "2bf847c0131087a1ded9652890f5d7671c3fc564b43a57292e2e5cd10b45ca9a",
+    "data/benchmark/review_work/time_batch_01/user_decisions_v1.jsonl": "baa9582f9ae2d9dbeaaea82ee0ae0501c3306cf212349f47129bbf30936fa0df",
+    "data/benchmark/tarvileg_pilot_silver_v1/PROTOCOL.md": "0437e47be07445976f0545f53eb07282f176a723d5e1f6b7258bb6efecb34b02",
+    "data/benchmark/tarvileg_pilot_silver_v1/README.md": "4d7fc8023409ec0ffac1ef77a868ca9c813163237b0ab85f5f4063fb3f8a4f43",
+    "data/benchmark/tarvileg_pilot_silver_v1/candidate_pools.jsonl": "69f43af1932d8ee5f60f617f3de33dfca2a812bafb7f5ec538ae8a8d4a6ffd90",
+    "data/benchmark/tarvileg_pilot_silver_v1/corpus.jsonl": "b7f8dffb954b1255e827992a5413095a936a37b7cca7f2b32e10843ce924fa4e",
+    "data/benchmark/tarvileg_pilot_silver_v1/eligibility.jsonl": "5c77d774163fabda4aece17791f5ccbb8d570521e3d8f78d5a07cdc2008c0a50",
+    "data/benchmark/tarvileg_pilot_silver_v1/evaluator_source.txt": "8eee6148f8dac09961d2924f92a66c133347f1efa22ef24872b38eded4228105",
+    "data/benchmark/tarvileg_pilot_silver_v1/freezer_source.txt": "55227ee068798a64ac163dc064eabad063038fdbd4b391a77dbf17ca136c2852",
+    "data/benchmark/tarvileg_pilot_silver_v1/judgments.jsonl": "86ae899d8d7b8b7a5fbc744bfa66acfa15dc1f63a9a996cdf88069ee88cc9e51",
+    "data/benchmark/tarvileg_pilot_silver_v1/manifest.json": "53bd19f7a85eb481a27579b99ffcebc03880f57827e4b564e0e71e4e09507e06",
+    "data/benchmark/tarvileg_pilot_silver_v1/metadata_review.json": "8aa91d5d7ca7d9664a60d4fe21c5546c80ac019cd731cfa1ca0d68cb400b8c0a",
+    "data/benchmark/tarvileg_pilot_silver_v1/pool_provenance.jsonl": "55948a3fe95cc3b8c23e2fe8a3be0e23d06f19d888762ff4bee08df680af7150",
+    "data/benchmark/tarvileg_pilot_silver_v1/qrels_temporal.tsv": "7593e32d83a2b29bdd24c57d3e1c1834400bd9498a9a52c5585a2a30900aafd2",
+    "data/benchmark/tarvileg_pilot_silver_v1/qrels_topical.tsv": "3258d91c2c8e80cd826c5f473875000f821efd4b9de715a8fa4d699c8da38f98",
+    "data/benchmark/tarvileg_pilot_silver_v1/queries.jsonl": "ce54c8212a396b26918eca5d8492044f492131acc3e98964f802c6e8d8303420",
+    "data/benchmark/tarvileg_pilot_silver_v1/query_time_ai_review.jsonl": "e599baede455f2037096fb57e997620ba5933858c52fff631e040544d9a7c573",
+    "data/benchmark/tarvileg_pilot_silver_v1/source_corpus.jsonl": "a0f1cc0325e05a34d1634b1beb4f1d6399d1dab3460f5377764ab65fdeb665af",
+    "data/benchmark/tarvileg_pilot_silver_v1/source_suggested.jsonl": "84310dcec8826f6ebbc88a10e4b4d0657da1e168c41f3144b8d1f09997adb055",
+    "data/benchmark/tarvileg_pilot_silver_v1/statistics.json": "3a21da250112e6932a18842ffdcd63e23b58e45527ebaffd7810f1e7950acc16"
+  },
+  "artifacts": {
+    "DUYET_CAU_6_10.md": {
+      "sha256": "e39ff1b0eda9ee2993c24aad54e98eb4ae5570cf9e463bd08477bcc082d02f55"
+    },
+    "proposals.jsonl": {
+      "sha256": "31120f4124f5594977a81edba564edb903ce776df2baeaf3cb4b6cbf7c7f7e6e"
+    },
+    "query_snapshot.jsonl": {
+      "sha256": "a25688ae8c0fec20bc5e2f410923cbea375844a59ec1eb25f4e4b677e98dd59a"
+    },
+    "source_checks.jsonl": {
+      "sha256": "86cd6569fb3af1246615dca2f2e6ff04f162f24e461dd46b3c0e567df1e6b674"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+P231|0|không phải đổi giấy chứng nhận đó|Quy định đổi mẫu/cấp giấy khi chuyển quyền không xác định cách ghi nguồn gốc phần đất ở được công nhận sau sử dụng sai mục đích.|different_legal_issue
+P232|0|Đất trồng cây lâu năm là đất sử dụng vào mục đích trồng|Định nghĩa loại đất cây lâu năm không quy định nguồn gốc sử dụng đất hoặc nghĩa vụ tài chính khi công nhận phần nhà.|different_certificate_field
+P233|0|thông tin về tài sản gắn liền với đất theo hiện trạng|Cách ghi tài sản chưa đăng ký quyền sở hữu khác cách ghi nguồn gốc quyền sử dụng đất đang hỏi.|different_asset_or_right
+P234|0|Nhà nước giao đất, cho thuê đất|Cấp giấy cho người được Nhà nước giao/thuê trước đây chưa có giấy khác người đã nhận chuyển nhượng và có giấy năm 2010.|different_case_conditions
+P235|0|Áp dụng các biện pháp khắc phục hậu quả|Đoạn thẩm quyền thanh tra chung không xác định nguồn gốc đất trên giấy hoặc cách xử lý lịch sử chuyển nhượng.|needs_cross_reference
+P236|1|vi phạm hành chính xảy ra trước khi chuyển quyền sử dụng đất|Phân định trách nhiệm bên chuyển/nhận giúp làm rõ bối cảnh vi phạm trước chuyển quyền, nhưng chưa nêu quy tắc ghi nguồn gốc đất trên giấy.|different_subissue
+P237|1|ghi mục đích sử dụng đất theo hiện trạng sử dụng đất được công nhận|Có quy tắc thể hiện mục đích công nhận và loại đất, chỉ hỗ trợ đối chiếu trường thông tin; mục đích sử dụng khác nguồn gốc quyền sử dụng đang hỏi.|different_certificate_field
+P238|0|Tổ chức đang sử dụng đất|Điều kiện cấp giấy cho tổ chức sử dụng đúng mục đích khác hộ/cá nhân nhận chuyển nhượng có vi phạm của chủ cũ.|different_legal_role
+P239|0|rừng do người đề nghị cấp Giấy chứng nhận tự trồng|Nguồn gốc tạo lập tài sản rừng không phải nguồn gốc quyền sử dụng phần đất ở trên giấy của hộ gia đình.|different_asset_or_right
+P240|0|thu tiền sử dụng đất bằng 50% chênh lệch|Mức thu khi chuyển đất vườn sang ở không quy định cách ghi nguồn gốc đối với đất ở được công nhận sau vi phạm.|different_legal_issue
+P241|0|Cơ quan tài chính cấp trung đoàn và tương đương|Quy trình chi chế độ trong Bộ Quốc phòng không giải quyết chồng lấn phép năm/ốm đau của công ty dân sự.|different_legal_role
+P242|0|giấy chứng nhận nghỉ việc hưởng BHXH|Quy tắc chứng từ của chế độ Bộ Quốc phòng không xác định ngày nghỉ ốm có trùng phép năm của chính người lao động; câu đã giả định chứng từ hợp lệ.|different_subissue
+P243|2|không bao gồm thời gian trùng với thời gian nghỉ theo quy định của pháp luật về lao động|Trực tiếp nêu quy tắc loại trùng thời gian nghỉ; cần phân biệt người đã hết phép được yêu cầu đi làm với đồng nghiệp còn phép, không tự coi cùng xưởng là cùng trạng thái nghỉ.|needs_individual_leave_status
+P244|0|khám bệnh, chữa bệnh ở nước ngoài|Hồ sơ dịch giấy khám nước ngoài không liên quan tình huống ngày ốm và phép năm được hỏi.|different_case_conditions
+P245|0|khám bệnh, chữa bệnh ở nước ngoài|Quy tắc chứng từ điều trị nước ngoài khác điều kiện tính ngày nghỉ ốm trùng lịch nghỉ phép.|different_case_conditions
+P246|0|Cơ quan tài chính cấp trung đoàn và tương đương|Quy trình thanh toán nội bộ quân đội không xác định quyền hưởng trong trường hợp lịch phép của công ty.|different_legal_role
+P247|0|Có 02 năm liên tiếp liền kề tại thời điểm xét tinh giản biên chế|Tiêu chí tinh giản biên chế do nghỉ ốm không phải điều kiện hưởng trợ cấp ngày trùng phép.|different_legal_issue
+P248|2|không bao gồm thời gian trùng với thời gian nghỉ|Nêu trực tiếp nguyên tắc tính ngày hưởng và loại thời gian trùng nghỉ; phải xác minh trạng thái phép của chính người hỏi chứ không chỉ lịch nghỉ đồng nghiệp.|needs_individual_leave_status
+P249|0|từ cuối năm trước chuyển tiếp sang đầu năm sau|Phân bổ ngày ốm theo hai năm không giải quyết quan hệ cùng ngày với phép năm.|different_time_scenario
+P250|0|nghỉ việc hưởng trợ cấp ốm đau do mắc bệnh|Đối tượng được cơ quan BHXH đóng BHYT trong bệnh dài ngày khác điều kiện hưởng chế độ ốm đau ngày đang tranh luận.|different_insurance_regime
+P251|0|hỗ trợ chi phí khám bệnh, chữa bệnh cho người bệnh có hoàn cảnh khó khăn|Quỹ hỗ trợ bệnh nhân khó khăn/rủi ro nghề nghiệp không phải nguồn trả nợ lương và vật tư của năm trước.|different_fund_purpose
+P252|1|Nguồn thu phí được để lại|Xác định một nguồn tài chính là thông tin nền, nhưng phí khác thu dịch vụ và đoạn không nêu quy tắc dùng thu năm sau trả nợ năm trước hoặc phạm vi nhóm 3.|needs_financial_scope,needs_fiscal_year_rule
+P253|1|xác định mức tự bảo đảm chi thường xuyên|Quy định phân nhóm tự chủ trung tâm y tế hỗ trợ xác định phạm vi tài chính, chưa giải quyết nợ năm 2025 bằng nguồn 2026.|needs_financial_scope,needs_fiscal_year_rule
+P254|1|Quỹ phát triển hoạt động sự nghiệp|Mục đích chi sửa chữa/mua sắm từ quỹ có liên quan loại chi, nhưng khác nguồn thu dịch vụ và chưa có quy tắc trả nợ chéo năm cho nhóm 3.|needs_financial_scope,needs_fiscal_year_rule
+P255|1|Việc phân phối kết quả tài chính trong năm|Có quyền sử dụng thu dịch vụ cho hoạt động trung tâm nhưng chưa nêu cách xử lý khoản chi treo từ năm trước.|needs_fiscal_year_rule
+P256|1|Đối với đơn vị nhóm 3 và nhóm 4|Có cơ chế chi phẫu thuật/thủ thuật nhóm 3 phù hợp loại khoản nợ, nhưng đoạn gộp sửa đổi và chưa giải quyết chuyển nguồn/nợ giữa hai năm.|amended_text_marker,needs_fiscal_year_rule
+P257|1|đơn vị sự nghiệp công tự bảo đảm một phần chi thường xuyên|Phạm vi kiểm soát chi thu dịch vụ của nhóm 3 chỉ dẫn nguồn thủ tục cần xem, chưa có điều kiện thanh toán chi của năm trước.|needs_fiscal_year_rule
+P258|1|khi khoản chi có trong dự toán được cấp có thẩm quyền giao|Có điều kiện dự toán và số dư để Kho bạc thanh toán nguồn thu dịch vụ, nhưng chưa tự xác định khoản nợ 2025 có được đưa vào/chi từ nguồn 2026.|needs_fiscal_year_rule
+P259|1|nhiệm vụ của năm kế hoạch|Nguyên tắc lập dự toán theo năm cung cấp bối cảnh cần kiểm tra, không trực tiếp cho phép/cấm dùng thu năm sau trả chi treo năm trước.|needs_fiscal_year_rule
+P260|1|đơn vị tự bảo đảm từ 70% đến dưới 100% chi thường xuyên|Mức tự chủ và cơ chế chi trực/phẫu thuật liên quan nhóm chi, chưa xác định tỷ lệ tự bảo đảm của đơn vị hoặc cách thanh toán nợ chéo năm.|needs_financial_scope,needs_fiscal_year_rule

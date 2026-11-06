@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": [
+    "30 user-confirmed scopes byte-equivalent as records",
+    "300 unique query-chunk pairs; ten IDs/query",
+    "all 300 previous cases mapped exactly once; thirteen replacement cases",
+    "topical evidence substring for all 300 suggestions",
+    "thirteen case-bound authored replacement reviews",
+    "temporal labels recomputed against current scopes",
+    "explicitly quarantined metadata conflict only",
+    "previous benchmark and full-corpus SHA256 preserved",
+    "human decision template all pending/null",
+    "source PDFs/HTML/extractor/builder hashes match"
+  ],
+  "prior_files_preserved": 128,
+  "legal_applicability_validated": false
+}

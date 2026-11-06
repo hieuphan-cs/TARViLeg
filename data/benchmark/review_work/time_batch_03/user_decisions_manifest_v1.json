@@ -1,0 +1,28 @@
+{
+  "revision_id": "time_batch_03_user_review_2026-11-05_v1",
+  "created_on": "2026-11-05",
+  "status": "all_22_proposals_accepted",
+  "raw_user_reply": "duyệt 22 câu",
+  "review_scope": "query_time_task_interpretation_only",
+  "accepted_records": 22,
+  "accepted_as_of_conventions": 14,
+  "accepted_scope_or_deferred_handling": 8,
+  "input_manifest": {
+    "path": "data/benchmark/review_work/time_batch_03/manifest.json",
+    "sha256": "30d51fedb6e7530d9a9c5815b6b533203fad6b9aa5a46783db14fe421d7ffcf0"
+  },
+  "approval_plan": {
+    "path": "data/benchmark/review_work/time_batch_03/approval_plan.json",
+    "sha256": "ba2a07d7dbf5ce3c9b76e940a4d55058a648b105d86847417a1510cd49e38dab"
+  },
+  "artifacts": {
+    "user_decisions_v1.jsonl": {
+      "sha256": "09e6a88e36c960f58a01203cfa6d15a78746d698601585fcb78b2a157577e640"
+    },
+    "KET_QUA_DUYET_V1.md": {
+      "sha256": "26ff7e75d18ea194c0efaa4620841183aee6cade961908ce67b91dc5242002c8"
+    }
+  },
+  "human_verified_legal_judgments": 0,
+  "new_frozen_benchmark_release": false
+}

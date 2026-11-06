@@ -1,0 +1,30 @@
+P051|0|đề nghị phản ánh về Bộ Giáo dục và Đào tạo|Điều khoản phản ánh vướng mắc về chức danh giảng viên không giải thích trọng số tổ hợp xét tuyển.|different_legal_issue
+P052|0|01 bộ hồ sơ|Thủ tục gửi hồ sơ hoạt động đào tạo của trường không quy định cách tính trọng số môn xét tuyển.|different_legal_issue
+P053|0|bổ nhiệm vào chức danh khoa học, chức danh công nghệ|Tuyển dụng chức danh khoa học không phải tuyển sinh đại học.|different_legal_role
+P054|1|Ban hành kèm theo Thông tư này Quy chế tuyển sinh|Xác định có quy chế tuyển sinh ban hành kèm theo, nhưng đoạn chỉ là điều ban hành và thiếu chính điều khoản giải thích trọng số.|missing_annex_content
+P055|0|01 bộ hồ sơ|Hồ sơ để trường được hoạt động đào tạo không giải thích trọng số tổ hợp tuyển sinh.|different_legal_issue
+P056|0|tuyển dụng đặc cách|Chính sách tuyển dụng nhà khoa học trẻ không phải trọng số tuyển sinh đại học.|different_legal_role
+P057|0|thành tích khoa học và công nghệ|Hướng dẫn bổ nhiệm chức danh khoa học không trả lời cách xác định trọng số môn xét tuyển.|different_legal_role
+P058|1|Ban hành kèm theo Thông tư này Quy chế tuyển sinh|Đoạn dẫn tới quy chế tuyển sinh nhưng không chứa định nghĩa hay công thức trọng số.|missing_annex_content
+P059|0|thành lập hoặc cho phép thành lập trường đại học|Hồ sơ thành lập trường không phải quy định tuyển sinh theo trọng số.|different_legal_issue
+P060|0|đào tạo sĩ quan dự bị|Tuyển chọn sinh viên tốt nghiệp đi đào tạo sĩ quan dự bị khác tuyển sinh đại học theo tổ hợp môn.|different_legal_role
+P061|1|có hiệu lực thi hành kể từ ngày 15 tháng 02 năm 2026|Thông tin phiên bản quy chế năm 2026 giúp xác định nguồn cần đọc, nhưng không có điều kiện xét học bạ hoặc tổ hợp năng khiếu.|missing_annex_content
+P062|0|chịu trách nhiệm thi hành Thông tư này|Phân công thi hành không nói phương thức tuyển sinh ngành Giáo dục Mầm non.|none
+P063|0|Năm học 2025 - 2026 và năm học 2026 - 2027|Bảng học phí giáo dục nghề nghiệp không quy định xét học bạ hoặc tổ hợp năng khiếu.|different_legal_issue
+P064|0|chịu trách nhiệm thi hành Thông tư này|Danh sách cơ quan chịu trách nhiệm thi hành không giúp xác định có được xét tuyển bằng học bạ hay không.|none
+P065|1|Quy chế tuyển sinh các ngành đào tạo trình độ đại học và ngành Giáo dục Mầm non|Xác định nguồn quy chế đúng ngành nhưng phần phương thức và tổ hợp trong quy chế kèm theo không có trong đoạn.|missing_annex_content
+P066|1|thay thế các Thông tư số 08/2022/TT-BGDĐT|Hỗ trợ xác định quy chế thay thế cho tuyển sinh 2026, chưa chứa nội dung trả lời phương thức xét tuyển.|missing_annex_content
+P067|1|Quy chế tuyển sinh các ngành đào tạo trình độ đại học và ngành Giáo dục Mầm non|Điều ban hành có liên quan nguồn văn bản, chưa phải quy định cụ thể về học bạ và thi năng khiếu.|missing_annex_content
+P068|0|phân công giáo viên hiện có|Phân công và bổ nhiệm giáo viên giảng dạy khác chuyên ngành không phải tuyển sinh đầu vào ngành Giáo dục Mầm non.|different_legal_issue
+P069|0|Đơn vị: Nghìn đồng/người học/tháng|Bảng mức học phí đại học không quy định phương thức tuyển sinh hoặc tổ hợp học bạ-năng khiếu.|different_legal_issue
+P070|0|kết quả tổng hợp đánh giá giáo dục|Ghi kết quả vào học bạ tiểu học không xác định sử dụng học bạ để xét tuyển đại học/cao đẳng.|different_school_level
+P071|1|rừng trồng (trừ gỗ, măng)|Ngoại lệ gỗ khỏi nhóm thuế suất 5% liên quan phân loại thuế, nhưng chưa đủ xác định sản phẩm gỗ cắt có phải sơ chế và xử lý khâu thương mại cụ thể.|needs_cross_reference
+P072|0|được sử dụng làm thức ăn chăn nuôi, dược liệu|Quy định mục đích thức ăn/dược liệu và phế liệu không phù hợp sản phẩm gỗ cắt theo yêu cầu đang hỏi.|different_case_conditions
+P073|2|của tổ chức, cá nhân tự sản xuất, đánh bắt bán ra và ở khâu nhập khẩu|Quy định trực tiếp điều kiện của nhóm sản phẩm chỉ sơ chế không chịu thuế, giúp đối chiếu trường hợp doanh nghiệp mua rồi bán; không kết luận doanh nghiệp tự thuộc nhóm này.|partial_question_coverage
+P074|1|Gỗ tròn là gỗ còn nguyên hình dạng sau khai thác|Định nghĩa nguyên liệu gỗ hỗ trợ phân biệt dạng sản phẩm ban đầu, nhưng không quy định thuế hoặc phân loại công đoạn cắt của trường hợp cụ thể.|cross_regime_definition
+P075|2|Gỗ sơ chế thông thường là gỗ sau khai thác|Định nghĩa trực tiếp bao gồm cắt/cưa/xẻ và điều kiện chưa thay đổi bản chất, hỗ trợ tiểu nhu cầu xác định sơ chế; cần kiểm tra quan hệ giữa định nghĩa lâm nghiệp và quy định thuế.|cross_regime_definition
+P076|0|Đối tượng khai thác: Gỗ rừng trồng|Đối tượng được khai thác rừng trồng không giải quyết phân loại thuế của sản phẩm gỗ đã mua và cắt.|different_legal_issue
+P077|2|phải tính thuế giá trị gia tăng theo mức thuế suất 5%|Quy định trực tiếp thuế khi doanh nghiệp bán sản phẩm sơ chế cho các nhóm khách hàng khác, hỗ trợ phần xác định nghĩa vụ theo khâu bán; cần biết khách hàng và phương pháp thuế.|needs_case_conditions
+P078|1|rừng trồng (trừ gỗ, măng)|Ngoại lệ gỗ trong nhóm thuế suất là thông tin liên quan, nhưng chưa tự đủ cho kết luận 10% hay không chịu thuế của công ty.|needs_cross_reference
+P079|2|thì không phải kê khai, tính nộp thuế giá trị gia tăng|Trực tiếp quy định xử lý khâu thương mại giữa doanh nghiệp với sản phẩm sơ chế; cần phân biệt không kê khai với không chịu thuế và xác nhận khách hàng/phương pháp khấu trừ.|needs_case_conditions
+P080|1|làm thay đổi hình dạng, kích thước ban đầu|Định nghĩa lâm sản chế biến hỗ trợ nhận diện công đoạn, nhưng không tự xác định thuế và cần đối chiếu thay đổi định nghĩa ở văn bản sau.|cross_regime_definition

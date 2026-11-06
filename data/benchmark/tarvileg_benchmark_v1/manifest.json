@@ -1,0 +1,25 @@
+{
+  "version": "tarvileg_benchmark_v1",
+  "status": "working_silver",
+  "created_at": "2026-11-06T13:52:16.902973+00:00",
+  "scope": "fixed_candidate_pool",
+  "quality": "automated_silver_with_5_human_verified_pairs",
+  "n_queries": 30,
+  "n_pairs": 300,
+  "n_new_corpus_additions": 2,
+  "human_verified_pairs": 5,
+  "ai_reviewed_pairs": 300,
+  "file_sha256": {
+    "cases.jsonl": "5dabfc70e84a79fbcaaec785aeb4952ad37e7819a2d901caa81474d9bfce4ed6",
+    "corpus.jsonl": "bf5307848c774202a498dfab1dc03b4ec9cb8545b54b83ece9d14d352de64869",
+    "queries.jsonl": "c492dac8fcbd28a990b5a31bb95503e314642cd780e8f9bf426e3f3ff984084d",
+    "qrels_topical_final.tsv": "1a7c334429faec79c5f4612c695d5f3c4138c60a075a40dc232ef288b799a18e",
+    "qrels_temporal_final.tsv": "7593e32d83a2b29bdd24c57d3e1c1834400bd9498a9a52c5585a2a30900aafd2"
+  },
+  "sources": {
+    "pool": "pool_repaired_v1",
+    "qrels": "final_qrels_v1",
+    "queries": "query_time_reviewed_v1",
+    "new_evidence": "coverage_final_v1"
+  }
+}

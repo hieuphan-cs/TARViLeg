@@ -1,0 +1,11 @@
+{
+  "source_manifest_sha256": "3aff5697fc4c408ad39e9651add426fa529b6468da915ab6fb8b82461d5ec46e",
+  "user_response": "tất cả 1",
+  "human_confirmed_topical_labels": 5,
+  "temporal_decisions": 0,
+  "expert_status": "not_established",
+  "artifacts_sha256": {
+    "user_decisions_v1.jsonl": "1875499b544f40a25aeb6c0ace6a8817af540678b6ffacefbdd92282167e0966",
+    "KET_QUA_DUYET_V1.md": "c24ce4a1f95d980d696cd08b5432ba5d787fe1f8a61c5472d325aa0ec707358e"
+  }
+}
