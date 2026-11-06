@@ -20,3 +20,20 @@ MEMORY.md
 QUY_TAC_VIET_PAPER_TARVILEG.md
 TARViLeg_paper_draft.tex
 *.tex
+
+# Literature reading notes
+docs/literature/
+
+# Intermediate benchmark batches & draft reviews (Only gold release is tracked)
+data/benchmark/coverage_final_v1/
+data/benchmark/coverage_review_v1/
+data/benchmark/final_qrels_v1/
+data/benchmark/pair_review_v1/
+data/benchmark/pilot_v0/
+data/benchmark/pilot_v0_1/
+data/benchmark/pool_repaired_v1/
+data/benchmark/query_time_reviewed_v1/
+data/benchmark/repair_work_v1/
+data/benchmark/review_work/
+data/benchmark/tarvileg_benchmark_v1/
+data/benchmark/tarvileg_pilot_silver_v1/

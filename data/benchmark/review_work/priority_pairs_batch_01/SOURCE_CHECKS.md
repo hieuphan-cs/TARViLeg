@@ -1,7 +1,0 @@
-# Nguồn bổ sung — mức đã kiểm tra
-
-- [Luật Đất đai số 31/2024/QH15](https://vanban.chinhphu.vn/?classid=1&docid=211189&orggroupid=1&pageid=27160): đã đọc metadata, chưa trích toàn văn các khoản cho benchmark. Trang metadata ghi ngày ban đầu 01/01/2025; cần xét [Luật 43/2024/QH15](https://vanban.chinhphu.vn/?classid=1&docid=211201&pageid=27160) sửa ngày hiệu lực và các ngoại lệ, không chép ngày gốc làm hiệu lực đã xác minh.
-- [Luật BHXH số 41/2024/QH15](https://vanban.chinhphu.vn/?classid=1&docid=211199&orggroupid=1&pageid=27160): đã đọc metadata; chưa đọc toàn văn Điều 2/33/34 qua tài liệu đính kèm và chưa xác minh mọi sửa đổi.
-- [Danh mục VBPL của cơ quan nông nghiệp](https://vbpl.vn/TW/Lists/HHTDanhMuc/Attachments/660/M%E1%BA%ABu%20s%E1%BB%91%205%20DMVB%20C%C3%92N%20HI%E1%BB%86U%20L%E1%BB%B0C.pdf): kết quả tìm kiếm chỉ ra số hiệu 64/2006/TTLT/BNN-BNV-BTC và ngày bắt đầu 24/09/2006. Chưa đọc toàn văn hoặc xác định trạng thái ở cấp quy định.
-- `CitationChunks.json` và `all_chunks_part_01.json` đã kiểm tra trường doc_identity/document_title với ba số hiệu như viết trong báo cáo; không thấy khớp chính xác. Chưa loại trừ cách viết khác hoặc tập dữ liệu khác.
-- Câu 19: nguồn gốc chưa truy cập được ở lượt trước; đã thấy một [bài báo thứ cấp](https://doisongphapluat.com.vn/xay-nha-tren-dat-ao-co-duoc-boi-thuong-khi-thu-hoi-a727419.html) có tình tiết tương ứng. Chưa dùng nội dung báo làm gold hay thay nguồn luật chính thức.
