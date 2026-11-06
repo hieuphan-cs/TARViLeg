@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-04",
+  "scope": "release_integrity_and_metric_smoke_tests_not_retrieval_experiments",
+  "manifest_sha256": "53bd19f7a85eb481a27579b99ffcebc03880f57827e4b564e0e71e4e09507e06",
+  "unit_tests_passed": 33,
+  "queries": 30,
+  "pairs": 300,
+  "pooled_chunks": 271,
+  "point_time_queries": 22,
+  "temporal_primary_queries": 4,
+  "primary_query_ids": [
+    "88179",
+    "90617",
+    "90776",
+    "90872"
+  ],
+  "checks": [
+    "all_release_artifact_hashes_match",
+    "all_recorded_external_inputs_match",
+    "source_generator_and_evaluator_snapshots_match",
+    "qrels_topical_300_rows_temporal_40_rows",
+    "empty_rankings_zero_credit",
+    "idealized_reference_order_ndcg_one",
+    "metric_values_within_bounds",
+    "evaluator_and_release_eligibility_agree"
+  ],
+  "quality_tier": "automated_silver_not_human_gold",
+  "human_verified_judgments": 0
+}
