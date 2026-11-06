@@ -9,9 +9,7 @@ __pycache__/
 .idea/
 
 # Environment Variables & Secrets
-.env
-.env.*
-!.env.example
+.env*
 
 # Internal notes, presentation scripts, memory logs, and paper drafts
 HUONG_DAN_XAY_DUNG_BENCHMARK.md
