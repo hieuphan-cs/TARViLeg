@@ -3,4 +3,20 @@ __pycache__/
 *$py.class
 *.log
 .DS_Store
+
+# IDE & Configs
 .vscode/
+.idea/
+
+# Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+
+# Internal notes, presentation scripts, memory logs, and paper drafts
+HUONG_DAN_XAY_DUNG_BENCHMARK.md
+KICH_BAN_THUYET_TRINH_CHI_TIET.md
+MEMORY.md
+QUY_TAC_VIET_PAPER_TARVILEG.md
+TARViLeg_paper_draft.tex
+*.tex
