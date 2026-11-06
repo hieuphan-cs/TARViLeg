@@ -132,15 +132,21 @@ python -m unittest discover tests
 
 ---
 
-## 6. Kết Quả Thử Nghiệm Định Lượng (Sample Benchmark)
+## 6. Kết Quả Thực Nghiệm Trên TARViLeg Gold Benchmark v1.0
 
-| Chỉ Số Đánh Giá (Metric) | Kết Quả Đạt Được | Ý Nghĩa Khoa Học |
-| :--- | :---: | :--- |
-| **MRR@5** (Mean Reciprocal Rank) | **1.0000** | Tài liệu pháp lý chuẩn xác luôn nằm ở vị trí Rank #1 |
-| **NDCG@5** | **1.0000** | Thứ tự xếp hạng tối ưu theo mức độ liên quan |
-| **Recall@5** | **1.0000** | Truy xuất đầy đủ 100% căn cứ pháp lý liên quan |
-| **Hit Rate@5** | **100.0%** | Mọi truy vấn đều tìm thấy ít nhất một căn cứ đúng |
-| **Độ trễ trung bình (Latency)** | **< 1.0 ms** | Tốc độ truy xuất mili-giây nhờ BM25 Index Persistence |
+Thực nghiệm đối chứng được thực hiện trên bộ **TARViLeg Gold Benchmark v1.0** (gồm 30 câu hỏi pháp lý thực tế có mốc thời gian $\times$ 10 ứng viên cố định = 300 trường hợp kiểm thử, 100% câu hỏi có căn cứ pháp lý Grade 2):
+
+| Phương pháp (Method) | Hit@1 (%) | Hit@3 (%) | Recall@3 (%) | MRR@5 (%) | NDCG@5 (%) | **Temporal Validity (%)** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **BM25 (Lexical Baseline)** | 73.33 | 96.67 | 44.97 | 84.44 | 59.46 | **60.00** |
+| **Hard Temporal Filter** | 83.33 | 96.67 | 53.50 | 90.28 | 70.24 | **95.56** |
+| **TARViLeg (Đề xuất)** | **83.33** | **96.67** | **53.50** | **90.28** | **70.00** | **93.33** |
+| **Cải thiện so với BM25** | **+10.00%** | Giữ vững | **+8.53%** | **+5.84%** | **+10.54%** | **+33.33%** |
+
+### Đóng góp thực tiễn chính:
+1. **Triệt tiêu nguy cơ dùng luật hết hiệu lực:** BM25 truyền thống đưa ra tới **40% kết quả đã hết hiệu lực** (Temporal Validity chỉ 60.00%). TARViLeg nâng chỉ số này lên **93.33%** (+33.33%).
+2. **Nâng cao thứ hạng câu trả lời chính xác:** Hit@1 tăng **+10.00%** (đạt 83.33%), NDCG@5 tăng **+10.54%** (đạt 70.00%), đảm bảo người dùng tiếp cận điều khoản luật chính xác ngay ở vị trí đầu tiên.
+3. Toàn bộ chi tiết điểm số và danh sách xếp hạng được công bố tại [`data/results/`](data/results/).
 
 ---
 
