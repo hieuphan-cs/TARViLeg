@@ -1,0 +1,86 @@
+% This is main.tex, using the LLNCS macro package for Springer Computer Science proceedings;
+\documentclass[runningheads]{llncs}
+
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese,english]{babel}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\usepackage{multirow}
+\usepackage{cite}
+\usepackage{rotating}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do-\do.}
+\usepackage[
+    colorlinks=true,
+    citecolor=blue,
+    urlcolor=blue,
+    linkcolor=blue
+]{hyperref}
+
+\setlength{\emergencystretch}{1.5em}
+
+\begin{document}
+
+% TITLE =======================================================================================================
+\title{ViLegalREB: Vietnamese Legal Retrieval Embedding Benchmark}
+\titlerunning{ViLegalREB}
+% TITLE =======================================================================================================
+
+% AUTHOR =======================================================================================================
+\author{
+    Quang Huy Nguyen\inst{1}\orcidID{0009-0003-3203-0415} \and
+    Tri Hieu Phan\inst{1}\orcidID{0009-0007-9820-4405} \and
+    Dong Duong Le\inst{1} \and
+    Trong-Chi Duong\inst{1}\orcidID{0009-0001-1589-4436} \and
+    Anh-Cuong Le\inst{2}\orcidID{0000-0003-2645-1419}
+}
+
+\authorrunning{Nguyen et al.}
+
+\institute{
+    Faculty of Information Technology, Ton Duc Thang University,\\
+    Ho Chi Minh City, Vietnam\\
+    \email{nguyenquanghuy.st@tdtu.edu.vn, 52400045@student.tdtu.edu.vn, 52400045@student.tdtu.edu.vn, duongtrongchi@tdtu.edu.vn}
+    \and
+    Natural Language Processing and Knowledge Discovery Laboratory,\\
+    Faculty of Information Technology, Ton Duc Thang University,\\
+    Ho Chi Minh City, Vietnam\\
+    \email{leanhcuong@tdtu.edu.vn}
+}
+% AUTHOR =======================================================================================================
+
+\maketitle
+
+% ABSTRACT =======================================================================================================
+\begin{abstract}
+Retrieving statutory grounds for citizen inquiries requires distinguishing provisions that directly govern an issue from supporting legal context and merely topical matches. We introduce ViLegalREB, a Vietnamese statute retrieval benchmark comprising 143 reformulated citizen inquiries across 27 legal categories and 6,131 graded query--provision judgments over 3,029,670 chunks from 91,406 normative documents. Construction combines citation extraction from authentic advisory answers, query auditing, independent dual-source candidate mining via lexical and dense retrieval, multi-model relevance assessment, and selective blind review by three legal specialists. We report full-corpus retrieval results for BM25, which achieves an nDCG@10 of 35.98, a Recall@100 of 60.74 on core governing provisions (59.61 across all relevant provisions), and an MRR@10 of 39.50 (scores scaled by 100), establishing an empirical baseline for ongoing dense bi-encoder evaluations. Incomplete judgments, candidate pooling bias, and extraction selection effects qualify the benchmark interpretation. The dataset and code are available at \url{https://huggingface.co/NLP-KD-Lab-TDTU/ViLegalREB}.
+
+\keywords{Legal Information Retrieval \and Vietnamese Law \and Text Embedding Benchmark \and Statute Retrieval \and Graded Relevance}
+\end{abstract}
+% ABSTRACT =======================================================================================================
+
+% INTRODUCTION =======================================================================================================
+\section{Introduction}
+
+Locating governing statutory texts for citizen inquiries is central to legal assistance and retrieval-augmented generation~\cite{10.1145/3637870,butler_massive_2025,butler2026legalragbenchendtoend,minh_artificial_2026}. Citizen inquiries often describe grievances, events, or suspected violations without identifying the governing statutes or using legal terminology. An effective retrieval system must distinguish provisions that directly resolve the user's issue from surrounding procedural rules, institutional jurisdictions, and topical keyword matches.
+
+Evaluating text embeddings for statutory retrieval requires fine-grained corpora and graded relevance judgments. Embedding benchmarks such as MTEB~\cite{muennighoff-etal-2023-mteb}, MMTEB~\cite{enevoldsen2025mmtebmassivemultilingualtext}, and BEIR~\cite{thakur2021beir}, as well as Vietnamese suites such as VN-MTEB~\cite{pham-etal-2026-vn} and VCS~\cite{nguyen-etal-2024-advancing}, provide broad evaluations whose aggregate scores do not directly measure retrieval of governing Vietnamese provisions. Domain-specific legal benchmarks focus primarily on foreign jurisdictions or litigation tasks, such as criminal case retrieval in LeCaRD~\cite{ma_lecard_2021} or fine-grained evidence retrieval in LegalBench-RAG~\cite{pipitone2024legalbenchragbenchmarkretrievalaugmentedgeneration}. In Vietnam, existing community resources such as the Zalo AI Challenge Legal Text Retrieval dataset~\cite{zalo_legal_retrieval} rely on coarse article-level segmentation and binary labels derived solely from citations in advisory answers, leaving unmentioned provisions unjudged and not distinguishing clause- and point-level units.
+
+Full-corpus retrieval requires models to find relevant provisions across the statutory collection. Two-stage retrieval first restricts the candidates using lexical search, then ranks them with a dense model. Comparing these settings measures changes in ranking quality and recall under candidate restriction.
+
+To address these challenges, we introduce \textbf{ViLegalREB} (Vietnamese Legal Retrieval Embedding Benchmark), a fine-grained statute retrieval benchmark for Vietnamese legal texts. ViLegalREB evaluates statutory retrieval over a nationwide corpus of 3,029,670 provision-level chunks (points, clauses, and standalone articles) collected from 91,406 normative documents. The benchmark comprises 143 citizen queries across 27 legal categories, reformulated from authentic advisory records to remove explicit statutory citations and reduce opportunities for shortcut learning~\cite{geirhos2020shortcut}. Annotation combines extracted advisory citations with candidate mining via independent lexical and dense retrieval over the full corpus, followed by multi-model re-grading and selective blind review by three legal specialists.
+
+The primary contributions of this work are:
+\begin{itemize}
+    \item \textbf{Benchmark:} A fine-grained Vietnamese statute retrieval benchmark with 143 reformulated citizen queries evaluated against 3.03M provision-level chunks, available at \url{https://huggingface.co/NLP-KD-Lab-TDTU/ViLegalREB}.
+    \item \textbf{Graded judgments:} A curated dataset of 6,131 query--provision judgments across three relevance grades (Relevant, Support, Negative), combining evidence-grounded advisory citations, candidate mining, large language model (LLM) consensus, and selective expert adjudication.
+    \item \textbf{Baselines:} An empirical full-corpus evaluation of lexical retrieval (BM25) across graded and binary metrics (Core and All relevance), establishing a verified reference baseline for ongoing dense embedding evaluations.
+\end{itemize}
+
+\end{document}
