@@ -1,60 +1,23 @@
 \begin{table}[t]
-\caption{Comparison of related legal NLP resources and embedding benchmarks. Abbreviations: \textbf{Retr.}: Retrieval; \textbf{Emb.}: Embedding; \textbf{Eval.}: Evaluation; \textbf{QA}: Question Answering; \textbf{NLI}: Natural Language Inference; \textbf{arts.}: articles; \textbf{ds.}: datasets; \textbf{NR}: Not reported in the cited source.}
+\caption{Comparison of \textbf{TARViLeg} with representative legal retrieval and temporal IR benchmarks. \textbf{Granularity} denotes the primary retrieval unit; \textbf{Temporal Validity} indicates whether statutory $[t_{\text{eff}}, t_{\text{exp}}]$ intervals are modeled; \textbf{Hard Negs.} indicates whether repealed or not-yet-effective counterpart statutes are paired per query.}
 \label{tab:benchmark_comparison}
 \small
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{\textwidth}{@{}p{2.3cm} L L p{1.6cm} L@{}}
+\begin{tabularx}{\textwidth}{@{}p{2.5cm} p{1.6cm} L p{1.9cm} p{1.5cm} p{1.5cm}@{}}
 \toprule
-\textbf{Resource} & \textbf{Task} & \textbf{Query Source} & \textbf{Scale} & \textbf{Evaluation Setup} \\
+\textbf{Benchmark} & \textbf{Jurisdiction} & \textbf{Task \& Corpus Scale} & \textbf{Granularity} & \textbf{Temporal Validity} & \textbf{Temporal Hard Negs.} \\
 \midrule
-Zalo Legal~\cite{zalo_legal_retrieval}
-& Article Retr.
-& Citizen queries
-& 61.4k arts.
-& Full corpus (binary) \\
-
-VLQA~\cite{nguyen2025vlqacomprehensivelargehighquality}
-& Legal QA
-& Citizen inquiries
-& 59.6k arts.
-& Full corpus \& QA \\
-
-ViLegalNLI~\cite{duong2026vilegalnlinaturallanguageinference}
-& Statutory NLI
-& Legal hypotheses
-& NR
-& Pair classification \\
-
-VN-MTEB~\cite{pham-etal-2025-vnmteb}
-& VN Emb. Eval.
-& Benchmark ds.
-& NR
-& Multi-task (pool/retr.) \\
-
-MTEB~\cite{muennighoff-etal-2023-mteb}
-& Gen. Emb. Eval.
-& Benchmark ds.
-& 58 ds.
-& 8 task types \\
-
-MMTEB~\cite{enevoldsen2025mmtebmassivemultilingualtext}
-& Multilingual Emb.
-& Benchmark ds.
-& 500+ ds.
-& 10 task types \\
-
-MLEB~\cite{butler_massive_2025}
-& Legal Emb. Eval.
-& Legal queries
-& Multi-corpus
-& Candidate pool / full \\
+Zalo Legal~\cite{zalo_legal_retrieval} & Vietnam & Statute Retr. (61.4k arts.) & Article & No & No \\
+VLQA~\cite{nguyen2025vlqacomprehensivelargehighquality} & Vietnam & Legal QA (59.6k arts.) & Article & No & No \\
+ALQAC 2026~\cite{nguyen2026alqac} & Vietnam & Statute Retr. \& QA & Article & No & No \\
+LeCaRDv2~\cite{li2024lecardv2} & China & Case Retr. (55.2k cases) & Full case & No & No \\
+LegalBench-RAG~\cite{pipitone2024legalbenchragbenchmarkretrievalaugmentedgeneration} & US & Contract/Doc RAG & Span/Chunk & No & No \\
+ChronosLex~\cite{chalkidis2023chronoslex} & EU / US & Temporal Classification & Document & Timestamp & No \\
+TEMPO~\cite{tan2026tempo} & Multi & Temporal Reasoning IR & Passage & Event time & Partial \\
+French Tax~\cite{dehaene2026temporalmisgrounding} & France & Versioned Tax RAG & Article & Versioned & Yes \\
 \midrule
-\textbf{ViLegalREB}
-& \textbf{Statute Retr.}
-& \textbf{Citizen inquiries}
-& \textbf{3.03M chunks}
-& \textbf{Full \& 2-stage (3 grades)} \\
+\textbf{TARViLeg (Ours)} & \textbf{Vietnam} & \textbf{Time-Aware Statute Retr. (93.3k docs / 3.12M chunks)} & \textbf{Point / Clause / Article} & \textbf{Interval $[t_{\text{eff}}, t_{\text{exp}}]$} & \textbf{Yes (Counterparts)} \\
 \bottomrule
 \end{tabularx}
 \end{table}

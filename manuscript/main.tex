@@ -13,7 +13,6 @@
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \usepackage{multirow}
 \usepackage{cite}
-\usepackage{rotating}
 \usepackage{url}
 \def\UrlBreaks{\do\/\do-\do.}
 \usepackage[
@@ -28,8 +27,8 @@
 \begin{document}
 
 % TITLE =======================================================================================================
-\title{ViLegalREB: Vietnamese Legal Retrieval Embedding Benchmark}
-\titlerunning{ViLegalREB}
+\title{TARViLeg: A Benchmark and Asymmetric Temporal-Structural Reranking Framework for Time-Aware Vietnamese Legal Retrieval}
+\titlerunning{TARViLeg: Time-Aware Vietnamese Legal Retrieval}
 % TITLE =======================================================================================================
 
 % AUTHOR =======================================================================================================
@@ -46,7 +45,7 @@
 \institute{
     Faculty of Information Technology, Ton Duc Thang University,\\
     Ho Chi Minh City, Vietnam\\
-    \email{nguyenquanghuy.st@tdtu.edu.vn, 52400045@student.tdtu.edu.vn, 52400045@student.tdtu.edu.vn, duongtrongchi@tdtu.edu.vn}
+    \email{nguyenquanghuy.st@tdtu.edu.vn, 52400045@student.tdtu.edu.vn, duongtrongchi@tdtu.edu.vn}
     \and
     Natural Language Processing and Knowledge Discovery Laboratory,\\
     Faculty of Information Technology, Ton Duc Thang University,\\
@@ -59,28 +58,172 @@
 
 % ABSTRACT =======================================================================================================
 \begin{abstract}
-Retrieving statutory grounds for citizen inquiries requires distinguishing provisions that directly govern an issue from supporting legal context and merely topical matches. We introduce ViLegalREB, a Vietnamese statute retrieval benchmark comprising 143 reformulated citizen inquiries across 27 legal categories and 6,131 graded query--provision judgments over 3,029,670 chunks from 91,406 normative documents. Construction combines citation extraction from authentic advisory answers, query auditing, independent dual-source candidate mining via lexical and dense retrieval, multi-model relevance assessment, and selective blind review by three legal specialists. We report full-corpus retrieval results for BM25, which achieves an nDCG@10 of 35.98, a Recall@100 of 60.74 on core governing provisions (59.61 across all relevant provisions), and an MRR@10 of 39.50 (scores scaled by 100), establishing an empirical baseline for ongoing dense bi-encoder evaluations. Incomplete judgments, candidate pooling bias, and extraction selection effects qualify the benchmark interpretation. The dataset and code are available at \url{https://huggingface.co/NLP-KD-Lab-TDTU/ViLegalREB}.
+Statutory law operates under strict temporal validity constraints: a provision governs a legal dispute only if it was in force at the legally relevant point in time. In evolving civil-law jurisdictions such as Vietnam, where over half of all historical enactments have been repealed or superseded, standard lexical and dense retrievers frequently return obsolete or not-yet-effective articles whose wording closely mirrors the currently binding text. We introduce \textbf{TARViLeg}, a benchmark and reranking framework for time-aware Vietnamese statute retrieval. Built upon a nationwide repository of 93,331 normative documents (3,116,805 provision-level chunks), the TARViLeg benchmark contains 300 de-leaked citizen legal inquiries paired with 15,000 adversarial candidates ($K=50$ per query) spanning governing provisions, repealed or pending statutory counterparts, intra-statute lexical distractors, and valid topical negatives. We further propose the \textbf{TARViLeg Reranker}, which integrates rank-score hybrid fusion, statutory structural alignment, and an asymmetric Weibull temporal kernel with a \textit{lex posterior} recency prior. Experiments across 13 retrieval methods show that time-agnostic BM25 and BGE-M3 suffer Temporal Confusion Rates (TCR) of 27.67\% and 27.33\%, respectively, and that prepending timestamps to dense queries fails to resolve validity intervals. Our adaptive TARViLeg reranker eliminates temporal confusion ($\text{TCR}=0.00\%$, $\text{TempAcc@5}=100.00\%$) while achieving 0.6584 nDCG@10 and 0.7375 MRR@10, outperforming the strongest date-gated hybrid baseline by 3.57 and 3.85 percentage points.
 
-\keywords{Legal Information Retrieval \and Vietnamese Law \and Text Embedding Benchmark \and Statute Retrieval \and Graded Relevance}
+\keywords{Legal Information Retrieval \and Temporal Information Retrieval \and Vietnamese Law \and Statutory Validity \and Hybrid Reranking}
 \end{abstract}
 % ABSTRACT =======================================================================================================
 
 % INTRODUCTION =======================================================================================================
 \section{Introduction}
 
-Locating governing statutory texts for citizen inquiries is central to legal assistance and retrieval-augmented generation~\cite{10.1145/3637870,butler_massive_2025,butler2026legalragbenchendtoend,minh_artificial_2026}. Citizen inquiries often describe grievances, events, or suspected violations without identifying the governing statutes or using legal terminology. An effective retrieval system must distinguish provisions that directly resolve the user's issue from surrounding procedural rules, institutional jurisdictions, and topical keyword matches.
+Retrieving statutory grounds for citizen inquiries requires more than matching topical keywords or semantic paraphrases~\cite{10.1145/3637870,butler_massive_2025,butler2026legalragbenchendtoend,minh_artificial_2026}. In codified legal systems, every normative enactment is bounded by an explicit validity interval $[t_{\text{eff}}, t_{\text{exp}}]$, defined by its effective date ($t_{\text{eff}}$) and, when amended or repealed, its expiration date ($t_{\text{exp}}$). Under the legal doctrines of non-retroactivity and \textit{tempus regit actum} (the law of the time governs the act), a legal provision is applicable only if the reference timestamp of the inquiry $t_q$ falls within $[t_{\text{eff}}, t_{\text{exp}}]$. Surfacing a repealed decree or a statute that has not yet entered into force produces \textit{temporal misgrounding}~\cite{dehaene2026temporalmisgrounding}: an answer that appears authoritative in language but is legally void.
 
-Evaluating text embeddings for statutory retrieval requires fine-grained corpora and graded relevance judgments. Embedding benchmarks such as MTEB~\cite{muennighoff-etal-2023-mteb}, MMTEB~\cite{enevoldsen2025mmtebmassivemultilingualtext}, and BEIR~\cite{thakur2021beir}, as well as Vietnamese suites such as VN-MTEB~\cite{pham-etal-2026-vn} and VCS~\cite{nguyen-etal-2024-advancing}, provide broad evaluations whose aggregate scores do not directly measure retrieval of governing Vietnamese provisions. Domain-specific legal benchmarks focus primarily on foreign jurisdictions or litigation tasks, such as criminal case retrieval in LeCaRD~\cite{ma_lecard_2021} or fine-grained evidence retrieval in LegalBench-RAG~\cite{pipitone2024legalbenchragbenchmarkretrievalaugmentedgeneration}. In Vietnam, existing community resources such as the Zalo AI Challenge Legal Text Retrieval dataset~\cite{zalo_legal_retrieval} rely on coarse article-level segmentation and binary labels derived solely from citations in advisory answers, leaving unmentioned provisions unjudged and not distinguishing clause- and point-level units.
+This problem is particularly acute in Vietnamese statutory retrieval. An empirical audit of our nationwide legal database---comprising 93,331 normative documents segmented into 3,116,805 provision-level chunks---reveals that 47,797 documents (51.2\%) have been completely repealed (\textit{Hết hiệu lực toàn bộ}), while only 40,629 (43.5\%) remain fully in force (\textit{Còn hiệu lực}) and 3,536 (3.8\%) are partially expired. When the National Assembly or the Government enacts a replacement statute---such as the Law on Social Insurance No.~41/2024/QH15 replacing Law No.~58/2014/QH13, or Circular No.~148/2018/TT-BQP replacing Circular No.~140/2015/TT-BQP on military conscription standards---successive versions retain substantial terminological and structural overlap while altering eligibility thresholds, contribution rates, or administrative jurisdictions. Standard sparse retrievers (BM25~\cite{robertson2009probabilistic}) and multilingual dense bi-encoders (BGE-M3~\cite{chen2024bgem3}) treat repealed and active provisions symmetrically, frequently ranking obsolete articles above governing ones.
 
-Full-corpus retrieval requires models to find relevant provisions across the statutory collection. Two-stage retrieval first restricts the candidates using lexical search, then ranks them with a dense model. Comparing these settings measures changes in ranking quality and recall under candidate restriction.
+Existing legal retrieval benchmarks do not adequately capture this failure mode. General embedding suites such as MTEB~\cite{muennighoff-etal-2023-mteb}, MMTEB~\cite{enevoldsen2025mmtebmassivemultilingualtext}, BEIR~\cite{thakur2021beir}, and VN-MTEB~\cite{pham-etal-2026-vn} evaluate static topical relevance. Foreign legal benchmarks focus on case law precedent (LeCaRD~\cite{ma_lecard_2021}, LeCaRDv2~\cite{li2024lecardv2}, COLIEE~\cite{kim2026coliee}) or contract spans (LegalBench-RAG~\cite{pipitone2024legalbenchragbenchmarkretrievalaugmentedgeneration}). In Vietnam, datasets such as the Zalo AI Legal Retrieval corpus~\cite{zalo_legal_retrieval}, VLQA~\cite{nguyen2025vlqacomprehensivelargehighquality}, and ALQAC~\cite{nguyen2026alqac} operate on coarse article-level snapshots without temporal validity annotations or repealed statutory counterparts. Furthermore, raw citizen questions crawled from legal portals often contain explicit document numbers inserted by editors, creating lexical shortcuts~\cite{geirhos2020shortcut} that mask a model's inability to reason over time.
 
-To address these challenges, we introduce \textbf{ViLegalREB} (Vietnamese Legal Retrieval Embedding Benchmark), a fine-grained statute retrieval benchmark for Vietnamese legal texts. ViLegalREB evaluates statutory retrieval over a nationwide corpus of 3,029,670 provision-level chunks (points, clauses, and standalone articles) collected from 91,406 normative documents. The benchmark comprises 143 citizen queries across 27 legal categories, reformulated from authentic advisory records to remove explicit statutory citations and reduce opportunities for shortcut learning~\cite{geirhos2020shortcut}. Annotation combines extracted advisory citations with candidate mining via independent lexical and dense retrieval over the full corpus, followed by multi-model re-grading and selective blind review by three legal specialists.
+To address these gaps, we present \textbf{TARViLeg} (\textbf{T}ime-\textbf{A}ware \textbf{R}etrieval for \textbf{Vi}etnamese \textbf{Leg}al Documents), a benchmark and hybrid reranking framework designed to evaluate and enforce temporal fidelity in Vietnamese statute retrieval. Our main contributions are threefold:
+\begin{enumerate}
+    \item \textbf{The TARViLeg Benchmark:} We construct a point-in-time statute retrieval benchmark of 300 de-leaked citizen legal inquiries across five major regulatory domains, grounded over 3,116,805 provision chunks from 93,331 Vietnamese normative documents. Each query is paired with a curated pool of $K=50$ candidates (15,000 query--provision pairs; 10,788 unique chunks) that explicitly pit governing provisions against high-similarity repealed or pending counterpart articles.
+    \item \textbf{Three-Stage De-leaked Temporal Pipeline:} We design an automated pipeline that (i) extracts temporal expressions and resolves the legally governing reference date $t_q$ (distinguishing historical \texttt{event\_time} from current \texttt{query\_time}), (ii) reformulates inquiries to remove explicit statutory citations and verbatim phrasing while preserving factual timelines, and (iii) audits candidate queries across seven linguistic and legal plausibility criteria.
+    \item \textbf{Asymmetric Temporal-Structural Reranking:} We propose the \textbf{TARViLeg Reranker}, which combines rank-score hybrid fusion (global-IDF unigram/bigram BM25 + BGE-M3 + RRF stabilization), statutory structural alignment, and an asymmetric Weibull validity kernel with a \textit{lex posterior} recency prior. Across 13 evaluated methods, TARViLeg (Adaptive) achieves state-of-the-art performance across all nine relevance and temporal safety metrics (0.6584 nDCG@10, 0.7375 MRR@10, and 0.00\% TCR).
+\end{enumerate}
 
-The primary contributions of this work are:
+% RELATED WORK =======================================================================================================
+\section{Related Work}
+
+\input{tables/tab_benchmark_comparison}
+
+\paragraph{Legal Information Retrieval and Vietnamese Legal NLP.}
+Domain-specific retrieval benchmarks have driven progress in computational law~\cite{chalkidis-etal-2022-lexglue,butler_massive_2025,butler2026legalragbenchendtoend}. In case-law and civil-law traditions, LeCaRD~\cite{ma_lecard_2021}, LeCaRDv2~\cite{li2024lecardv2}, and the COLIEE shared tasks~\cite{kim2026coliee} establish multi-stage cascading pipelines combining lexical matching with dense bi-encoders and cross-encoders~\cite{li2026legalmalr,pang2026legalr1}. For Vietnamese, foundational resources include VLQA~\cite{nguyen2025vlqacomprehensivelargehighquality}, ViLegalNLI~\cite{duong2026vilegalnlinaturallanguageinference}, VLegal-Bench~\cite{dong2026vlegalbenchcognitivelygroundedbenchmark}, ViDRILL~\cite{x-tran-etal-2025-vidrill}, and the ALQAC~\cite{nguyen2026alqac} and VLSP LegalSLM~\cite{le-etal-2025-overview,nguyen-etal-2025-small} competitions. However, as summarized in Table~\ref{tab:benchmark_comparison}, existing Vietnamese legal retrieval datasets assume a static statutory snapshot, segment documents coarsely at the article level, and do not penalize models for retrieving repealed provisions.
+
+\paragraph{Temporal Information Retrieval and Time-Aware RAG.}
+Temporal Information Retrieval (TIR) studies how document relevance evolves over time~\cite{piryani2025itshightime}. Recent benchmarks such as TEMPO~\cite{tan2026tempo} and TimE~\cite{zhao2025time} evaluate temporal reasoning across news and Wikipedia, while ChronosLex~\cite{chalkidis2023chronoslex} highlights temporal concept drift in court decisions. To incorporate temporal signals into neural retrieval, TEMPS~\cite{hassani2026temps} models document validity via Gaussian kernels over dense embeddings, TimelyRAG~\cite{zhang2026timelyrag} applies exponential half-life decay, and TMRL~\cite{huynh2026tmrl} learns temporal Matryoshka subspaces. Most closely related to our motivation, Dehaene et al.~\cite{dehaene2026temporalmisgrounding} formalize \textit{temporal misgrounding} in French tax law and show that date-gated retrieval prevents historical hallucinations. Our work extends this line of inquiry to the nationwide Vietnamese statutory hierarchy, introducing counterpart hard-negative mining and demonstrating that combining boundary gating with intra-interval \textit{lex posterior} priors and structural alignment substantially outperforms pure date gating and continuous Gaussian/exponential decay.
+
+% THE TARVILEG BENCHMARK =======================================================================================================
+\section{The TARViLeg Benchmark}
+
+\subsection{Nationwide Statutory Corpus and Metadata Curation}
+We construct our underlying retrieval repository from official Vietnamese legislative databases, indexing 93,331 normative documents enacted between 1945 and 2026. As shown in Table~\ref{tab:dataset_stats}, the collection spans the full hierarchy of Vietnamese legal instruments, including Codes and Laws (\textit{Bộ luật, Luật}), Government Decrees (\textit{Nghị định}), Ministerial Circulars (\textit{Thông tư}), Joint Circulars (\textit{Thông tư liên tịch}), Resolutions (\textit{Nghị quyết}), and Administrative Decisions (\textit{Quyết định}). Rather than indexing monolithic articles that often exceed context windows and conflate distinct legal norms, we parse each document along its structural tree---Article (\textit{Điều}) $\rightarrow$ Clause (\textit{Khoản}) $\rightarrow$ Point (\textit{Điểm})---yielding 3,116,805 provision-level chunks with an average length of 56.4 words.
+
+Each document $D$ carries structured metadata: official identifier (\texttt{doc\_identity}), title, promulgation type, effective date $t_{\text{eff}}$, expiration date $t_{\text{exp}}$, and validity status (\texttt{effect\_status}). During forensic inspection of raw portal metadata, we identified two systemic anomalies common in public legal repositories: (i) 351 active or partially amended statutes (including the 2024 Law on Social Insurance No.~41/2024/QH15) carried spurious expiration timestamps triggered by partial amendment hooks, and (ii) 5,686 documents explicitly marked as completely expired (\textit{Hết hiệu lực toàn bộ}) lacked a recorded $t_{\text{exp}}$ value (\texttt{NULL}). Our ingestion pipeline reconciles these conflicts by clearing false expiration flags on active statutes and isolating un-timestamped expired enactments so they cannot contaminate valid negative pools.
+
+\input{tables/tab_dataset_stats}
+
+\subsection{Three-Stage Query Processing Pipeline}
+Raw citizen legal questions collected from public advisory portals exhibit two weaknesses for retrieval benchmarking: implicit temporal references (e.g., \textit{``nay''}, \textit{``năm ngoái''}) and editorial leakage (where portal editors copy exact statutory titles or circular numbers into the question header). We process 508 raw citizen Q\&A records across five socio-legal domains---Finance, Banking \& Trade (26.0\%), Construction, Agriculture \& Environment (25.7\%), Labor, Wages \& Meritorious Persons (23.0\%), Culture \& Society (14.3\%), and Social Insurance \& Welfare (11.0\%)---through a three-stage LLM pipeline:
+
+\begin{enumerate}
+    \item \textbf{Stage 1: Temporal Extraction and Governing-Time Resolution.} Given a raw citizen inquiry, its publication timestamp $t_{\text{pub}}$, and the advisory text, the extractor identifies all temporal expressions and classifies the governing temporal regime (\texttt{target\_time\_type}). Following Vietnamese statutory interpretation, if an inquiry asks about the legality or consequences of a completed historical act (17.9\% of cases), the governing reference time $t_q$ is resolved to \texttt{event\_time}; if it seeks current rights, procedures, or ongoing compliance (82.1\% of cases), $t_q$ is resolved to \texttt{query\_time} (anchored to $t_{\text{pub}}$ when unstated). All dates are normalized to ISO-8601 (\texttt{YYYY-MM-DD}).
+    \item \textbf{Stage 2: De-leaked Linguistic Reformulation.} To prevent lexical shortcut learning~\cite{geirhos2020shortcut}, a transformation module rewrites the citizen inquiry using five controlled operations: paraphrasing, structural rewriting, question reformulation, perspective shifting (e.g., first-person narrative to third-person advisory scenario), and fact reordering. Explicit document identifiers and verbatim statutory headings are removed unless essential to the factual premise, while all temporal anchors and legal conditions are strictly preserved. This reduces average query length from 170.2 to 145.2 words.
+    \item \textbf{Stage 3: Seven-Criterion Automated Audit.} An independent auditor evaluates each transformed record across seven boolean checks: \texttt{time\_extraction\_correct}, \texttt{target\_time\_correct}, \texttt{query\_date\_plausible}, \texttt{meaning\_preserved}, \texttt{time\_preserved}, \texttt{leakage\_reduced}, and \texttt{fluency}. Out of 498 completed audits, 488 records (98.0\%) pass all seven checks.
+\end{enumerate}
+
+\subsection{Clause-Bounded Grounding and Counterpart Negative Mining}
+To map each audited Q\&A record to ground-truth chunks in the 3.12M-chunk repository, we develop a clause-bounded citation parser over the authoritative advisory answer. Standard regex extractors often suffer from \textit{cross-anchor bleed}---associating an article number mentioned for an implementing Circular with a parent Law cited later in the same sentence. Our parser segments the answer at every statutory identity and title boundary, pairs each document anchor strictly with its local \texttt{(Article, Clause, Point)} mentions, and verifies that every matched provision satisfies $t_{\text{eff}} \le t_q \le t_{\text{exp}}$ (reconciling $t_q$ with $t_{\text{pub}}$ when the answer cites newly enacted 2026 regulations). This yields 306 in-corpus grounded queries.
+
+For each grounded query, we construct an adversarial candidate pool of $K=50$ provisions (yielding 300 complete benchmark instances and 15,000 query--provision pairs across 10,788 unique chunks) partitioned into four categories:
 \begin{itemize}
-    \item \textbf{Benchmark:} A fine-grained Vietnamese statute retrieval benchmark with 143 reformulated citizen queries evaluated against 3.03M provision-level chunks, available at \url{https://huggingface.co/NLP-KD-Lab-TDTU/ViLegalREB}.
-    \item \textbf{Graded judgments:} A curated dataset of 6,131 query--provision judgments across three relevance grades (Relevant, Support, Negative), combining evidence-grounded advisory citations, candidate mining, large language model (LLM) consensus, and selective expert adjudication.
-    \item \textbf{Baselines:} An empirical full-corpus evaluation of lexical retrieval (BM25) across graded and binary metrics (Core and All relevance), establishing a verified reference baseline for ongoing dense embedding evaluations.
+    \item \textbf{Governing Valid Provisions (\texttt{true}, 13.0\%, 6.52/query):} The exact clause- and article-level chunks cited in the expert legal answer that are legally in force at $t_q$.
+    \item \textbf{Temporal Hard Negatives (\texttt{temporal\_hard\_negative}, 36.0\%, 18.00/query):} Provisions from expired ($t_{\text{exp}} < t_q$, 89.7\%) or not-yet-effective ($t_{\text{eff}} > t_q$, 10.3\%) counterpart statutes. To ensure these negatives represent genuine statutory replacements rather than random old documents, we score out-of-interval documents using IDF-weighted title token overlap with the governing statute, apply a normative hierarchy multiplier favoring central legislation (\textit{Luật, Nghị định, Thông tư}), prioritize matching article numbers, and select the top-18 chunks with the highest BGE-M3 similarity to the query.
+    \item \textbf{Intra-Statute Lexical Negatives (\texttt{lexical\_negative}, 20.8\%, 10.41/query):} Neighboring articles ($a \pm \delta, \delta \in \{1,\dots,5\}$) drawn from the \textit{same} valid governing statute. These share identical document titles, promulgation metadata, and domain vocabulary with the ground truth but regulate distinct clauses.
+    \item \textbf{Valid Semantic Negatives (\texttt{semantic\_negative}, 30.1\%, 15.07/query):} Temporally valid provisions from other statutes that share high IDF keyword overlap and BGE-M3 dense similarity with the query.
 \end{itemize}
+All 50 candidates per query are deterministically shuffled using a query-seeded pseudorandom permutation to eliminate positional bias.
+
+% METHODOLOGY =======================================================================================================
+\section{Methodology: The TARViLeg Reranking Framework}
+
+\subsection{Problem Formulation}
+Given a citizen inquiry $q$, a resolved reference timestamp $t_q$, and a candidate set $\mathcal{C}_q = \{c_1, \dots, c_K\}$ where each candidate $c_i$ is associated with text $x_i$ (formatted with its document title and hierarchical path), structural metadata $m_i = (\text{id}_i, \text{title}_i, \text{art}_i, \text{clause}_i)$, and validity interval $[t_{\text{eff}}^{(i)}, t_{\text{exp}}^{(i)}]$, our objective is to learn or define a scoring function $S(q, t_q, c_i) \in \mathbb{R}$ that maximizes ranking quality on governing provisions while driving the retrieval of temporally invalid provisions to zero.
+
+\subsection{Rank-Score Hybrid Fusion}
+Legal retrieval requires both exact lexical matching (for specialized statutory phrases, penalty brackets, and administrative roles) and dense semantic matching (to bridge colloquial citizen descriptions and formal legal language). Let $s_{\text{bm25}}(q, c_i)$ denote the BM25 score computed using global corpus IDF across all unique provisions over unigram and adjacent compound bigram tokens, and let $s_{\text{dense}}(q, c_i) = \langle \mathbf{e}(q), \mathbf{e}(x_i) \rangle$ denote the cosine similarity from a multilingual bi-encoder (BGE-M3~\cite{chen2024bgem3}).
+
+Because raw BM25 scores are unbounded while cosine similarities lie in $[-1, 1]$, we apply query-level min--max normalization to obtain $\tilde{s}_{\text{bm25}}(q, c_i) \in [0, 1]$ and $\tilde{s}_{\text{dense}}(q, c_i) \in [0, 1]$. To mitigate outlier sensitivity in min--max scaling, we combine linear score interpolation with Reciprocal Rank Fusion (RRF~\cite{cormack2009reciprocal}):
+\begin{align}
+    S_{\text{lin}}(q, c_i) &= \alpha \, \tilde{s}_{\text{bm25}}(q, c_i) + (1 - \alpha) \, \tilde{s}_{\text{dense}}(q, c_i), \\
+    S_{\text{rrf}}(q, c_i) &= \frac{1}{2} \left( \frac{\kappa}{\kappa + r_{\text{bm25}}(c_i)} + \frac{\kappa}{\kappa + r_{\text{dense}}(c_i)} \right),
+\end{align}
+where $r_{\text{bm25}}(c_i), r_{\text{dense}}(c_i) \in \{1, \dots, K\}$ are the respective candidate ranks, $\alpha = 0.38$, and $\kappa = 60$.
+
+\subsection{Statutory Structural Citation Alignment}
+Even after de-leaking, complex inquiries occasionally reference an amending circular, a specific article number under dispute, or domain-defining statutory title terms. Moreover, generic introductory articles (\textit{Điều 1. Phạm vi điều chỉnh} / Scope of regulation) frequently achieve inflated lexical overlap because they repeat the statute's title words without containing substantive norms. We define a structural alignment term $S_{\text{struct}}(q, c_i)$:
+\begin{equation}
+    S_{\text{struct}}(q, c_i) = w_{\text{id}} \mathbb{I}[\text{id}_i \subset q] + w_{\text{art}} \mathbb{I}[\text{art}_i \in \mathcal{A}(q)] - w_{\text{scope}} \mathbb{I}[\text{art}_i = 1 \land \text{scope} \notin q] + w_{\text{title}} \frac{|\mathcal{T}(\text{title}_i) \cap \mathcal{T}(q)|}{|\mathcal{T}(\text{title}_i)|} + w_{\text{hier}}(c_i),
+\end{equation}
+where $\mathcal{A}(q)$ is the set of article numbers mentioned in $q$, $\mathcal{T}(\cdot)$ extracts content word tokens, and $w_{\text{hier}}(c_i)$ assigns a small normative authority prior ($+0.03$) to primary legislative acts (\textit{Bộ luật, Luật, Nghị định}) in adaptive mode. The combined relevance-structural base score is:
+\begin{equation}
+    S_{\text{base}}(q, c_i) = \max\!\big(0.75 \, S_{\text{lin}}(q, c_i) + 0.25 \, S_{\text{rrf}}(q, c_i) + S_{\text{struct}}(q, c_i), \; \epsilon \big),
+\end{equation}
+with $\epsilon = 0.01$ ensuring positivity prior to multiplicative temporal gating.
+
+\subsection{Asymmetric Temporal Validity Kernel and Lex Posterior Prior}
+Given reference date $t_q$ and candidate interval $[t_{\text{eff}}^{(i)}, t_{\text{exp}}^{(i)}]$, we classify each provision into one of three mutually exclusive temporal states and measure its temporal displacement in years ($\Delta t \ge 0$):
+\begin{enumerate}
+    \item \textbf{Valid ($t_{\text{eff}}^{(i)} \le t_q \le t_{\text{exp}}^{(i)}$):} The provision is legally binding at $t_q$, with statutory age $\Delta t_{\text{age}} = (t_q - t_{\text{eff}}^{(i)}) / 365.25$.
+    \item \textbf{Future / Pending ($t_q < t_{\text{eff}}^{(i)}$):} The provision has not yet entered into force at $t_q$, with pre-enactment gap $\Delta t_{\text{fut}} = (t_{\text{eff}}^{(i)} - t_q) / 365.25$.
+    \item \textbf{Expired ($t_q > t_{\text{exp}}^{(i)}$):} The provision has ceased to be in force prior to $t_q$, with post-expiration gap $\Delta t_{\text{exp}} = (t_q - t_{\text{exp}}^{(i)}) / 365.25$.
+\end{enumerate}
+
+Symmetric continuous kernels such as Gaussian decay~\cite{hassani2026temps} or exponential half-life~\cite{zhang2026timelyrag} suffer from two legal flaws: (i) they assign $\mathcal{K}(\Delta t = 0) = 1$ uniformly across all valid statutes regardless of whether a newer implementing decree has recently been enacted, and (ii) they treat a 30-day temporal violation smoothly ($\approx 0.99$), allowing high-similarity repealed laws to remain at the top of the ranking. Conversely, a naive boolean gate treats a 1995 ordinance that happens to remain nominally unrepealed on equal footing with a 2025 decree directly regulating the contemporary issue.
+
+We therefore formulate an \textbf{Asymmetric Temporal Kernel} $\mathcal{K}_{\text{TAR}}(t_q, c_i)$:
+\begin{equation}
+    \mathcal{K}_{\text{TAR}}(t_q, c_i) =
+    \begin{cases}
+        1 + \beta_{\text{rec}} \exp(-\mu \, \Delta t_{\text{age}}) & \text{if } t_{\text{eff}}^{(i)} \le t_q \le t_{\text{exp}}^{(i)} \quad (\text{Valid}), \\[4pt]
+        \gamma_{\text{fut}} \exp\!\big(-\lambda_{\text{fut}} (\Delta t_{\text{fut}})^p\big) & \text{if } t_q < t_{\text{eff}}^{(i)} \quad (\text{Future}), \\[4pt]
+        \gamma_{\text{exp}} \exp\!\big(-\lambda_{\text{exp}} (\Delta t_{\text{exp}})^p\big) & \text{if } t_q > t_{\text{exp}}^{(i)} \quad (\text{Expired}),
+    \end{cases}
+\end{equation}
+where the final score is $S_{\text{TARViLeg}}(q, t_q, c_i) = S_{\text{base}}(q, c_i) \cdot \mathcal{K}_{\text{TAR}}(t_q, c_i)$. We instantiate two variants:
+\begin{itemize}
+    \item \textbf{TARViLeg (StrictGate):} Enforces a hard statutory boundary ($\beta_{\text{rec}} = 0$, $\gamma_{\text{fut}} = 10^{-4}$, $\gamma_{\text{exp}} = 2 \times 10^{-4}$), isolating the contribution of rank-score hybrid fusion and structural citation alignment under strict temporal filtering.
+    \item \textbf{TARViLeg (Adaptive):} Incorporates the \textit{lex posterior derogat legi priori} principle within the valid subspace ($\beta_{\text{rec}} = 0.14$, $\mu = 0.22$) to favor more recently enacted or amended governing provisions when semantic relevance is comparable, alongside an asymmetric Weibull boundary step ($\gamma_{\text{fut}} = 0.18, \lambda_{\text{fut}} = 1.15$; $\gamma_{\text{exp}} = 0.24, \lambda_{\text{exp}} = 0.75$; $p = 1.2$) that penalizes retroactive application of future laws more steeply than recently expired provisions.
+\end{itemize}
+
+% EXPERIMENTS =======================================================================================================
+\section{Experimental Setup and Results}
+
+\subsection{Baselines and Evaluation Metrics}
+We evaluate 13 methods spanning four families on the TARViLeg benchmark ($N=300$ queries, $K=50$ candidates per query) on an NVIDIA RTX 4050 GPU:
+\begin{enumerate}
+    \item \textbf{Time-Unaware Baselines:} \textit{Random} permutation, sparse \textit{BM25}~\cite{robertson2009probabilistic} (with global corpus IDF and compound bigram tokenization), dense multilingual \textit{BGE-M3}~\cite{chen2024bgem3} (FP16, max sequence length 512), \textit{Hybrid (RRF)}~\cite{cormack2009reciprocal} ($\kappa=60$), and \textit{Hybrid (Linear)} ($\alpha=0.4$).
+    \item \textbf{Temporal Prompting:} Prepending the explicit temporal prefix \textit{``Tại thời điểm ngày \texttt{YYYY-MM-DD}:''} to the query before encoding with BGE-M3.
+    \item \textbf{Literature Time-Aware Methods:} \textit{Date-Gated BM25}, \textit{Date-Gated BGE-M3}, and \textit{Date-Gated Hybrid} following the validity filtering paradigm of Dehaene et al.~\cite{dehaene2026temporalmisgrounding}; continuous Gaussian temporal similarity \textit{TEMPS}~\cite{hassani2026temps} ($\sigma = 1.0$~year); and exponential half-life decay \textit{TimelyRAG}~\cite{zhang2026timelyrag} ($h = 1.5$~years).
+    \item \textbf{Proposed Framework:} \textit{TARViLeg (StrictGate)} and \textit{TARViLeg (Adaptive)}.
+\end{enumerate}
+
+To assess both standard ranking quality and temporal legal safety, we report nine metrics: normalized discounted cumulative gain (\textbf{nDCG@5}, \textbf{nDCG@10})~\cite{jarvelin2002cumulated}, Mean Reciprocal Rank (\textbf{MRR@10}), \textbf{Recall@5}, \textbf{Recall@10}, Mean Average Precision (\textbf{MAP}), \textbf{Temporal Accuracy@K} (\textbf{TAcc@5}, \textbf{TAcc@10}---the fraction of top-$K$ retrieved chunks that are legally in force at $t_q$~\cite{tan2026tempo}), and \textbf{Temporal Confusion Rate} (\textbf{TCR}---the proportion of queries in which at least one \texttt{temporal\_hard\_negative} is ranked strictly above all ground-truth \texttt{true} provisions).
+
+\input{tables/tab_main_results}
+
+\subsection{Main Empirical Findings}
+Table~\ref{tab:main_results} presents the benchmark results across all 13 systems. Several key findings emerge:
+
+\paragraph{1. Severe Temporal Vulnerability of Time-Agnostic Retrievers.}
+Standard sparse, dense, and hybrid retrievers fail frequently when confronted with repealed or pending statutory counterparts. Both BM25 and BGE-M3 exhibit Temporal Confusion Rates exceeding 27\% ($\text{TCR} = 0.2767$ for BM25 and $0.2733$ for BGE-M3), meaning that in more than one out of every four citizen inquiries, an obsolete or not-yet-effective legal provision is ranked above \textit{every} governing ground-truth clause. Strikingly, although BGE-M3 improves nDCG@10 over BM25 by $+3.43$ points ($0.5628$ vs.\ $0.5285$), its temporal accuracy is actually lower ($\text{TAcc@5} = 0.8240$ vs.\ $0.8293$; $\text{TAcc@10} = 0.8027$ vs.\ $0.8160$). Because dense representations abstract away surface differences to capture topical semantics, they are even more susceptible than lexical matching to retrieving repealed predecessor articles that regulate the same legal subject matter.
+
+\paragraph{2. Failure of Naive Temporal Prompting.}
+Prepending the target date directly into the query string (\textit{Temporal Prompting}) fails to improve temporal awareness: nDCG@10 slightly degrades from $0.5628$ to $0.5618$, MRR@10 drops from $0.6388$ to $0.6314$, and TCR worsens to $0.2800$. Pretrained bi-encoders treat date strings as weak lexical tokens rather than executing interval inequality constraints ($t_{\text{eff}} \le t_q \le t_{\text{exp}}$), confirming that temporal validity must be modeled explicitly in the scoring architecture.
+
+\paragraph{3. Continuous Decay vs.\ Explicit Boundary Gating.}
+Continuous distance-decay baselines (\textit{TEMPS}~\cite{hassani2026temps} and \textit{TimelyRAG}~\cite{zhang2026timelyrag}) substantially reduce temporal errors compared to unconstrained BGE-M3, lowering TCR from $0.2733$ to $0.0367$ and $0.0300$, respectively. However, because continuous Gaussian and exponential kernels decay smoothly near $\Delta t \approx 0$, recently repealed decrees or soon-to-be-effective statutes with high semantic similarity still penetrate the top ranks in 3.0\%--3.7\% of queries, capping nDCG@10 at $0.6159$--$0.6168$. Explicit interval gating (\textit{Date-Gated BGE-M3} and \textit{Date-Gated Hybrid}~\cite{dehaene2026temporalmisgrounding}) eliminates boundary violations ($\text{TCR}=0.0000$, $\text{TAcc@5}=1.0000$) and raises nDCG@10 to $0.6182$ and $0.6227$.
+
+\paragraph{4. Effectiveness of TARViLeg (StrictGate and Adaptive).}
+Comparing our two proposed variants against the strongest literature baseline (\textit{Date-Gated Hybrid}) provides a direct ablation of our architectural components:
+\begin{itemize}
+    \item Adding rank-score RRF stabilization and statutory structural alignment in \textbf{TARViLeg (StrictGate)} improves nDCG@10 from $0.6227$ to $0.6281$, MRR@10 from $0.6990$ to $0.7045$, and MAP from $0.6206$ to $0.6292$ under an identical hard validity constraint.
+    \item Introducing the intra-interval \textit{lex posterior} recency prior, normative hierarchy weighting, and asymmetric Weibull boundary kernel in \textbf{TARViLeg (Adaptive)} yields a decisive jump across all metrics: \textbf{0.6389 nDCG@5} ($+3.10$ points over Date-Gated Hybrid), \textbf{0.6584 nDCG@10} ($+3.57$ points), \textbf{0.7375 MRR@10} ($+3.85$ points), and \textbf{0.6557 MAP} ($+3.51$ points), while maintaining perfect temporal precision ($\text{TAcc@10} = 1.0000$, $\text{TCR} = 0.0000$) at a query latency of $29.1$~ms. Relative to the time-unaware \textit{Hybrid (Linear)} baseline, TARViLeg (Adaptive) achieves absolute gains of $+8.75$ points in nDCG@10 and $+9.07$ points in MRR@10.
+\end{itemize}
+
+\subsection{Qualitative Analysis and Limitations}
+A representative example from the benchmark illustrates why combining boundary gating with intra-interval recency priors is essential. In Query~\texttt{91218} ($t_q = \text{\texttt{2026-08-27}}$), a citizen asks whether a young man whose mother has a severe motor disability and chronic illness qualifies for temporary military conscription deferment. The candidate pool contains both Circular No.~148/2018/TT-BQP (in force since November 2018) and its repealed predecessor Circular No.~140/2015/TT-BQP, alongside older provincial conscription decisions. Time-unaware retrievers interleave clauses from the 2015 and 2018 circulars because their wording on family hardship deferments is nearly identical. Date-gated baselines filter out the 2015 circular but still struggle to separate the governing Article~4 of Circular~148/2018/TT-BQP from older, nominally valid peripheral regulations. By combining structural alignment with the \textit{lex posterior} prior, TARViLeg (Adaptive) ranks the exact governing clauses at positions 1--3.
+
+Two limitations merit discussion and motivate future work. First, our evaluation operates in a candidate reranking setting ($K=50$) with oracle resolved reference dates $t_q$; deploying the framework in end-to-end production requires coupling Stage-1 temporal extraction directly with first-stage inverted/vector index filtering. Second, while document-level $[t_{\text{eff}}, t_{\text{exp}}]$ metadata captures full repeals, 3.8\% of Vietnamese statutes are partially amended (\textit{Hết hiệu lực một phần}) at the individual clause level, pointing toward fine-grained provision-level temporal knowledge graphs~\cite{wang2025tgrag} as a promising next step.
+
+% CONCLUSION =======================================================================================================
+\section{Conclusion}
+We have presented \textbf{TARViLeg}, a benchmark and hybrid reranking framework addressing temporal misgrounding in Vietnamese statutory retrieval. By grounding 300 de-leaked citizen inquiries over a 3.12M-chunk national legal repository and pairing them with repealed and pending counterpart provisions, TARViLeg exposes a critical blind spot in contemporary sparse and dense retrievers, which rank temporally invalid laws above governing provisions in over 27\% of queries. Our proposed TARViLeg Reranker---unifying rank-score hybrid fusion, statutory structural alignment, and an asymmetric temporal kernel with \textit{lex posterior} priors---eliminates temporal confusion while improving nDCG@10 to 0.6584 and MRR@10 to 0.7375.
+
+\begin{credits}
+\subsubsection{\discintname}
+The authors have no competing interests to declare that are relevant to the content of this article.
+\end{credits}
+
+\bibliographystyle{splncs04}
+\bibliography{ref}
 
 \end{document}
