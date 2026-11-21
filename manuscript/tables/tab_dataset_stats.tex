@@ -1,28 +1,37 @@
 \begin{table}[t]
-\caption{Summary statistics of the \textbf{TARViLeg} statutory repository, three-stage query processing pipeline, and evaluation benchmark ($N=300$ queries, $K=50$ candidates per query).}
+\centering
+\caption{Summary statistics of the \textbf{TARViLeg} statutory corpus, provision-level amendment graph, and full-corpus evaluation benchmark ($N = 572$ queries; $3,116,805$ chunks).}
 \label{tab:dataset_stats}
-\small
-\setlength{\tabcolsep}{5pt}
-\renewcommand{\arraystretch}{1.12}
-\begin{tabularx}{\textwidth}{@{}L r @{\hspace{14pt}} L r@{}}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabularx}{\textwidth}{@{}L r@{}}
 \toprule
-\textbf{Statutory Corpus Dimension} & \textbf{Value} & \textbf{Benchmark Dimension} & \textbf{Value} \\
+\textbf{Corpus / Benchmark Statistic} & \textbf{Count / Value} \\
 \midrule
-Total normative documents & 93,331 & Raw citizen advisory inquiries (Stage 1) & 508 \\
-Total provision-level chunks & 3,116,805 & Temporally reformulated queries (Stage 2) & 504 \\
-\quad Decisions (\textit{Quyết định}) & 58,060 & Audited \& passed quality gate (Stage 3) & 488 \\
-\quad Resolutions (\textit{Nghị quyết}) & 17,555 & Grounded in-corpus benchmark queries & 300 \\
-\quad Circulars (\textit{Thông tư}) & 9,995 & \quad Target time = \texttt{query\_time} & 82.1\% \\
-\quad Decrees (\textit{Nghị định}) & 3,634 & \quad Target time = \texttt{event\_time} & 17.9\% \\
-\quad Joint Circulars (\textit{TTLT}) & 1,728 & Total query--candidate pairs ($K=50$) & 15,000 \\
-\quad Codes \& Laws (\textit{Bộ luật / Luật}) & 434 & Unique candidate provision chunks & 10,788 \\
-\cmidrule(r){1-2} \cmidrule(l){3-4}
-\textit{Corpus Temporal Validity Status} & & \textit{Candidate Pool Composition (per query)} & \\
-\quad Completely expired (\textit{Hết hiệu lực}) & 47,797 (51.2\%) & \quad Governing valid provisions (\texttt{true}) & 6.52 (13.0\%) \\
-\quad Currently in force (\textit{Còn hiệu lực}) & 40,629 (43.5\%) & \quad Temporal hard negatives (\texttt{temp\_neg}) & 18.00 (36.0\%) \\
-\quad Partially expired (\textit{Hết HL một phần}) & 3,536 (3.8\%) & \quad Intra-statute lexical negatives (\texttt{lex\_neg}) & 10.41 (20.8\%) \\
-\quad Suspended / Obsolete / Pending & 480 (0.5\%) & \quad Valid semantic negatives (\texttt{sem\_neg}) & 15.07 (30.1\%) \\
-\quad Unspecified metadata & 889 (1.0\%) & Avg.\ query / chunk length (words) & 145.2 / 56.4 \\
+\multicolumn{2}{@{}l}{\textit{Nationwide Statutory Corpus \& Metadata Repair}} \\
+Normative documents indexed (up to 2026) & 93,331 \\
+\quad Expired / Active / Partially expired acts & 47,797 / 40,629 / 3,536 \\
+\quad Metadata defects fixed (false exp.\ / null-exp.) & 351 / 5,686 \\
+Hierarchical chunks indexed (Article / Clause / Point) & 3,116,805 \\
+\quad Mean chunk length (whitespace words) & 105.8 \\
+\quad Chunks with clause exp.\ $\neq$ parent doc exp. & 48,542 \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Provision-Level Amendment Graph}} \\
+Amending-title candidate enactments scanned & 15,446 \\
+Provision-level chunk expiration overrides mapped & 52,127 \\
+\quad Breakdown (Modify / Repeal / Replace / Suspend) & 36,236 / 12,939 / 2,909 / 43 \\
+Amended base statutes / Article amendment chains & 6,293 / 17,670 \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Grounded Full-Corpus Evaluation Benchmark}} \\
+Grounded evaluation queries ($N$) & 572 \\
+\quad \texttt{query\_time} vs.\ \texttt{event\_time} regime split & 475 (83.0\%) / 97 (17.0\%) \\
+\quad Amendment-sensitive queries & 196 (34.3\%) \\
+\quad Stage-1 predicted vs.\ true date divergence ($\hat{t}_q \neq t_q^*$) & 30 (5.2\%) \\
+Verified query--provision relevance pairs ($q, p$) & 4,665 \\
+\quad Mean target chunks per query / Unique true chunks & 8.16 / 2,969 \\
+\quad Unique governing base statutes cited & 230 \\
+\quad Mean normalized query length (words) & 139.2 \\
+\quad Regulatory domains (Fin / Lab / Con / Cul / Soc) & 145 / 140 / 137 / 81 / 69 \\
 \bottomrule
 \end{tabularx}
 \end{table}

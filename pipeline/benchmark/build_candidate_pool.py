@@ -1,6 +1,5 @@
 import json
 import math
-import os
 import random
 import re
 import sqlite3
@@ -8,14 +7,11 @@ import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
-os.environ["HF_HUB_OFFLINE"] = "1"
-os.environ["TRANSFORMERS_OFFLINE"] = "1"
-
-import numpy as np
-import torch
-from sentence_transformers import SentenceTransformer
-
-LOCAL_MODEL_PATH = r"D:\TARViLeg\corpus\.cache\huggingface\hub\models--BAAI--bge-m3\snapshots\5617a9f61b028005a4858fdac845db406aefb181"
+AMEND_PATH = Path("data/provision_amendments.json")
+IN_PATH = Path("data/QA1_benchmark_step1.json")
+OUT_BENCH = Path("data/TARViLeg_benchmark.json")
+OUT_CORPUS = Path("data/retrieval_corpus.json")
+CAND_TEXTS_PATH = Path("data/candidate_texts.json")
 
 STOPWORDS = {
     "luật", "bộ", "nghị", "định", "thông", "tư", "quyết", "số", "về", "của", "và",
@@ -23,7 +19,7 @@ STOPWORDS = {
     "quy", "sửa", "đổi", "bổ", "sung", "một", "điều", "khoản", "điểm", "năm",
     "ngày", "tháng", "chính", "phủ", "quốc", "hội", "thủ", "tướng", "trưởng",
     "hướng", "dẫn", "thi", "chi", "tiết", "trên", "địa", "bàn", "tỉnh", "thành", "phố",
-    "việc", "Thực", "hiện", "chế", "độ", "chính", "sách", "quản", "lý", "nhà", "nước"
+    "việc", "thực", "hiện", "chế", "độ", "sách", "quản", "lý", "nhà", "nước",
 }
 
 CENTRAL_TYPES = {"Luật", "Bộ luật", "Nghị định", "Thông tư", "Pháp lệnh", "Thông tư liên tịch"}
@@ -41,48 +37,80 @@ def is_valid_interval(target_time: str, eff: str | None, exp: str | None) -> boo
         return False
     if target_time < eff[:10]:
         return False
-    if exp and target_time > exp[:10]:
+    if exp and target_time >= exp[:10]:
         return False
     return True
 
 
-def init_bge_model():
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    model = SentenceTransformer(LOCAL_MODEL_PATH, device=device)
-    if device == "cuda":
-        model = model.half()
-    return model
+def parse_year(date_str: str | None) -> int | None:
+    if not date_str or len(date_str) < 4:
+        return None
+    try:
+        return int(date_str[:4])
+    except ValueError:
+        return None
 
 
-def make_cand_dict(row, dm: dict, ctype: str) -> dict:
+def make_chunk_record(row, dm: dict, ov: dict | None, ctype: str | None = None) -> dict:
     cid_val, did, art, cl_val, pt, ntype = row
-    return {
+    eff = (ov.get("effect_date") if ov else None) or dm.get("effect_date")
+    exp = (ov.get("expire_date") if ov else None) or dm.get("expire_date")
+    rec = {
         "chunk_id": cid_val,
+        "doc_id": did,
         "doc_identity": dm.get("doc_identity"),
         "document_title": dm.get("document_title"),
-        "effect_date": dm.get("effect_date"),
-        "expire_date": dm.get("expire_date"),
+        "document_type": dm.get("document_type"),
+        "effect_date": eff,
+        "expire_date": exp,
+        "doc_effect_date": dm.get("effect_date"),
+        "doc_expire_date": dm.get("expire_date"),
+        "provision_amended": bool(ov),
+        "amend_status": ov.get("amend_status") if ov else None,
         "article": art,
         "clause": cl_val,
         "point": pt,
         "node_type": ntype,
-        "candidate_type": ctype,
     }
+    if ctype is not None:
+        rec["candidate_type"] = ctype
+    return rec
+
+
+def get_eff_exp(cid: str, dm: dict, overrides: dict) -> tuple[str | None, str | None]:
+    ov = overrides.get(cid)
+    eff = (ov.get("effect_date") if ov else None) or dm.get("effect_date")
+    exp = (ov.get("expire_date") if ov else None) or dm.get("expire_date")
+    return eff, exp
+
+
+def lexical_sim(q_toks: set[str], doc_toks: set[str], cand_row, dm: dict, token_idf: dict, exact_arts: set[int]) -> float:
+    title_toks = set(extract_tokens(dm.get("document_title", "")))
+    overlap = q_toks & (title_toks | doc_toks)
+    score = sum(token_idf.get(t, 1.0) for t in overlap)
+    if cand_row[2] in exact_arts:
+        score += 1.5
+    return score / math.sqrt(len(title_toks) + 4.0)
 
 
 def build_candidate_pool():
-    in_path = Path("data/QA1_benchmark_step1.json")
-    out_path = Path("data/TARViLeg_benchmark.json")
-
-    with open(in_path, encoding="utf-8") as f:
+    t0 = time.time()
+    with open(IN_PATH, encoding="utf-8") as f:
         data = json.load(f)
     gold_samples = [x for x in data if x.get("in_corpus") is True and len(x.get("true", [])) > 0]
     print(f"Tổng số mẫu Gold Benchmark: {len(gold_samples)}", flush=True)
 
+    if AMEND_PATH.exists():
+        with open(AMEND_PATH, encoding="utf-8") as f:
+            amend_data = json.load(f)
+        overrides = amend_data.get("provision_overrides", {})
+        doc_amend_graph = amend_data.get("doc_amendment_graph", {})
+    else:
+        overrides = {}
+        doc_amend_graph = {}
+
     conn = sqlite3.connect("corpus/law_metadata.db")
     cur = conn.cursor()
-    t0 = time.time()
-
     cur.execute(
         "SELECT doc_id, doc_identity, document_title, document_type, effect_date, expire_date, effect_status FROM documents"
     )
@@ -92,7 +120,7 @@ def build_candidate_pool():
     doc_tokens = {}
     token_to_docs = defaultdict(list)
     token_df = Counter()
-    fallback_valid_docs = []
+    valid_docs_by_year = defaultdict(list)
 
     for did, ident, title, dtype, eff, exp, status in all_docs:
         if status in ("Còn hiệu lực", "Hết hiệu lực một phần") or ident == "41/2024/QH15":
@@ -113,25 +141,60 @@ def build_candidate_pool():
             "dead_no_exp": is_dead_without_exp,
         }
         doc_meta[did] = d_obj
-        toks = set(extract_tokens(title))
-        doc_tokens[did] = toks
-        for t in list(toks)[:15]:
+        tok_list = list(dict.fromkeys(extract_tokens(title)))
+        doc_tokens[did] = set(tok_list)
+        for t in tok_list[:15]:
             token_to_docs[t].append(did)
             token_df[t] += 1
-        if dtype in ("Luật", "Bộ luật", "Nghị định") and exp is None and not is_dead_without_exp and len(fallback_valid_docs) < 200:
-            fallback_valid_docs.append(did)
+        y = parse_year(eff)
+        if y and dtype in ("Luật", "Bộ luật", "Nghị định", "Thông tư") and not is_dead_without_exp and len(valid_docs_by_year[y]) < 150:
+            valid_docs_by_year[y].append(did)
 
     n_docs = max(len(doc_meta), 1)
     token_idf = {t: math.log(1.0 + n_docs / (df + 1.0)) for t, df in token_df.items()}
 
-    prepared = []
-    unique_queries = set()
-    unique_desc = {}
+    pinned_cids = []
+    pinned_rows = {}
+    if CAND_TEXTS_PATH.exists():
+        with open(CAND_TEXTS_PATH, encoding="utf-8") as f:
+            pinned_cids = list(json.load(f).keys())
+        for i in range(0, len(pinned_cids), 5000):
+            batch = pinned_cids[i : i + 5000]
+            ph = ",".join(["?"] * len(batch))
+            cur.execute(
+                f"SELECT chunk_id, doc_id, article, clause, point, node_type FROM chunks WHERE chunk_id IN ({ph})",
+                batch,
+            )
+            for row in cur.fetchall():
+                pinned_rows[row[0]] = row
+    pinned_set = set(pinned_cids)
+
+    results = []
+    corpus_map = {}
+    all_true_cids = set()
+    doc_valid_query_times = defaultdict(set)
+    q_match_info = []
+    role_priority = {
+        "governing_provision": 0,
+        "temporal_counterpart": 1,
+        "intra_statute_neighbor": 2,
+        "topical_provision": 3,
+    }
+    ctype_to_role = {
+        "true": "governing_provision",
+        "temporal_hard_negative": "temporal_counterpart",
+        "lexical_negative": "intra_statute_neighbor",
+        "semantic_negative": "topical_provision",
+    }
+    true_years_all = []
+    sem_years_all = []
+    temp_years_all = []
 
     for item in gold_samples:
         qid = item["id"]
         query = item["query"]
         target_time = item["target_time"]
+        pred_time = item.get("predicted_target_time", target_time)
         raw_true_ids = item["true"]
 
         true_cands = []
@@ -147,32 +210,63 @@ def build_candidate_pool():
             row = cur.fetchone()
             if row and row[1] in doc_meta:
                 dm = doc_meta[row[1]]
-                if not dm["dead_no_exp"] and is_valid_interval(target_time, dm["effect_date"], dm["expire_date"]):
-                    true_cands.append(make_cand_dict(row, dm, "true"))
+                ov = overrides.get(row[0])
+                eff, exp = get_eff_exp(row[0], dm, overrides)
+                if not dm["dead_no_exp"] and is_valid_interval(target_time, eff, exp):
+                    rec = make_chunk_record(row, dm, ov, "true")
+                    true_cands.append(rec)
                     seen_cids.add(row[0])
                     if row[1] not in true_docs:
                         true_docs.append(row[1])
                     if row[2] is not None:
                         true_arts_by_doc[row[1]].add(row[2])
+                    y = parse_year(eff)
+                    if y:
+                        true_years_all.append(y)
 
         if not true_cands:
             continue
 
-        # 1. Gather Temporal Hard Negative candidate pool (expired or not-yet-effective counterpart laws)
+        for c in true_cands:
+            all_true_cids.add(c["chunk_id"])
+            doc_valid_query_times[c["doc_id"]].add(target_time)
+
+        exact_arts = list(dict.fromkeys(a for d in true_docs for a in true_arts_by_doc[d]))[:8]
+        exact_arts_set = set(exact_arts)
+        near_arts = list(dict.fromkeys([a + d for a in exact_arts[:4] for d in (-2, -1, 1, 2) if (a + d) > 0 and (a + d) not in exact_arts]))[:8]
+        q_toks = set(extract_tokens(query))
+        q_doc_toks = set()
+        for td in true_docs:
+            q_doc_toks |= doc_tokens.get(td, set())
+        q_match_info.append((target_time, q_toks, q_doc_toks))
+
+        # 1a. Provision-level Temporal Hard Negatives (superseded base chunks or amending chunks out-of-interval)
+        prov_inv_rows = []
+        related_docs = list(dict.fromkeys(true_docs + [ad for did in true_docs for ad in doc_amend_graph.get(did, [])]))
+        for r_did in related_docs:
+            if r_did not in doc_meta or doc_meta[r_did]["dead_no_exp"]:
+                continue
+            cur.execute(
+                "SELECT chunk_id, doc_id, article, clause, point, node_type FROM chunks WHERE doc_id = ? LIMIT 80",
+                (r_did,),
+            )
+            for row in cur.fetchall():
+                if row[0] in seen_cids:
+                    continue
+                eff, exp = get_eff_exp(row[0], doc_meta[r_did], overrides)
+                if not is_valid_interval(target_time, eff, exp):
+                    if row[0] in overrides or (exact_arts_set and row[2] in exact_arts_set):
+                        prov_inv_rows.append(row)
+
+        # 1b. Counterpart Expired/Future Document Temporal Hard Negatives (IDF lexical + hierarchy scoring)
         inv_doc_scores = defaultdict(float)
-        target_arts = []
         for did in true_docs:
-            dm = doc_meta[did]
-            d_toks = doc_tokens.get(did, set())
-            target_arts.extend(list(true_arts_by_doc[did]))
-            for t in d_toks:
+            for t in doc_tokens.get(did, set()):
                 w = token_idf.get(t, 1.0)
                 for cand_did in token_to_docs.get(t, []):
                     cdm = doc_meta[cand_did]
                     if not cdm["dead_no_exp"] and not is_valid_interval(target_time, cdm["effect_date"], cdm["expire_date"]):
                         inv_doc_scores[cand_did] += w
-
-        q_toks = set(extract_tokens(query))
         for t in q_toks:
             w = 0.6 * token_idf.get(t, 1.0)
             for cand_did in token_to_docs.get(t, []):
@@ -184,19 +278,13 @@ def build_candidate_pool():
         ranked_inv_docs = []
         for cand_did, raw_s in inv_doc_scores.items():
             cdm = doc_meta[cand_did]
-            c_toks = doc_tokens.get(cand_did, set())
-            norm = max(math.sqrt(len(c_toks) + 3.0), 1.0)
+            norm = max(math.sqrt(len(doc_tokens.get(cand_did, set())) + 3.0), 1.0)
             mult = 1.8 if cdm["document_type"] in true_types else (1.3 if cdm["document_type"] in CENTRAL_TYPES else 0.6)
             ranked_inv_docs.append((cand_did, (raw_s / norm) * mult))
+        ranked_inv_docs.sort(key=lambda x: (x[1], x[0]), reverse=True)
 
-        ranked_inv_docs.sort(key=lambda x: x[1], reverse=True)
-        top_inv_docs = [did for did, _ in ranked_inv_docs[:20]]
-
-        exact_arts = list(dict.fromkeys(target_arts))[:8]
-        near_arts = list(dict.fromkeys([a + d for a in exact_arts[:4] for d in (-2, -1, 1, 2) if (a + d) > 0 and (a + d) not in exact_arts]))[:8]
-
-        inv_pool_rows = []
-        for old_did in top_inv_docs:
+        doc_inv_rows = []
+        for old_did, _ in ranked_inv_docs[:20]:
             rows = []
             if exact_arts:
                 ph = ",".join(["?"] * len(exact_arts))
@@ -218,38 +306,67 @@ def build_candidate_pool():
                     (old_did,),
                 )
                 rows.extend(cur.fetchall())
-            for r in rows:
-                if r[0] not in seen_cids:
-                    inv_pool_rows.append(r)
-                    seen_cids.add(r[0])
+            doc_inv_rows.extend(rows)
 
-        # 2. Gather Lexical Negative candidates (same valid document, different articles)
+        inv_combined = []
+        temp_seen = set(seen_cids)
+        for r in prov_inv_rows:
+            if r[0] not in temp_seen:
+                temp_seen.add(r[0])
+                sc = 10.0 + lexical_sim(q_toks, doc_tokens.get(r[1], set()), r, doc_meta[r[1]], token_idf, exact_arts_set)
+                inv_combined.append((sc, r))
+        for r in doc_inv_rows:
+            if r[0] not in temp_seen:
+                temp_seen.add(r[0])
+                sc = lexical_sim(q_toks, doc_tokens.get(r[1], set()), r, doc_meta[r[1]], token_idf, exact_arts_set)
+                inv_combined.append((sc, r))
+        inv_combined.sort(key=lambda x: (x[1][0] in pinned_set, x[0], x[1][0]), reverse=True)
+
+        temp_cands = []
+        for _, r in inv_combined[:18]:
+            dm = doc_meta[r[1]]
+            ov = overrides.get(r[0])
+            rec = make_chunk_record(r, dm, ov, "temporal_hard_negative")
+            temp_cands.append(rec)
+            seen_cids.add(r[0])
+            y = parse_year(rec["effect_date"])
+            if y:
+                temp_years_all.append(y)
+
+        # 2. Intra-Statute Lexical Negatives (same valid governing statute, uncited articles)
         lex_cands = []
         for did in true_docs[:4]:
             dm = doc_meta[did]
             used_arts = true_arts_by_doc[did]
             neighbor_arts = [
                 a + d
-                for a in list(used_arts)[:4]
+                for a in sorted(used_arts)[:4]
                 for d in (-3, -2, -1, 1, 2, 3, 4, 5)
                 if (a + d) > 0 and (a + d) not in used_arts
             ]
             if neighbor_arts:
                 ph = ",".join(["?"] * len(neighbor_arts[:10]))
                 cur.execute(
-                    f"SELECT chunk_id, doc_id, article, clause, point, node_type FROM chunks WHERE doc_id = ? AND article IN ({ph}) LIMIT 10",
+                    f"SELECT chunk_id, doc_id, article, clause, point, node_type FROM chunks WHERE doc_id = ? AND article IN ({ph}) LIMIT 30",
                     [did] + neighbor_arts[:10],
                 )
-                for r in cur.fetchall():
+                lex_rows = sorted(cur.fetchall(), key=lambda r: (r[0] in pinned_set, r[0]), reverse=True)
+                for r in lex_rows:
                     if r[0] not in seen_cids and r[2] not in used_arts:
-                        lex_cands.append(make_cand_dict(r, dm, "lexical_negative"))
-                        seen_cids.add(r[0])
-                        if len(lex_cands) >= 12:
-                            break
+                        ov = overrides.get(r[0])
+                        eff, exp = get_eff_exp(r[0], dm, overrides)
+                        if is_valid_interval(target_time, eff, exp):
+                            lex_cands.append(make_chunk_record(r, dm, ov, "lexical_negative"))
+                            seen_cids.add(r[0])
+                            if len(lex_cands) >= 12:
+                                break
             if len(lex_cands) >= 12:
                 break
 
-        # 3. Gather Semantic Negative candidate pool (temporally valid other documents)
+        # 3. Year-Stratified Valid Semantic Negatives (eliminates effect_date recency bias)
+        q_true_years = [parse_year(c["effect_date"]) for c in true_cands if parse_year(c["effect_date"])]
+        target_year = round(sum(q_true_years) / len(q_true_years)) if q_true_years else 2020
+
         val_doc_scores = defaultdict(float)
         for t in q_toks:
             w = token_idf.get(t, 1.0)
@@ -259,125 +376,156 @@ def build_candidate_pool():
                     if not cdm["dead_no_exp"] and is_valid_interval(target_time, cdm["effect_date"], cdm["expire_date"]):
                         val_doc_scores[cand_did] += w
 
-        ranked_val_docs = sorted(val_doc_scores.items(), key=lambda x: x[1], reverse=True)
-        sem_doc_ids = [did for did, _ in ranked_val_docs[:20]]
-        if len(sem_doc_ids) < 10:
-            for fd in fallback_valid_docs:
-                if fd not in true_docs and is_valid_interval(target_time, doc_meta[fd]["effect_date"], doc_meta[fd]["expire_date"]):
+        def year_aligned_score(cand_did: str, base_idf_score: float) -> float:
+            cy = parse_year(doc_meta[cand_did]["effect_date"]) or 2000
+            ydiff = abs(cy - target_year)
+            year_factor = 1.0 / (1.0 + 0.65 * ydiff)
+            norm = max(math.sqrt(len(doc_tokens.get(cand_did, set())) + 3.0), 1.0)
+            return (base_idf_score / norm) * year_factor
+
+        ranked_val = sorted(val_doc_scores.items(), key=lambda x: (year_aligned_score(x[0], x[1]), x[0]), reverse=True)
+        sem_doc_ids = [did for did, _ in ranked_val[:25]]
+
+        # Add year-matched fallback docs around target_year to prevent old-law drift
+        for delta in (0, -1, 1, -2, 2, -3, 3):
+            if len(sem_doc_ids) >= 30:
+                break
+            for fd in valid_docs_by_year.get(target_year + delta, []):
+                if fd not in true_docs and fd not in sem_doc_ids and is_valid_interval(target_time, doc_meta[fd]["effect_date"], doc_meta[fd]["expire_date"]):
                     sem_doc_ids.append(fd)
-                    if len(sem_doc_ids) >= 20:
+                    if len(sem_doc_ids) >= 30:
                         break
 
         val_pool_rows = []
-        for s_did in sem_doc_ids[:20]:
+        for s_did in sem_doc_ids:
+            dm = doc_meta[s_did]
             rows = []
             if exact_arts:
                 ph = ",".join(["?"] * len(exact_arts))
                 cur.execute(
-                    f"SELECT chunk_id, doc_id, article, clause, point, node_type FROM chunks WHERE doc_id = ? AND article IN ({ph}) LIMIT 3",
+                    f"SELECT chunk_id, doc_id, article, clause, point, node_type FROM chunks WHERE doc_id = ? AND article IN ({ph}) LIMIT 2",
                     [s_did] + exact_arts,
                 )
                 rows.extend(cur.fetchall())
-            if len(rows) < 4:
+            if len(rows) < 2:
                 cur.execute(
-                    "SELECT chunk_id, doc_id, article, clause, point, node_type FROM chunks WHERE doc_id = ? AND article > 1 LIMIT 4",
+                    "SELECT chunk_id, doc_id, article, clause, point, node_type FROM chunks WHERE doc_id = ? AND article > 1 LIMIT 2",
                     (s_did,),
                 )
                 rows.extend(cur.fetchall())
             for r in rows:
                 if r[0] not in seen_cids:
-                    val_pool_rows.append(r)
-                    seen_cids.add(r[0])
+                    eff, exp = get_eff_exp(r[0], dm, overrides)
+                    if is_valid_interval(target_time, eff, exp):
+                        sc = lexical_sim(q_toks, doc_tokens.get(r[1], set()), r, dm, token_idf, exact_arts_set)
+                        cy = parse_year(eff) or target_year
+                        aligned = (sc + 0.5) * math.exp(-0.4 * abs(cy - target_year))
+                        val_pool_rows.append((aligned, r))
 
-        unique_queries.add(query)
-        for r in inv_pool_rows + val_pool_rows:
-            cid_val = r[0]
-            if cid_val not in unique_desc:
-                unique_desc[cid_val] = f"{doc_meta[r[1]]['document_title']} Điều {r[2] or ''} Khoản {r[3] or ''}".strip()
+        val_pool_rows.sort(key=lambda x: (x[1][0] in pinned_set, x[0], x[1][0]), reverse=True)
+        needed = 50 - (len(true_cands) + len(temp_cands) + len(lex_cands))
+        sem_cands = []
+        for _, r in val_pool_rows:
+            if len(sem_cands) >= max(needed, 0):
+                break
+            if r[0] in seen_cids:
+                continue
+            dm = doc_meta[r[1]]
+            ov = overrides.get(r[0])
+            rec = make_chunk_record(r, dm, ov, "semantic_negative")
+            sem_cands.append(rec)
+            seen_cids.add(r[0])
+            y = parse_year(rec["effect_date"])
+            if y:
+                sem_years_all.append(y)
 
-        prepared.append({
-            "item": item,
-            "true_cands": true_cands,
-            "lex_cands": lex_cands,
-            "inv_pool_rows": inv_pool_rows,
-            "val_pool_rows": val_pool_rows,
-            "exact_arts": set(exact_arts),
-        })
-
-    print(f"SQLite candidate gathering xong trong {time.time() - t0:.2f}s. Đang mã hóa BGE-M3...", flush=True)
-    model = init_bge_model()
-
-    q_list = list(unique_queries)
-    with torch.inference_mode():
-        q_embs = model.encode(q_list, batch_size=32, normalize_embeddings=True, show_progress_bar=False)
-    q_emb_map = {q: emb for q, emb in zip(q_list, q_embs)}
-
-    cid_list = list(unique_desc.keys())
-    desc_list = [unique_desc[cid] for cid in cid_list]
-    with torch.inference_mode():
-        c_embs = model.encode(desc_list, batch_size=64, normalize_embeddings=True, show_progress_bar=False)
-    c_emb_map = {cid: emb for cid, emb in zip(cid_list, c_embs)}
-
-    results = []
-    for p in prepared:
-        item = p["item"]
-        qid = item["id"]
-        query = item["query"]
-        target_time = item["target_time"]
-        q_emb = q_emb_map[query]
-        exact_arts = p["exact_arts"]
-
-        candidates = list(p["true_cands"])
-        true_ids = [c["chunk_id"] for c in candidates]
-
-        # Select top 18 hardest Temporal Hard Negatives
-        inv_rows = p["inv_pool_rows"]
-        if inv_rows:
-            inv_mat = np.array([c_emb_map[r[0]] for r in inv_rows])
-            sims = inv_mat @ q_emb
-            for i, r in enumerate(inv_rows):
-                if r[2] in exact_arts:
-                    sims[i] += 0.08
-            top_idx = np.argsort(-sims)[:18]
-            for i in top_idx:
-                r = inv_rows[int(i)]
-                candidates.append(make_cand_dict(r, doc_meta[r[1]], "temporal_hard_negative"))
-
-        # Add Lexical Negatives (up to 12)
-        candidates.extend(p["lex_cands"][:12])
-
-        # Fill remaining up to 50 with top Semantic Negatives
-        needed = 50 - len(candidates)
-        val_rows = p["val_pool_rows"]
-        if needed > 0 and val_rows:
-            val_mat = np.array([c_emb_map[r[0]] for r in val_rows])
-            sims = val_mat @ q_emb
-            top_idx = np.argsort(-sims)[:needed]
-            for i in top_idx:
-                r = val_rows[int(i)]
-                candidates.append(make_cand_dict(r, doc_meta[r[1]], "semantic_negative"))
-
-        candidates = candidates[:50]
+        candidates = (true_cands + temp_cands + lex_cands + sem_cands)[:50]
         rng = random.Random(int(qid) if str(qid).isdigit() else hash(qid))
         rng.shuffle(candidates)
 
+        for c in candidates:
+            cid = c["chunk_id"]
+            role = ctype_to_role.get(c.get("candidate_type"), "topical_provision")
+            if cid not in corpus_map:
+                corpus_entry = {k: v for k, v in c.items() if k != "candidate_type"}
+                corpus_entry["corpus_role"] = role
+                corpus_map[cid] = corpus_entry
+            elif role_priority[role] < role_priority[corpus_map[cid]["corpus_role"]]:
+                corpus_map[cid]["corpus_role"] = role
+
+        true_provisions = [{k: v for k, v in c.items() if k != "candidate_type"} for c in true_cands]
         results.append({
             "id": qid,
             "query": query,
             "original_question": item.get("original_question", query),
+            "published_at": item.get("published_at"),
             "target_time": target_time,
-            "predicted_target_time": item.get("predicted_target_time", target_time),
+            "predicted_target_time": pred_time,
+            "target_time_type": item.get("target_time_type", "query_time"),
             "answer": item["answer"],
-            "candidates_count": len(candidates),
-            "candidates": candidates,
-            "true": true_ids,
+            "true_count": len(true_cands),
+            "true": [c["chunk_id"] for c in true_cands],
+            "true_provisions": true_provisions,
         })
 
-    tmp_path = out_path.with_suffix(".json.tmp")
-    with open(tmp_path, "w", encoding="utf-8") as f:
+    if pinned_cids:
+        final_corpus_map = {}
+        for cid in pinned_cids:
+            if cid in corpus_map:
+                final_corpus_map[cid] = corpus_map[cid]
+                continue
+            row = pinned_rows.get(cid)
+            if not row or row[1] not in doc_meta:
+                continue
+            did = row[1]
+            dm = doc_meta[did]
+            ov = overrides.get(cid)
+            rec = make_chunk_record(row, dm, ov)
+            eff, exp = get_eff_exp(cid, dm, overrides)
+            if cid in all_true_cids:
+                role = "governing_provision"
+            elif did in doc_valid_query_times and any(is_valid_interval(qt, eff, exp) for qt in doc_valid_query_times[did]):
+                role = "intra_statute_neighbor"
+            else:
+                dtoks = doc_tokens.get(did, set())
+                best_qt = max(
+                    q_match_info,
+                    key=lambda qi: (len(dtoks & qi[1]) + 0.5 * len(dtoks & qi[2]), qi[0]),
+                )[0] if q_match_info else "2026-01-01"
+                role = "temporal_counterpart" if not is_valid_interval(best_qt, eff, exp) else "topical_provision"
+            rec["corpus_role"] = role
+            final_corpus_map[cid] = rec
+        corpus_list = list(final_corpus_map.values())
+    else:
+        corpus_list = list(corpus_map.values())
+
+    tmp_b = OUT_BENCH.with_suffix(".json.tmp")
+    with open(tmp_b, "w", encoding="utf-8") as f:
         json.dump(results, f, ensure_ascii=False, indent=2)
-    tmp_path.replace(out_path)
-    print(f"Hoàn tất xây dựng Candidate Pool: {len(results)} mẫu tại {out_path} trong {time.time() - t0:.2f}s", flush=True)
+    tmp_b.replace(OUT_BENCH)
+
+    tmp_c = OUT_CORPUS.with_suffix(".json.tmp")
+    with open(tmp_c, "w", encoding="utf-8") as f:
+        json.dump(corpus_list, f, ensure_ascii=False, indent=2)
+    tmp_c.replace(OUT_CORPUS)
+
+    role_counts = {}
+    unique_docs = set()
+    for c in corpus_list:
+        r = c.get("corpus_role", "topical_provision")
+        role_counts[r] = role_counts.get(r, 0) + 1
+        if c.get("doc_id") is not None:
+            unique_docs.add(c["doc_id"])
+
+    mean_ty = sum(true_years_all) / len(true_years_all) if true_years_all else 0.0
+    mean_sy = sum(sem_years_all) / len(sem_years_all) if sem_years_all else 0.0
+    mean_tny = sum(temp_years_all) / len(temp_years_all) if temp_years_all else 0.0
+    print(
+        f"Hoàn tất Benchmark & Shared Corpus ({len(results)} queries | {len(corpus_list)} unique chunks | {len(unique_docs)} docs) trong {time.time() - t0:.2f}s\n"
+        f"Corpus roles -> {role_counts}\n"
+        f"Mean effect_date year -> true: {mean_ty:.2f} | semantic_neg: {mean_sy:.2f} | temp_neg: {mean_tny:.2f}",
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

@@ -1,7 +1,8 @@
 import json
-import time
 import os
+import re
 import sys
+import time
 from pathlib import Path
 from tqdm import tqdm
 
@@ -9,6 +10,32 @@ try:
     from transform import Transformation
 except ImportError:
     from .transform import Transformation
+
+
+RE_LEAK_DOCNUM = re.compile(r"\b\d+/\d{4}/[A-ZĐa-zđ0-9\-]+|\b\d{4}/[A-ZĐ\-]+", re.IGNORECASE)
+RE_LEAK_PROVISION = re.compile(r"\b(?:Điều|Khoản|Điểm)\s+\d+", re.IGNORECASE)
+RE_LEAK_ISO = re.compile(r"Vào\s+ngày\s+đăng\s+câu\s+hỏi|\b20\d{2}-\d{2}-\d{2}\b", re.IGNORECASE)
+RE_LEAK_LAWNUM = re.compile(r"\b(?:Luật|Bộ\s+luật|Nghị\s+định|Thông\s+tư|Quyết\s+định|Nghị\s+quyết)\s+(?:số\s+)?\d+", re.IGNORECASE)
+
+try:
+    from pipeline.utils import resolve_gemini_api_key
+except ImportError:
+    import sys
+    sys.path.append(str(Path(__file__).resolve().parents[2]))
+    from pipeline.utils import resolve_gemini_api_key
+
+
+def check_transform_leakage(text: str) -> list[str]:
+    issues = []
+    if RE_LEAK_DOCNUM.search(text):
+        issues.append("còn số hiệu văn bản (XX/YYYY/...)")
+    if RE_LEAK_PROVISION.search(text):
+        issues.append("còn trích dẫn Điều/Khoản/Điểm")
+    if RE_LEAK_ISO.search(text):
+        issues.append("còn định dạng YYYY-MM-DD hoặc nhãn hệ thống")
+    if RE_LEAK_LAWNUM.search(text):
+        issues.append("còn tên văn bản kèm số")
+    return issues
 
 
 def load_processed_ids(output_path: Path) -> set[str]:
@@ -41,14 +68,28 @@ def process_item(item: dict, transformer: Transformation):
     question = item.get('question', '').strip()
     time_exprs = [te['text'] for te in item.get('extraction', {}).get('time_expressions', [])]
     time_exprs_str = '\n'.join(f'- {t}' for t in time_exprs) if time_exprs else '(Không có)'
-    content = f'Tiêu đề: {title}\nCâu hỏi: {question}\nBIỂU THỨC THỜI GIAN PHẢI GIỮ:\n{time_exprs_str}'
+    base_content = f'Tiêu đề: {title}\nCâu hỏi: {question}\nBIỂU THỨC THỜI GIAN PHẢI GIỮ:\n{time_exprs_str}'
 
-    transformed = transformer.generate(content)
+    transformed = None
+    issues = []
+    for attempt in range(2):
+        prompt_text = base_content
+        if attempt > 0 and issues:
+            prompt_text += f"\n\nLƯU Ý SỬA LỖI: Bản viết lại trước vi phạm ({'; '.join(issues)}). Hãy loại bỏ hoàn toàn các thông tin rò rỉ đó nhưng giữ nguyên nghĩa và biểu thức thời gian."
+        cand = transformer.generate(prompt_text)
+        if not cand:
+            continue
+        transformed = cand
+        issues = check_transform_leakage(cand.get('transformed_query', ''))
+        if not issues:
+            break
+
     if not transformed:
         return None
 
     record = dict(item)
     record['transformation'] = transformed
+    record['transform_leak_warnings'] = issues
     return record
 
 
@@ -58,14 +99,15 @@ def main():
     PROMPT_PATH = ROOT_DIR / 'pipeline' / 'transform' / 'prompt' / 'transform.md'
     OUTPUT_PATH = ROOT_DIR / 'data' / 'QA1_stage2.json'
 
-    LIMIT = 500
+    LIMIT = int(os.environ.get('TARVILEG_LIMIT', '0'))
 
     RPM_LIMIT = 15
     MIN_REQUEST_INTERVAL = (60.0 / RPM_LIMIT) + 0.3
 
+    api_key = resolve_gemini_api_key(ROOT_DIR)
     system_instruction = PROMPT_PATH.read_text(encoding='utf-8')
     transformer = Transformation(
-        api_key='',
+        api_key=api_key,
         model_name='gemini-3.1-flash-lite',
         system_instruction=system_instruction,
     )

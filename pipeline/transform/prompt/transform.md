@@ -17,6 +17,7 @@ Viết lại câu hỏi để **giảm data leakage**, cụ thể là:
 # RÀNG BUỘC BẮT BUỘC
 1. Giữ nguyên toàn bộ tình tiết pháp lý: chủ thể, quan hệ giữa các bên, địa điểm, điều kiện và TẤT CẢ các câu hỏi con. Không thêm/bớt, không suy diễn.
 2. Giữ **NGUYÊN VĂN, đúng từng ký tự** mọi biểu thức thời gian trong danh sách "BIỂU THỨC THỜI GIAN PHẢI GIỮ", và giữ đúng sự việc gắn với từng mốc.
-3. Giữ nguyên số hiệu, tên văn bản pháp luật và điều/khoản nếu câu gốc có nêu.
-4. Không lặp nguyên văn cụm từ 4 từ liên tiếp trở lên của tiêu đề. Hạn chế tối đa việc giữ nguyên các cụm dài của câu gốc.
-5. Văn phong tự nhiên như người dân thật đặt câu hỏi, tiếng Việt chuẩn, có dấu đầy đủ. Đầu ra là MỘT câu hỏi/đoạn hỏi hoàn chỉnh.
+3. **LOẠI BỎ HOÀN TOÀN** số hiệu văn bản (ví dụ: 85/2023/NĐ-CP, 108/2025/QH15), tên văn bản gắn số/năm (ví dụ: Luật Đất đai 2024, Nghị định 115), và ký hiệu Điều/Khoản/Điểm nếu câu gốc có nêu; diễn đạt lại bằng khái niệm/ngữ cảnh pháp lý tự nhiên của người dân để tránh rò rỉ trích dẫn khi truy xuất.
+4. **TUYỆT ĐỐI KHÔNG** chèn định dạng ngày ISO `YYYY-MM-DD` hoặc nhãn hệ thống như `"Vào ngày đăng câu hỏi:"`; mọi mốc thời gian sự kiện (nếu có) phải diễn đạt tự nhiên theo tiếng Việt (`ngày ... tháng ... năm ...` hoặc `năm ...`).
+5. Không lặp nguyên văn cụm từ 4 từ liên tiếp trở lên của tiêu đề. Hạn chế tối đa việc giữ nguyên các cụm dài của câu gốc.
+6. Văn phong tự nhiên như người dân thật đặt câu hỏi, tiếng Việt chuẩn, có dấu đầy đủ. Đầu ra là MỘT câu hỏi/đoạn hỏi hoàn chỉnh.

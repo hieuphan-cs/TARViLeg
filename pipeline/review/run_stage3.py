@@ -14,6 +14,14 @@ try:
 except ImportError:
     from .review import Review
 
+try:
+    from pipeline.utils import resolve_gemini_api_key
+    from pipeline.transform.run_stage2 import check_transform_leakage
+except ImportError:
+    sys.path.append(str(Path(__file__).resolve().parents[2]))
+    from pipeline.utils import resolve_gemini_api_key
+    from pipeline.transform.run_stage2 import check_transform_leakage
+
 
 def load_processed_ids(output_path: Path) -> set[str]:
     processed_ids = set()
@@ -70,6 +78,18 @@ KẾT QUẢ TRANSFORMATION:
     if not reviewed:
         return None
 
+    leak_issues = check_transform_leakage(transformed_query)
+    if leak_issues:
+        reason_suffix = " [Auto-rejected leakage: " + "; ".join(leak_issues) + "]"
+        lr = dict(reviewed.get("leakage_reduced") or {})
+        lr["passed"] = False
+        lr["reason"] = f"{lr.get('reason', '')}{reason_suffix}".strip()
+        reviewed["leakage_reduced"] = lr
+        reviewed["verdict"] = "no"
+        old_fb = (reviewed.get("feedback_transform") or "").strip()
+        auto_fb = "Cần loại bỏ hoàn toàn rò rỉ: " + "; ".join(leak_issues) + "."
+        reviewed["feedback_transform"] = f"{old_fb} {auto_fb}".strip()
+
     record = dict(item)
     record['review'] = reviewed
     return record
@@ -81,15 +101,16 @@ def main():
     PROMPT_PATH = ROOT_DIR / 'pipeline' / 'review' / 'prompt' / 'review.md'
     OUTPUT_PATH = ROOT_DIR / 'data' / 'QA1_stage3.json'
 
-    LIMIT: int = 500
+    LIMIT: int = int(os.environ.get('TARVILEG_LIMIT', '0'))
 
     RPM_LIMIT = 15
     MIN_REQUEST_INTERVAL = (60.0 / RPM_LIMIT) + 0.3
 
+    api_key = resolve_gemini_api_key(ROOT_DIR)
     system_instruction = PROMPT_PATH.read_text(encoding='utf-8')
     reviewer = Review(
-        api_key='',
-        model_name='gemini-3.5-flash-lite',
+        api_key=api_key,
+        model_name=os.environ.get('TARVILEG_REVIEW_MODEL', 'gemini-3.5-flash-lite'),
         system_instruction=system_instruction,
     )
 

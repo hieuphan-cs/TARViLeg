@@ -1,171 +1,436 @@
 {
-  "Random": {
-    "NDCG@5": 0.1436,
-    "NDCG@10": 0.1619,
-    "MRR@10": 0.2585,
-    "Recall@5": 0.0909,
-    "Recall@10": 0.1815,
-    "MAP": 0.1843,
-    "TempAcc@5": 0.6673,
-    "TempAcc@10": 0.6543,
-    "TCR": 0.7667,
-    "Latency_ms": 0.02,
-    "Family": "Baseline"
+  "meta": {
+    "num_queries": 521,
+    "num_query_time": 426,
+    "num_event_time": 95,
+    "corpus_size": 16457
   },
-  "BM25": {
-    "NDCG@5": 0.5163,
-    "NDCG@10": 0.5285,
-    "MRR@10": 0.6087,
-    "Recall@5": 0.4252,
-    "Recall@10": 0.5443,
-    "MAP": 0.5265,
-    "TempAcc@5": 0.8293,
-    "TempAcc@10": 0.816,
-    "TCR": 0.2767,
-    "Latency_ms": 8.44,
-    "Family": "Sparse Baseline"
+  "main_results": {
+    "Random": {
+      "NDCG@5": 0.0003,
+      "NDCG@10": 0.0002,
+      "MRR@10": 0.0004,
+      "Recall@10": 0.0001,
+      "Recall@100": 0.005,
+      "MAP@100": 0.0001,
+      "TVR@10": 0.3877,
+      "TCR": 1.0,
+      "Latency_ms": 0.18,
+      "Family": "Reference"
+    },
+    "TF-IDF": {
+      "NDCG@5": 0.2853,
+      "NDCG@10": 0.301,
+      "MRR@10": 0.3755,
+      "Recall@10": 0.3219,
+      "Recall@100": 0.6427,
+      "MAP@100": 0.2722,
+      "TVR@10": 0.2459,
+      "TCR": 0.5298,
+      "Latency_ms": 194.66,
+      "Family": "Sparse"
+    },
+    "BM25": {
+      "NDCG@5": 0.2945,
+      "NDCG@10": 0.3056,
+      "MRR@10": 0.3826,
+      "Recall@10": 0.3269,
+      "Recall@100": 0.6171,
+      "MAP@100": 0.2712,
+      "TVR@10": 0.2631,
+      "TCR": 0.5509,
+      "Latency_ms": 355.14,
+      "Family": "Sparse"
+    },
+    "mMiniLM-L12": {
+      "NDCG@5": 0.0888,
+      "NDCG@10": 0.0964,
+      "MRR@10": 0.1394,
+      "Recall@10": 0.1094,
+      "Recall@100": 0.3188,
+      "MAP@100": 0.0769,
+      "TVR@10": 0.319,
+      "TCR": 0.8349,
+      "Latency_ms": 1.66,
+      "Family": "Dense (384-d)"
+    },
+    "BGE-M3": {
+      "NDCG@5": 0.3391,
+      "NDCG@10": 0.3503,
+      "MRR@10": 0.4308,
+      "Recall@10": 0.3759,
+      "Recall@100": 0.6579,
+      "MAP@100": 0.3106,
+      "TVR@10": 0.2772,
+      "TCR": 0.4722,
+      "Latency_ms": 10.18,
+      "Family": "Dense (1024-d)"
+    },
+    "Hybrid-RRF (mMiniLM)": {
+      "NDCG@5": 0.1814,
+      "NDCG@10": 0.1943,
+      "MRR@10": 0.2637,
+      "Recall@10": 0.2251,
+      "Recall@100": 0.6,
+      "MAP@100": 0.1658,
+      "TVR@10": 0.272,
+      "TCR": 0.6507,
+      "Latency_ms": 356.47,
+      "Family": "Hybrid"
+    },
+    "Hybrid-Lin (mMiniLM)": {
+      "NDCG@5": 0.2726,
+      "NDCG@10": 0.2772,
+      "MRR@10": 0.3559,
+      "Recall@10": 0.2911,
+      "Recall@100": 0.5889,
+      "MAP@100": 0.2423,
+      "TVR@10": 0.2576,
+      "TCR": 0.572,
+      "Latency_ms": 356.44,
+      "Family": "Hybrid"
+    },
+    "Hybrid-RRF (BGE-M3)": {
+      "NDCG@5": 0.3514,
+      "NDCG@10": 0.3642,
+      "MRR@10": 0.4524,
+      "Recall@10": 0.3909,
+      "Recall@100": 0.6842,
+      "MAP@100": 0.3214,
+      "TVR@10": 0.2468,
+      "TCR": 0.4587,
+      "Latency_ms": 364.96,
+      "Family": "Hybrid"
+    },
+    "Hybrid-Lin (BGE-M3)": {
+      "NDCG@5": 0.3584,
+      "NDCG@10": 0.3667,
+      "MRR@10": 0.4543,
+      "Recall@10": 0.3899,
+      "Recall@100": 0.6843,
+      "MAP@100": 0.3268,
+      "TVR@10": 0.2522,
+      "TCR": 0.4549,
+      "Latency_ms": 364.95,
+      "Family": "Hybrid"
+    },
+    "TempPrompt (mMiniLM)": {
+      "NDCG@5": 0.0834,
+      "NDCG@10": 0.087,
+      "MRR@10": 0.1297,
+      "Recall@10": 0.097,
+      "Recall@100": 0.3065,
+      "MAP@100": 0.069,
+      "TVR@10": 0.29,
+      "TCR": 0.8234,
+      "Latency_ms": 1.68,
+      "Family": "Temp. Prompt"
+    },
+    "TempPrompt (BGE-M3)": {
+      "NDCG@5": 0.3396,
+      "NDCG@10": 0.3509,
+      "MRR@10": 0.4286,
+      "Recall@10": 0.3792,
+      "Recall@100": 0.6581,
+      "MAP@100": 0.3096,
+      "TVR@10": 0.2706,
+      "TCR": 0.476,
+      "Latency_ms": 10.19,
+      "Family": "Temp. Prompt"
+    },
+    "TEMPS (mMiniLM)": {
+      "NDCG@5": 0.0965,
+      "NDCG@10": 0.1058,
+      "MRR@10": 0.1511,
+      "Recall@10": 0.1209,
+      "Recall@100": 0.3585,
+      "MAP@100": 0.0837,
+      "TVR@10": 0.101,
+      "TCR": 0.6545,
+      "Latency_ms": 1.76,
+      "Family": "Gaussian Decay"
+    },
+    "TEMPS (BGE-M3)": {
+      "NDCG@5": 0.3676,
+      "NDCG@10": 0.3792,
+      "MRR@10": 0.4585,
+      "Recall@10": 0.3986,
+      "Recall@100": 0.6858,
+      "MAP@100": 0.3392,
+      "TVR@10": 0.0843,
+      "TCR": 0.3013,
+      "Latency_ms": 10.24,
+      "Family": "Gaussian Decay"
+    },
+    "TimelyRAG (BGE-M3)": {
+      "NDCG@5": 0.3686,
+      "NDCG@10": 0.38,
+      "MRR@10": 0.4595,
+      "Recall@10": 0.3984,
+      "Recall@100": 0.6956,
+      "MAP@100": 0.3405,
+      "TVR@10": 0.0534,
+      "TCR": 0.2457,
+      "Latency_ms": 10.29,
+      "Family": "Half-Life Decay"
+    },
+    "Date-Gated BM25": {
+      "NDCG@5": 0.3041,
+      "NDCG@10": 0.3155,
+      "MRR@10": 0.3897,
+      "Recall@10": 0.3346,
+      "Recall@100": 0.6467,
+      "MAP@100": 0.2845,
+      "TVR@10": 0.0436,
+      "TCR": 0.2591,
+      "Latency_ms": 355.17,
+      "Family": "Doc-Gated (t_hat)"
+    },
+    "Date-Gated mMiniLM": {
+      "NDCG@5": 0.0997,
+      "NDCG@10": 0.1095,
+      "MRR@10": 0.1573,
+      "Recall@10": 0.1244,
+      "Recall@100": 0.3609,
+      "MAP@100": 0.0868,
+      "TVR@10": 0.0342,
+      "TCR": 0.3474,
+      "Latency_ms": 1.98,
+      "Family": "Doc-Gated (t_hat)"
+    },
+    "Date-Gated BGE-M3": {
+      "NDCG@5": 0.367,
+      "NDCG@10": 0.3771,
+      "MRR@10": 0.4583,
+      "Recall@10": 0.3933,
+      "Recall@100": 0.6872,
+      "MAP@100": 0.3382,
+      "TVR@10": 0.0345,
+      "TCR": 0.1727,
+      "Latency_ms": 10.31,
+      "Family": "Doc-Gated (t_hat)"
+    },
+    "Date-Gated Hybrid": {
+      "NDCG@5": 0.3742,
+      "NDCG@10": 0.3851,
+      "MRR@10": 0.4772,
+      "Recall@10": 0.403,
+      "Recall@100": 0.6958,
+      "MAP@100": 0.3454,
+      "TVR@10": 0.0361,
+      "TCR": 0.1823,
+      "Latency_ms": 365.06,
+      "Family": "Doc-Gated (t_hat)"
+    },
+    "Prov-Gated BM25": {
+      "NDCG@5": 0.308,
+      "NDCG@10": 0.3196,
+      "MRR@10": 0.3933,
+      "Recall@10": 0.3396,
+      "Recall@100": 0.6488,
+      "MAP@100": 0.2889,
+      "TVR@10": 0.0106,
+      "TCR": 0.0422,
+      "Latency_ms": 355.25,
+      "Family": "Prov-Gated (t_hat)"
+    },
+    "Prov-Gated mMiniLM": {
+      "NDCG@5": 0.1019,
+      "NDCG@10": 0.1118,
+      "MRR@10": 0.1599,
+      "Recall@10": 0.1261,
+      "Recall@100": 0.3625,
+      "MAP@100": 0.0885,
+      "TVR@10": 0.0096,
+      "TCR": 0.0422,
+      "Latency_ms": 2.05,
+      "Family": "Prov-Gated (t_hat)"
+    },
+    "Prov-Gated BGE-M3": {
+      "NDCG@5": 0.3724,
+      "NDCG@10": 0.3833,
+      "MRR@10": 0.4633,
+      "Recall@10": 0.3993,
+      "Recall@100": 0.6902,
+      "MAP@100": 0.3441,
+      "TVR@10": 0.0113,
+      "TCR": 0.0422,
+      "Latency_ms": 10.36,
+      "Family": "Prov-Gated (t_hat)"
+    },
+    "Prov-Gated Hybrid": {
+      "NDCG@5": 0.3784,
+      "NDCG@10": 0.3893,
+      "MRR@10": 0.4808,
+      "Recall@10": 0.4055,
+      "Recall@100": 0.6975,
+      "MAP@100": 0.351,
+      "TVR@10": 0.0115,
+      "TCR": 0.0422,
+      "Latency_ms": 365.08,
+      "Family": "Prov-Gated (t_hat)"
+    }
   },
-  "BGE-M3": {
-    "NDCG@5": 0.5477,
-    "NDCG@10": 0.5628,
-    "MRR@10": 0.6388,
-    "Recall@5": 0.4502,
-    "Recall@10": 0.5806,
-    "MAP": 0.5563,
-    "TempAcc@5": 0.824,
-    "TempAcc@10": 0.8027,
-    "TCR": 0.2733,
-    "Latency_ms": 34.04,
-    "Family": "Dense Baseline"
-  },
-  "Hybrid (RRF)": {
-    "NDCG@5": 0.5478,
-    "NDCG@10": 0.567,
-    "MRR@10": 0.6407,
-    "Recall@5": 0.4474,
-    "Recall@10": 0.5901,
-    "MAP": 0.5545,
-    "TempAcc@5": 0.842,
-    "TempAcc@10": 0.814,
-    "TCR": 0.2767,
-    "Latency_ms": 30.16,
-    "Family": "Hybrid Baseline"
-  },
-  "Hybrid (Linear)": {
-    "NDCG@5": 0.561,
-    "NDCG@10": 0.5709,
-    "MRR@10": 0.6468,
-    "Recall@5": 0.4673,
-    "Recall@10": 0.5861,
-    "MAP": 0.5612,
-    "TempAcc@5": 0.8407,
-    "TempAcc@10": 0.8123,
-    "TCR": 0.2667,
-    "Latency_ms": 23.6,
-    "Family": "Hybrid Baseline"
-  },
-  "Temporal Prompting": {
-    "NDCG@5": 0.541,
-    "NDCG@10": 0.5618,
-    "MRR@10": 0.6314,
-    "Recall@5": 0.4412,
-    "Recall@10": 0.5853,
-    "MAP": 0.5522,
-    "TempAcc@5": 0.8253,
-    "TempAcc@10": 0.8077,
-    "TCR": 0.28,
-    "Latency_ms": 19.26,
-    "Family": "Literature (TempEval)"
-  },
-  "Date-Gated BM25": {
-    "NDCG@5": 0.5616,
-    "NDCG@10": 0.5836,
-    "MRR@10": 0.6576,
-    "Recall@5": 0.4531,
-    "Recall@10": 0.5992,
-    "MAP": 0.5829,
-    "TempAcc@5": 1.0,
-    "TempAcc@10": 1.0,
-    "TCR": 0.0,
-    "Latency_ms": 10.71,
-    "Family": "Literature (ICML 2026)"
-  },
-  "Date-Gated BGE-M3": {
-    "NDCG@5": 0.5975,
-    "NDCG@10": 0.6182,
-    "MRR@10": 0.6859,
-    "Recall@5": 0.483,
-    "Recall@10": 0.6294,
-    "MAP": 0.619,
-    "TempAcc@5": 1.0,
-    "TempAcc@10": 1.0,
-    "TCR": 0.0,
-    "Latency_ms": 20.04,
-    "Family": "Literature (ICML 2026)"
-  },
-  "Date-Gated Hybrid": {
-    "NDCG@5": 0.6079,
-    "NDCG@10": 0.6227,
-    "MRR@10": 0.699,
-    "Recall@5": 0.4953,
-    "Recall@10": 0.6318,
-    "MAP": 0.6206,
-    "TempAcc@5": 1.0,
-    "TempAcc@10": 1.0,
-    "TCR": 0.0,
-    "Latency_ms": 23.73,
-    "Family": "Literature (ICML 2026)"
-  },
-  "TEMPS (EMNLP 2026)": {
-    "NDCG@5": 0.5949,
-    "NDCG@10": 0.6159,
-    "MRR@10": 0.6836,
-    "Recall@5": 0.4795,
-    "Recall@10": 0.6283,
-    "MAP": 0.6153,
-    "TempAcc@5": 0.9853,
-    "TempAcc@10": 0.985,
-    "TCR": 0.0367,
-    "Latency_ms": 18.37,
-    "Family": "Literature (Gaussian)"
-  },
-  "TimelyRAG (2026)": {
-    "NDCG@5": 0.5966,
-    "NDCG@10": 0.6168,
-    "MRR@10": 0.6839,
-    "Recall@5": 0.483,
-    "Recall@10": 0.6289,
-    "MAP": 0.6165,
-    "TempAcc@5": 0.9927,
-    "TempAcc@10": 0.9923,
-    "TCR": 0.03,
-    "Latency_ms": 18.03,
-    "Family": "Literature (Half-Life)"
-  },
-  "TARViLeg (Adaptive)": {
-    "NDCG@5": 0.6389,
-    "NDCG@10": 0.6584,
-    "MRR@10": 0.7375,
-    "Recall@5": 0.5036,
-    "Recall@10": 0.6571,
-    "MAP": 0.6557,
-    "TempAcc@5": 1.0,
-    "TempAcc@10": 1.0,
-    "TCR": 0.0,
-    "Latency_ms": 29.12,
-    "Family": "Proposed (Ours)"
-  },
-  "TARViLeg (StrictGate)": {
-    "NDCG@5": 0.6047,
-    "NDCG@10": 0.6281,
-    "MRR@10": 0.7045,
-    "Recall@5": 0.4774,
-    "Recall@10": 0.6354,
-    "MAP": 0.6292,
-    "TempAcc@5": 1.0,
-    "TempAcc@10": 1.0,
-    "TCR": 0.0,
-    "Latency_ms": 24.87,
-    "Family": "Proposed (Ours)"
+  "ablation_results": {
+    "Hybrid-Lin (BGE-M3) [No Filter]": {
+      "all": {
+        "NDCG@5": 0.3584,
+        "NDCG@10": 0.3667,
+        "MRR@10": 0.4543,
+        "Recall@10": 0.3899,
+        "Recall@100": 0.6843,
+        "MAP@100": 0.3268,
+        "TVR@10": 0.2522,
+        "TCR": 0.4549
+      },
+      "event_time": {
+        "NDCG@5": 0.3685,
+        "NDCG@10": 0.3627,
+        "MRR@10": 0.4598,
+        "Recall@10": 0.3678,
+        "Recall@100": 0.6655,
+        "MAP@100": 0.3229,
+        "TVR@10": 0.2874,
+        "TCR": 0.4842
+      },
+      "query_time": {
+        "NDCG@5": 0.3561,
+        "NDCG@10": 0.3675,
+        "MRR@10": 0.453,
+        "Recall@10": 0.3948,
+        "Recall@100": 0.6885,
+        "MAP@100": 0.3276,
+        "TVR@10": 0.2444,
+        "TCR": 0.4484
+      }
+    },
+    "Doc-Gated Hybrid (Predicted t_hat)": {
+      "all": {
+        "NDCG@5": 0.3742,
+        "NDCG@10": 0.3851,
+        "MRR@10": 0.4772,
+        "Recall@10": 0.403,
+        "Recall@100": 0.6958,
+        "MAP@100": 0.3454,
+        "TVR@10": 0.0361,
+        "TCR": 0.1823
+      },
+      "event_time": {
+        "NDCG@5": 0.2968,
+        "NDCG@10": 0.3066,
+        "MRR@10": 0.3904,
+        "Recall@10": 0.3098,
+        "Recall@100": 0.5845,
+        "MAP@100": 0.2794,
+        "TVR@10": 0.0758,
+        "TCR": 0.3368
+      },
+      "query_time": {
+        "NDCG@5": 0.3914,
+        "NDCG@10": 0.4026,
+        "MRR@10": 0.4966,
+        "Recall@10": 0.4237,
+        "Recall@100": 0.7206,
+        "MAP@100": 0.3602,
+        "TVR@10": 0.0272,
+        "TCR": 0.1479
+      }
+    },
+    "Prov-Gated Hybrid (Predicted t_hat)": {
+      "all": {
+        "NDCG@5": 0.3784,
+        "NDCG@10": 0.3893,
+        "MRR@10": 0.4808,
+        "Recall@10": 0.4055,
+        "Recall@100": 0.6975,
+        "MAP@100": 0.351,
+        "TVR@10": 0.0115,
+        "TCR": 0.0422
+      },
+      "event_time": {
+        "NDCG@5": 0.2991,
+        "NDCG@10": 0.3074,
+        "MRR@10": 0.3921,
+        "Recall@10": 0.3098,
+        "Recall@100": 0.5845,
+        "MAP@100": 0.2807,
+        "TVR@10": 0.0621,
+        "TCR": 0.2211
+      },
+      "query_time": {
+        "NDCG@5": 0.3961,
+        "NDCG@10": 0.4076,
+        "MRR@10": 0.5005,
+        "Recall@10": 0.4268,
+        "Recall@100": 0.7226,
+        "MAP@100": 0.3666,
+        "TVR@10": 0.0002,
+        "TCR": 0.0023
+      }
+    },
+    "Doc-Gated Hybrid (Oracle t*)": {
+      "all": {
+        "NDCG@5": 0.396,
+        "NDCG@10": 0.4065,
+        "MRR@10": 0.5012,
+        "Recall@10": 0.4242,
+        "Recall@100": 0.7297,
+        "MAP@100": 0.3652,
+        "TVR@10": 0.024,
+        "TCR": 0.1478
+      },
+      "event_time": {
+        "NDCG@5": 0.4071,
+        "NDCG@10": 0.4144,
+        "MRR@10": 0.5114,
+        "Recall@10": 0.415,
+        "Recall@100": 0.7579,
+        "MAP@100": 0.3785,
+        "TVR@10": 0.0105,
+        "TCR": 0.1579
+      },
+      "query_time": {
+        "NDCG@5": 0.3935,
+        "NDCG@10": 0.4048,
+        "MRR@10": 0.4989,
+        "Recall@10": 0.4262,
+        "Recall@100": 0.7235,
+        "MAP@100": 0.3622,
+        "TVR@10": 0.027,
+        "TCR": 0.1455
+      }
+    },
+    "Prov-Gated Hybrid (Oracle t*)": {
+      "all": {
+        "NDCG@5": 0.4002,
+        "NDCG@10": 0.4108,
+        "MRR@10": 0.5048,
+        "Recall@10": 0.4267,
+        "Recall@100": 0.7314,
+        "MAP@100": 0.3707,
+        "TVR@10": 0.0,
+        "TCR": 0.0
+      },
+      "event_time": {
+        "NDCG@5": 0.4094,
+        "NDCG@10": 0.4152,
+        "MRR@10": 0.5132,
+        "Recall@10": 0.415,
+        "Recall@100": 0.7579,
+        "MAP@100": 0.3798,
+        "TVR@10": 0.0,
+        "TCR": 0.0
+      },
+      "query_time": {
+        "NDCG@5": 0.3981,
+        "NDCG@10": 0.4099,
+        "MRR@10": 0.5029,
+        "Recall@10": 0.4293,
+        "Recall@100": 0.7255,
+        "MAP@100": 0.3687,
+        "TVR@10": 0.0,
+        "TCR": 0.0
+      }
+    }
   }
 }

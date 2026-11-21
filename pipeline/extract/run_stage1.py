@@ -10,6 +10,13 @@ try:
 except ImportError:
     from .extract import Extraction
 
+try:
+    from pipeline.utils import resolve_gemini_api_key
+except ImportError:
+    import sys
+    sys.path.append(str(Path(__file__).resolve().parents[2]))
+    from pipeline.utils import resolve_gemini_api_key
+
 
 def parse_date(iso_date: str):
     if not iso_date:
@@ -94,11 +101,11 @@ def process_item(item: dict, extractor: Extraction):
 
 def main():
     ROOT_DIR = Path(os.getcwd())
-    QA_PATH = ROOT_DIR / 'data' / 'QA1.json'
+    QA_PATH = Path(os.environ.get('TARVILEG_STAGE1_INPUT') or (ROOT_DIR / 'data' / 'QA1.json'))
     PROMPT_PATH = ROOT_DIR / 'pipeline' / 'extract' / 'prompt' / 'extract.md'
     OUTPUT_PATH = ROOT_DIR / 'data' / 'QA1_stage1.json'
-    LIMIT = 500
-    API_KEY = ''
+    LIMIT = int(os.environ.get('TARVILEG_LIMIT', '0'))
+    API_KEY = resolve_gemini_api_key(ROOT_DIR)
 
     # Khống chế giới hạn 15 requests / phút (Google AI Studio Free Tier limit)
     # 60s / 15 requests = 4.0s/req. Thêm 0.3s buffer an toàn -> 4.3s/req

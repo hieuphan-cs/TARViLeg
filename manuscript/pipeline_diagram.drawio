@@ -1,0 +1,95 @@
+<mxfile host="app.diagrams.net" agent="TARViLeg" version="24.7.17">
+  <diagram id="tarvileg-benchmark" name="TARViLeg Benchmark Pipeline">
+    <mxGraphModel dx="1380" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Group 1: Statutory Corpus & Provision-Level Amendment Graph -->
+        <mxCell id="g1" value="Phase I: Statutory Corpus &amp; Provision-Level Validity Graph" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="30" width="560" height="290" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" value="Nationwide Statutory Repository&#xa;93,331 Normative Acts (up to 2026)&#xa;3,116,805 Provision Chunks&#xa;(Article → Clause → Point)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="50" y="80" width="230" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="Amendment &amp; Metadata Auditor&#xa;• Parses 15,446 Amending Acts&#xa;• Extracts Inline Consolidation Notes&#xa;• Fixes 351 False &amp; 5,686 Null Expirations" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="330" y="80" width="240" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="Provision-Level Temporal Knowledge Graph&#xa;6,293 Amended Base Statutes | 52,127 Chunk Overrides&#xa;Dual Granularity: [doc_eff, doc_exp) vs. [prov_eff, prov_exp)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="100" y="205" width="420" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="n1" target="n2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="n2" target="n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Group 2: Multi-Stage Temporal Query Processing -->
+        <mxCell id="g2" value="Phase II: Multi-Stage Temporal Query Grounding" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=13;fillColor=#d5e8d4;strokeColor=#82b366;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="620" y="30" width="620" height="290" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="Raw Advisory Q&amp;A&#xa;8,122 Inquiries (2021–2026)&#xa;(5 Legal Domains)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="640" y="80" width="140" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="Stage 1: Temporal Extraction&#xa;Extracts &amp; Resolves t_hat_q&#xa;event_time vs. query_time" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="810" y="80" width="185" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" value="Stage 2: Query Normalization&#xa;Standardizes Colloquial Posts&#xa;(160.1 → 139.2 Words Avg)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1025" y="80" width="195" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" value="Stage 3: 7-Criterion Audit&#xa;988 Passed (73.6% of 1,343)&#xa;Temporal, Semantic &amp; Fluency" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="795" y="205" width="240" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" value="Clause-Bounded Grounding&#xa;572 Grounded Queries (4,665 Pairs)&#xa;475 query_time | 97 event_time" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="205" width="165" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="n4" target="n5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="n5" target="n6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="n6" target="n7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="n7" target="n8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Group 3: Full-Corpus Retrieval Evaluation -->
+        <mxCell id="g3" value="Phase III: Exhaustive Full-Corpus Retrieval Evaluation (3.12M Chunks)" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=13;fillColor=#f8cecc;strokeColor=#b85450;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="360" width="1210" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" value="Zero Candidate Pooling&#xa;• Direct Search Over All 3,116,805 Chunks&#xa;• No Neural or Lexical Pre-Filtering&#xa;• Multi-Era Distractors Retained Full-Scale" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="420" width="350" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="n10" value="Full Shared Repository&#xa;3,116,805 Unique Chunks&#xa;(48,542 Clause-Divergent Chunks)&#xa;Top-K = 100 Full-Corpus Search" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="460" y="430" width="230" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="n11" value="Evaluated Retrieval Paradigms (22 Models)&#xa;• Sparse: TF-IDF, BM25&#xa;• Dense: mMiniLM-L12 (384-d), BGE-M3 (1024-d)&#xa;• Hybrid: RRF &amp; Linear Interpolation&#xa;• Time-Aware (at t_hat_q): TempPrompt, GaussDecay,&#xa;  HalfLifeDecay, Date-Gated &amp; Prov-Gated" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="735" y="410" width="275" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="n12" value="Evaluation Metrics &amp; Decomposition&#xa;Relevance: nDCG@5/10, MRR@10,&#xa;  R@10/20/100, MAP@100&#xa;Temporal Safety (Prov-Level at t*):&#xa;  Succ@10, TVR@5/10 (Exp/Pre/P.A.), TCR&#xa;Granularity: Unfiltered vs. Doc vs. Prov" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="410" width="180" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="n3" target="n8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="n8" target="n9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="n9" target="n10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="n10" target="n11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" style="edgeStyle=orthogonalEdgeStyle;" edge="1" parent="1" source="n11" target="n12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

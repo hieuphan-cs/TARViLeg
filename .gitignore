@@ -46,3 +46,4 @@ web/
 cloudflared.exe
 manuscript.zip
 TUNNEL_URL.txt
+data/colab_bundle/

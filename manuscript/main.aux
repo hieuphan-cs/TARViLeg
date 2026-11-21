@@ -1,0 +1,147 @@
+\relax 
+\providecommand \babel@aux [2]{\global \let \babel@toc \@gobbletwo }
+\@nameuse{bbl@beforestart}
+\catcode `"\active 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\babel@aux{english}{}
+\@writefile{toc}{\contentsline {title}{TARViLeg: A Provision-Level Benchmark for Time-Aware Vietnamese Legal Information Retrieval}{1}{chapter.1}\protected@file@percent }
+\@writefile{toc}{\authcount {5}}
+\@writefile{toc}{\contentsline {author}{ Quang Huy Nguyen \and Tri Hieu Phan \and Dong Duong Le \and Trong-Chi Duong \and Anh-Cuong Le }{1}{chapter.1}\protected@file@percent }
+\citation{10.1145/3637870,butler_massive_2025,butler2026legalragbenchendtoend,minh_artificial_2026}
+\citation{cymbler2026temporalmisgrounding}
+\citation{robertson2009probabilistic}
+\citation{chen2024bgem3,reimers2020making}
+\citation{muennighoff-etal-2023-mteb}
+\citation{enevoldsen2025mmtebmassivemultilingualtext}
+\citation{thakur2021beir}
+\citation{pham-etal-2026-vn}
+\citation{ma_lecard_2021}
+\citation{li2024lecardv2}
+\citation{goebel2025coliee}
+\citation{pipitone2024legalbenchragbenchmarkretrievalaugmentedgeneration}
+\citation{zalo_legal_retrieval}
+\citation{nguyen2025vlqacomprehensivelargehighquality}
+\citation{x-tran-etal-2025-vidrill}
+\citation{do2025alqac}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{2}{section.1}\protected@file@percent }
+\citation{zalo_legal_retrieval}
+\citation{nguyen2025vlqacomprehensivelargehighquality}
+\citation{do2025alqac}
+\citation{li2024lecardv2}
+\citation{pipitone2024legalbenchragbenchmarkretrievalaugmentedgeneration}
+\citation{santosh2024chronoslex}
+\citation{abdallah2026tempo}
+\citation{cymbler2026temporalmisgrounding}
+\citation{chalkidis-etal-2022-lexglue,butler_massive_2025,butler2026legalragbenchendtoend}
+\citation{ma_lecard_2021}
+\citation{li2024lecardv2}
+\citation{goebel2025coliee}
+\citation{li2026legalmalr,pang2026legalr1}
+\citation{nguyen2025vlqacomprehensivelargehighquality}
+\citation{duong2026vilegalnlinaturallanguageinference}
+\citation{dong2026vlegalbenchcognitivelygroundedbenchmark}
+\citation{x-tran-etal-2025-vidrill}
+\citation{do2025alqac}
+\citation{le-etal-2025-overview,nguyen-etal-2025-small}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Comparison of \textbf  {TARViLeg} against existing legal retrieval and temporal IR benchmarks. \textbf  {Granularity} denotes the indexed unit; \textbf  {Validity Scope} specifies whether temporal bounds are modeled at document or provision level; \textbf  {Full-Corpus} indicates exhaustive search without candidate pre-pooling.}}{3}{table.1}\protected@file@percent }
+\newlabel{tab:benchmark_comparison}{{1}{3}{Comparison of \textbf {TARViLeg} against existing legal retrieval and temporal IR benchmarks. \textbf {Granularity} denotes the indexed unit; \textbf {Validity Scope} specifies whether temporal bounds are modeled at document or provision level; \textbf {Full-Corpus} indicates exhaustive search without candidate pre-pooling}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{3}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Legal Information Retrieval Benchmarks.}{3}{section*.2}\protected@file@percent }
+\citation{piryani2025itshightime}
+\citation{abdallah2026tempo}
+\citation{wei2025time}
+\citation{santosh2024chronoslex}
+\citation{hassani2026temps}
+\citation{nam2026timelyrag}
+\citation{huynh2026tmrl}
+\citation{han2025tgrag}
+\citation{cymbler2026temporalmisgrounding}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Three-phase workflow of \textbf  {TARViLeg}: (top) nationwide statutory indexing and clause-level amendment graph construction, (middle) temporal resolution, query normalization, quality audit, and citation grounding, and (bottom) zero-pooling full-corpus evaluation across all 3,116,805 chunks.}}{4}{figure.1}\protected@file@percent }
+\newlabel{fig:architecture}{{1}{4}{Three-phase workflow of \textbf {TARViLeg}: (top) nationwide statutory indexing and clause-level amendment graph construction, (middle) temporal resolution, query normalization, quality audit, and citation grounding, and (bottom) zero-pooling full-corpus evaluation across all 3,116,805 chunks}{figure.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Temporal Information Retrieval and Statutory Versioning.}{4}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Construction of the TARViLeg Benchmark}{4}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Nationwide Corpus and Provision-Level Amendment Graph}{5}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Multi-Stage Temporal Query Processing and Citation Grounding}{5}{subsection.3.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Summary statistics of the \textbf  {TARViLeg} statutory corpus, provision-level amendment graph, and full-corpus evaluation benchmark ($N = 572$ queries; $3,116,805$ chunks).}}{6}{table.2}\protected@file@percent }
+\newlabel{tab:dataset_stats}{{2}{6}{Summary statistics of the \textbf {TARViLeg} statutory corpus, provision-level amendment graph, and full-corpus evaluation benchmark ($N = 572$ queries; $3,116,805$ chunks)}{table.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Direct Full-Corpus Evaluation Without Candidate Pooling}{7}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Task Formulation and Evaluated Retrieval Paradigms}{7}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Problem Definition and Dual-Granularity Validity}{7}{subsection.4.1}\protected@file@percent }
+\citation{salton1988term}
+\citation{robertson2009probabilistic}
+\citation{cormack2009reciprocal}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}General Formulations of Evaluated Paradigms}{8}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Sparse Lexical Retrieval.}{8}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Dense Bi-Encoder Retrieval.}{8}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Lexical--Dense Hybrid Fusion.}{8}{section*.6}\protected@file@percent }
+\citation{hassani2026temps}
+\citation{nam2026timelyrag}
+\citation{cymbler2026temporalmisgrounding}
+\citation{reimers2020making}
+\citation{chen2024bgem3}
+\@writefile{toc}{\contentsline {paragraph}{Temporal Query Prompting.}{9}{section*.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Continuous Distance-Decay Reweighting.}{9}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Hard Interval Gating.}{9}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Experiments and Empirical Analysis}{9}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Experimental Setup and Implementation Details}{9}{subsection.5.1}\protected@file@percent }
+\newlabel{sec:setup}{{5.1}{9}{Experimental Setup and Implementation Details}{subsection.5.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Evaluated Configurations and Hyperparameters.}{9}{section*.10}\protected@file@percent }
+\citation{jarvelin2002cumulated}
+\@writefile{toc}{\contentsline {paragraph}{Evaluation Metrics.}{10}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Full-Corpus Retrieval Findings}{10}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{1. Time-Unaware Retrievers Frequently Violate Legal Validity.}{10}{section*.12}\protected@file@percent }
+\newlabel{RF1}{11}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Full-corpus first-stage retrieval results over all $3,116,805$ statutory chunks ($N=572$ queries, cutoff $K=100$). All time-aware methods consume query-predicted timestamps $\hat  {t}_q$, while safety metrics evaluate true provision-level validity at reference date $t_q^*$. Top-10 violations (\textbf  {TVR@10}) decompose into Expired (\textbf  {Exp.}), Premature (\textbf  {Pre.}), and Partial-Amendment (\textbf  {P.A.}) errors; \textbf  {Succ@10} requires $\ge 1$ relevant chunk and zero violations in the top-10. Bold marks the best value per column.}}{11}{table.3}\protected@file@percent }
+\newlabel{tab:main_results}{{3}{11}{Full-corpus first-stage retrieval results over all $3,116,805$ statutory chunks ($N=572$ queries, cutoff $K=100$). All time-aware methods consume query-predicted timestamps $\hat {t}_q$, while safety metrics evaluate true provision-level validity at reference date $t_q^*$. Top-10 violations (\textbf {TVR@10}) decompose into Expired (\textbf {Exp.}), Premature (\textbf {Pre.}), and Partial-Amendment (\textbf {P.A.}) errors; \textbf {Succ@10} requires $\ge 1$ relevant chunk and zero violations in the top-10. Bold marks the best value per column}{table.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{2. Temporal Prompting Offers No Relief.}{12}{section*.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{3. Continuous Decay Attenuates Expired Noise Yet Retains Boundary Errors.}{12}{section*.14}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{4. Provision-Level Gating Solves Partial Amendments and Maximizes Temporal Safety.}{12}{section*.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Granularity Ablation, Error Decomposition, and Case Analysis}{12}{subsection.5.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Controlled granularity ablation across sparse, lightweight dense, strong dense, and hybrid retrievers under predicted query timestamps $\hat  {t}_q$ ($N=572$, $3.12\text  {M}$ chunks). Document-level gating (\textbf  {Date-Gated}) eliminates premature violations yet leaves unmodeled partial-amendment failures (\textbf  {P.A.}), whereas provision-level gating (\textbf  {Prov-Gated}) eliminates P.A.\ violations across every backbone.}}{13}{table.4}\protected@file@percent }
+\newlabel{tab:ablation}{{4}{13}{Controlled granularity ablation across sparse, lightweight dense, strong dense, and hybrid retrievers under predicted query timestamps $\hat {t}_q$ ($N=572$, $3.12\text {M}$ chunks). Document-level gating (\textbf {Date-Gated}) eliminates premature violations yet leaves unmodeled partial-amendment failures (\textbf {P.A.}), whereas provision-level gating (\textbf {Prov-Gated}) eliminates P.A.\ violations across every backbone}{table.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{Illustrative Cases.}{13}{section*.16}\protected@file@percent }
+\bibstyle{splncs04}
+\bibdata{ref}
+\bibcite{abdallah2026tempo}{1}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Conclusion and Future Work}{14}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{Disclosure of Interests.}{14}{section*.17}\protected@file@percent }
+\bibcite{butler2026legalragbenchendtoend}{2}
+\bibcite{butler_massive_2025}{3}
+\bibcite{chalkidis-etal-2022-lexglue}{4}
+\bibcite{chen2024bgem3}{5}
+\bibcite{cormack2009reciprocal}{6}
+\bibcite{cymbler2026temporalmisgrounding}{7}
+\bibcite{do2025alqac}{8}
+\bibcite{dong2026vlegalbenchcognitivelygroundedbenchmark}{9}
+\bibcite{duong2026vilegalnlinaturallanguageinference}{10}
+\bibcite{enevoldsen2025mmtebmassivemultilingualtext}{11}
+\bibcite{goebel2025coliee}{12}
+\bibcite{han2025tgrag}{13}
+\bibcite{hassani2026temps}{14}
+\bibcite{huynh2026tmrl}{15}
+\bibcite{jarvelin2002cumulated}{16}
+\bibcite{le-etal-2025-overview}{17}
+\bibcite{li2024lecardv2}{18}
+\bibcite{li2026legalmalr}{19}
+\bibcite{ma_lecard_2021}{20}
+\bibcite{minh_artificial_2026}{21}
+\bibcite{muennighoff-etal-2023-mteb}{22}
+\bibcite{nam2026timelyrag}{23}
+\bibcite{nguyen-etal-2025-small}{24}
+\bibcite{nguyen2025vlqacomprehensivelargehighquality}{25}
+\bibcite{pang2026legalr1}{26}
+\bibcite{pham-etal-2026-vn}{27}
+\bibcite{pipitone2024legalbenchragbenchmarkretrievalaugmentedgeneration}{28}
+\bibcite{piryani2025itshightime}{29}
+\bibcite{reimers2020making}{30}
+\bibcite{robertson2009probabilistic}{31}
+\bibcite{salton1988term}{32}
+\bibcite{santosh2024chronoslex}{33}
+\bibcite{thakur2021beir}{34}
+\bibcite{wei2025time}{35}
+\bibcite{x-tran-etal-2025-vidrill}{36}
+\bibcite{zalo_legal_retrieval}{37}
+\bibcite{10.1145/3637870}{38}
+\gdef \@abspage@last{17}

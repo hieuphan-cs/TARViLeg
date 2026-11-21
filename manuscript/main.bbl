@@ -1,0 +1,245 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{abdallah2026tempo}
+Abdallah, A., Ali, M., Abdul-Mageed, M., Jatowt, A.: {TEMPO}: A realistic
+  multi-domain benchmark for temporal reasoning-intensive retrieval. In:
+  Proceedings of the 2026 Conference on Empirical Methods in Natural Language
+  Processing (EMNLP) (2026), 2026.emnlp-main.291, arXiv:2601.09523
+
+\bibitem{butler2026legalragbenchendtoend}
+Butler, A.R., Butler, U.: {Legal RAG Bench}: an end-to-end benchmark for legal
+  {RAG} (2026), \url{https://arxiv.org/abs/2603.01710}
+
+\bibitem{butler_massive_2025}
+Butler, U., Butler, A.R., Malec, A.L.: The {Massive} {Legal} {Embedding}
+  {Benchmark} ({MLEB}) (Oct 2025). \doi{10.48550/arXiv.2510.19365}
+
+\bibitem{chalkidis-etal-2022-lexglue}
+Chalkidis, I., Jana, A., Hartung, D., Bommarito, M., Androutsopoulos, I., Katz,
+  D., Aletras, N.: {L}ex{GLUE}: A benchmark dataset for legal language
+  understanding in {E}nglish. In: Muresan, S., Nakov, P., Villavicencio, A.
+  (eds.) Proceedings of the 60th Annual Meeting of the Association for
+  Computational Linguistics (Volume 1: Long Papers). pp. 4310--4330.
+  Association for Computational Linguistics, Dublin, Ireland (May 2022).
+  \doi{10.18653/v1/2022.acl-long.297}
+
+\bibitem{chen2024bgem3}
+Chen, J., Xiao, S., Zhang, P., Luo, K., Lian, D., Liu, Z.: {BGE}
+  {M3}-embedding: Multi-lingual, multi-functionality, multi-granularity text
+  embeddings through self-knowledge distillation. arXiv preprint
+  arXiv:2402.03216  (2024)
+
+\bibitem{cormack2009reciprocal}
+Cormack, G.V., Clarke, C.L., B{\"u}ttcher, S.: Reciprocal rank fusion
+  outperforms {Condorcet} and individual rank learning methods. In: Proceedings
+  of the 32nd International ACM SIGIR Conference on Research and Development in
+  Information Retrieval. pp. 758--759 (2009)
+
+\bibitem{cymbler2026temporalmisgrounding}
+Cymbler, R., Fabre, L., Guez, D.: Temporal misgrounding in legal {RAG}: A
+  versioned-corpus benchmark for {French} tax law. In: ICML 2026 Workshop on
+  Artificial Intelligence for Law (2026), arXiv:2608.09393
+
+\bibitem{do2025alqac}
+Do, D.T., Luu, S.T., Pham, T., Vo, T., Nguyen, T.M., Nguyen, H.T., Tran, V.,
+  Nguyen, L.M.: A summary of the {ALQAC} 2025 competition. In: Proceedings of
+  KSE 2025 (2025)
+
+\bibitem{dong2026vlegalbenchcognitivelygroundedbenchmark}
+Dong, N.T., Nguyen, M.A., Hoang, T.D., Ngoc, N.T., Minh, D.X.Q., Hai, P.P.,
+  Anh, N.T.N., Tu, D.V., Vu, B.: Vlegal-bench: Cognitively grounded benchmark
+  for vietnamese legal reasoning of large language models (2026),
+  \url{https://arxiv.org/abs/2512.14554}
+
+\bibitem{duong2026vilegalnlinaturallanguageinference}
+Duong, N.T.H., Ho, M.N., Huynh, T.V., Nguyen, K.V.: {ViLegalNLI}: Natural
+  language inference for {Vietnamese} legal texts (2026),
+  \url{https://arxiv.org/abs/2605.00116}
+
+\bibitem{enevoldsen2025mmtebmassivemultilingualtext}
+Enevoldsen, K., Chung, I., Kerboua, I., Kardos, M., Mathur, A., Stap, D., Gala,
+  J., Siblini, W., Krzemiński, D., Winata, G.I., Sturua, S., Utpala, S.,
+  Ciancone, M., Schaeffer, M., Sequeira, G., Misra, D., Dhakal, S., Rystrøm,
+  J., Solomatin, R., Ömer Çağatan, Kundu, A., Bernstorff, M., Xiao, S.,
+  Sukhlecha, A., Pahwa, B., Poświata, R., GV, K.K., Ashraf, S., Auras, D.,
+  Plüster, B., Harries, J.P., Magne, L., Mohr, I., Hendriksen, M., Zhu, D.,
+  Gisserot-Boukhlef, H., Aarsen, T., Kostkan, J., Wojtasik, K., Lee, T.,
+  Šuppa, M., Zhang, C., Rocca, R., Hamdy, M., Michail, A., Yang, J., Faysse,
+  M., Vatolin, A., Thakur, N., Dey, M., Vasani, D., Chitale, P., Tedeschi, S.,
+  Tai, N., Snegirev, A., Günther, M., Xia, M., Shi, W., Lù, X.H., Clive, J.,
+  Krishnakumar, G., Maksimova, A., Wehrli, S., Tikhonova, M., Panchal, H.,
+  Abramov, A., Ostendorff, M., Liu, Z., Clematide, S., Miranda, L.J.,
+  Fenogenova, A., Song, G., Safi, R.B., Li, W.D., Borghini, A., Cassano, F.,
+  Su, H., Lin, J., Yen, H., Hansen, L., Hooker, S., Xiao, C., Adlakha, V.,
+  Weller, O., Reddy, S., Muennighoff, N.: {MMTEB}: Massive multilingual text
+  embedding benchmark (2025), \url{https://arxiv.org/abs/2502.13595}
+
+\bibitem{goebel2025coliee}
+Goebel, R., Kano, Y., Kim, M.Y., Kwan, C., Satoh, K., Yamada, H., Yoshioka, M.:
+  An overview of the {COLIEE} 2025 competition: Legal case law and statute law
+  information retrieval and entailment. In: Proceedings of ICAIL 2025 (2025)
+
+\bibitem{han2025tgrag}
+Han, J., Cheung, A., Wei, Y., Yu, Z., Wang, X., Zhu, B., Yang, Y.: {RAG} meets
+  temporal graphs: Time-sensitive modeling and retrieval for evolving
+  knowledge. arXiv preprint arXiv:2510.13590  (2025)
+
+\bibitem{hassani2026temps}
+Hassani, M., Romero, J., Bouzeghoub, A., Jacquelinet, C.: {TEMPS}: Temporal
+  sentence embeddings for temporal information retrieval. In: Proceedings of
+  the 2026 Conference on Empirical Methods in Natural Language Processing
+  (EMNLP) (2026), 2026.emnlp-main.2657, arXiv:2609.28048
+
+\bibitem{huynh2026tmrl}
+Huynh, T.L., Wang, W., Le, T., Vu, T.T., Ga\v{s}evi\'c, D., Li, Y.F., Do, T.T.:
+  Efficient temporal-aware matryoshka adaptation for temporal information
+  retrieval. In: Proceedings of the 2026 Conference on Empirical Methods in
+  Natural Language Processing (EMNLP) (2026), 2026.emnlp-main.249,
+  arXiv:2601.05549
+
+\bibitem{jarvelin2002cumulated}
+J{\"a}rvelin, K., Kek{\"a}l{\"a}inen, J.: Cumulated gain-based evaluation of
+  {IR} techniques. ACM Transactions on Information Systems  \textbf{20}(4),
+  422--446 (2002)
+
+\bibitem{le-etal-2025-overview}
+Le, A.C., Duong, T.C., Nguyen, V.H., Le, T.V.: Overview of the {L}egal{SLM}
+  shared task: Evaluating legal reasoning of {V}ietnamese small language
+  models. In: Mai, L.C., Huyen, N.T.M., Trang, N.T.T. (eds.) Proceedings of the
+  11th International Workshop on Vietnamese Language and Speech Processing. pp.
+  147--152. Association for Computational Linguistics, Hanoi, Vietnam (Oct
+  2025), \url{https://aclanthology.org/2025.vlsp-1.21/}
+
+\bibitem{li2024lecardv2}
+Li, H., Shao, Y., Wu, Y., Ai, Q., Ma, Y., Liu, Y.: {LeCaRDv2}: A large-scale
+  {Chinese} legal case retrieval dataset with query-candidate relevances. In:
+  Proceedings of the 47th International ACM SIGIR Conference on Research and
+  Development in Information Retrieval (2024)
+
+\bibitem{li2026legalmalr}
+Li, Y., Xie, M., Kang, G., Gong, Z., Wu, G., Yang, M.: {LegalMALR}: Multi-agent
+  query understanding and {LLM}-based reranking for {Chinese} statute
+  retrieval. arXiv preprint arXiv:2601.17692  (2026)
+
+\bibitem{ma_lecard_2021}
+Ma, Y., Shao, Y., Wu, Y., Liu, Y., Zhang, R., Zhang, M., Ma, S.: {LeCaRD}: {A}
+  {Legal} {Case} {Retrieval} {Dataset} for {Chinese} {Law} {System}. In:
+  Proceedings of the 44th {International} {ACM} {SIGIR} {Conference} on
+  {Research} and {Development} in {Information} {Retrieval}. pp. 2342--2348.
+  {SIGIR} '21, Association for Computing Machinery, New York, NY, USA (Jul
+  2021). \doi{10.1145/3404835.3463250}
+
+\bibitem{minh_artificial_2026}
+Minh, L.T.: Artificial {Intelligence} in {Vietnamese} {Legal} {Document}
+  {Management}: {Legal} {Implications}, {Regulatory} {Gaps}, and
+  {Institutional} {Recommendations}. Journal of Artificial Intelligence and
+  Technological Development  \textbf{2}(2),  235--244 (Apr 2026).
+  \doi{10.59324/jaitd.2026.2(2).17}
+
+\bibitem{muennighoff-etal-2023-mteb}
+Muennighoff, N., Tazi, N., Magne, L., Reimers, N.: {MTEB}: Massive text
+  embedding benchmark. In: Vlachos, A., Augenstein, I. (eds.) Proceedings of
+  the 17th Conference of the European Chapter of the Association for
+  Computational Linguistics. pp. 2014--2037. Association for Computational
+  Linguistics, Dubrovnik, Croatia (May 2023).
+  \doi{10.18653/v1/2023.eacl-main.148}
+
+\bibitem{nam2026timelyrag}
+Nam, Y., Kim, J., Song, H., Yoon, S., Lee, J.G., Lee, B.S.: {TimelyRAG}:
+  Semantic-temporal hybrid retrieval for time-critical question answering in
+  overlapping-evolving documents. In: Findings of the Association for
+  Computational Linguistics: EMNLP 2026. pp. 8414--8430 (2026),
+  arXiv:2609.11572
+
+\bibitem{nguyen-etal-2025-small}
+Nguyen, L.S.T., Luu, H.C., Vo, Q.T.N., La, H.N.G., Tran, H.M., Dinh, A.T.D.,
+  Nguyen, T.H., Ho, T.N., Quan, T.T.: Can small language models handle
+  {V}ietnamese legal reasoning? insights from multi-task evaluation. In: Mai,
+  L.C., Huyen, N.T.M., Trang, N.T.T. (eds.) Proceedings of the 11th
+  International Workshop on Vietnamese Language and Speech Processing. pp.
+  165--178. Association for Computational Linguistics, Hanoi, Vietnam (Oct
+  2025), \url{https://aclanthology.org/2025.vlsp-1.23/}
+
+\bibitem{nguyen2025vlqacomprehensivelargehighquality}
+Nguyen, T.M., Nguyen, H.T., Dao, T.K., Phan, X.H., Nguyen, H.T., Vuong, T.H.Y.:
+  {VLQA}: The first comprehensive, large, and high-quality {Vietnamese} dataset
+  for legal question answering (2025), \url{https://arxiv.org/abs/2507.19995}
+
+\bibitem{pang2026legalr1}
+Pang, H., Han, J., Chen, J., Xiao, W., Wang, B.: {Legal-R1}: Agentic retrieval
+  for evidence-based legal reasoning. arXiv preprint arXiv:2610.18611  (2026)
+
+\bibitem{pham-etal-2026-vn}
+Pham, L., Luu, T., Vo, T., Nguyen, M., Hoang, V.: {VN}-{MTEB}: {V}ietnamese
+  massive text embedding benchmark. In: Demberg, V., Inui, K., Marquez, L.
+  (eds.) Findings of the {A}ssociation for {C}omputational {L}inguistics:
+  {EACL} 2026. pp. 1705--1725. Association for Computational Linguistics,
+  Rabat, Morocco (Mar 2026). \doi{10.18653/v1/2026.findings-eacl.86}
+
+\bibitem{pipitone2024legalbenchragbenchmarkretrievalaugmentedgeneration}
+Pipitone, N., Alami, G.H.: {LegalBench-RAG}: A benchmark for
+  retrieval-augmented generation in the legal domain (2024),
+  \url{https://arxiv.org/abs/2408.10343}
+
+\bibitem{piryani2025itshightime}
+Piryani, B., Abdallah, A., Mozafari, J., Anand, A., Jatowt, A.: It's high time:
+  A survey of temporal question answering. In: Proceedings of the Annual
+  Meeting of the Association for Computational Linguistics (ACL 2026, Volume 1:
+  Long Papers). pp. 28852--28881 (2026), 2026.acl-long.1332, arXiv:2505.20243
+
+\bibitem{reimers2020making}
+Reimers, N., Gurevych, I.: Making monolingual sentence embeddings multilingual
+  using knowledge distillation. In: Proceedings of the 2020 Conference on
+  Empirical Methods in Natural Language Processing (EMNLP). pp. 4512--4525
+  (2020)
+
+\bibitem{robertson2009probabilistic}
+Robertson, S., Zaragoza, H., et~al.: The probabilistic relevance framework:
+  {BM25} and beyond. Foundations and Trends{\textregistered} in Information
+  Retrieval  \textbf{3}(4),  333--389 (2009)
+
+\bibitem{salton1988term}
+Salton, G., Buckley, C.: Term-weighting approaches in automatic text retrieval.
+  Information Processing \& Management  \textbf{24}(5),  513--523 (1988)
+
+\bibitem{santosh2024chronoslex}
+Santosh, T., Vuong, T.Q., Grabmair, M.: {ChronosLex}: Time-aware incremental
+  training for temporal generalization of legal classification tasks. In:
+  Proceedings of the 62nd Annual Meeting of the Association for Computational
+  Linguistics (ACL 2024). pp. 3060--3075 (2024), 2024.acl-long.166
+
+\bibitem{thakur2021beir}
+Thakur, N., Reimers, N., R{\"u}ckl{\'e}, A., Srivastava, A., Gurevych, I.:
+  {BEIR}: A heterogeneous benchmark for zero-shot evaluation of information
+  retrieval models. In: Thirty-fifth Conference on Neural Information
+  Processing Systems Datasets and Benchmarks Track (Round 2) (2021),
+  \url{https://openreview.net/forum?id=wCu6T5xFjeJ}
+
+\bibitem{wei2025time}
+Wei, S., Li, W., Song, F., Luo, W., Zhuang, T., Tan, H., Guo, Z., Wang, H.:
+  {TIME}: A multi-level benchmark for temporal reasoning of {LLMs} in
+  real-world scenarios. In: Advances in Neural Information Processing Systems
+  (NeurIPS) (2025), arXiv:2505.12891
+
+\bibitem{x-tran-etal-2025-vidrill}
+X.Tran, D., D.Truong, T., C.Nguyen, K.: {V}i{DRILL}: A multi-stage retrieval
+  framework for {V}ietnamese legal document search. In: Mai, L.C., Huyen,
+  N.T.M., Trang, N.T.T. (eds.) Proceedings of the 11th International Workshop
+  on Vietnamese Language and Speech Processing. pp. 120--126. Association for
+  Computational Linguistics, Hanoi, Vietnam (Oct 2025),
+  \url{https://aclanthology.org/2025.vlsp-1.17/}
+
+\bibitem{zalo_legal_retrieval}
+{Zalo AI}: {Zalo AI} legal text retrieval {Vietnamese}.
+  \url{https://huggingface.co/datasets/GreenNode/zalo-ai-legal-text-retrieval-vn}
+  (2025), dataset
+
+\bibitem{10.1145/3637870}
+Zhao, W.X., Liu, J., Ren, R., Wen, J.R.: Dense text retrieval based on
+  pretrained language models: A survey. ACM Trans. Inf. Syst.  \textbf{42}(4)
+  (Feb 2024). \doi{10.1145/3637870}
+
+\end{thebibliography}

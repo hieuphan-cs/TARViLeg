@@ -1,23 +1,25 @@
 \begin{table}[t]
-\caption{Comparison of \textbf{TARViLeg} with representative legal retrieval and temporal IR benchmarks. \textbf{Granularity} denotes the primary retrieval unit; \textbf{Temporal Validity} indicates whether statutory $[t_{\text{eff}}, t_{\text{exp}}]$ intervals are modeled; \textbf{Hard Negs.} indicates whether repealed or not-yet-effective counterpart statutes are paired per query.}
+\centering
+\caption{Comparison of \textbf{TARViLeg} against existing legal retrieval and temporal IR benchmarks. \textbf{Granularity} denotes the indexed unit; \textbf{Validity Scope} specifies whether temporal bounds are modeled at document or provision level; \textbf{Full-Corpus} indicates exhaustive search without candidate pre-pooling.}
 \label{tab:benchmark_comparison}
-\small
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{\textwidth}{@{}p{2.5cm} p{1.6cm} L p{1.9cm} p{1.5cm} p{1.5cm}@{}}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllllc@{}}
 \toprule
-\textbf{Benchmark} & \textbf{Jurisdiction} & \textbf{Task \& Corpus Scale} & \textbf{Granularity} & \textbf{Temporal Validity} & \textbf{Temporal Hard Negs.} \\
+\textbf{Benchmark} & \textbf{Jurisdiction} & \textbf{Task \& Corpus Scale} & \textbf{Granularity} & \textbf{Validity Scope} & \textbf{Temp.\ Contrasts} & \textbf{Full-Corpus} \\
 \midrule
-Zalo Legal~\cite{zalo_legal_retrieval} & Vietnam & Statute Retr. (61.4k arts.) & Article & No & No \\
-VLQA~\cite{nguyen2025vlqacomprehensivelargehighquality} & Vietnam & Legal QA (59.6k arts.) & Article & No & No \\
-ALQAC 2026~\cite{nguyen2026alqac} & Vietnam & Statute Retr. \& QA & Article & No & No \\
-LeCaRDv2~\cite{li2024lecardv2} & China & Case Retr. (55.2k cases) & Full case & No & No \\
-LegalBench-RAG~\cite{pipitone2024legalbenchragbenchmarkretrievalaugmentedgeneration} & US & Contract/Doc RAG & Span/Chunk & No & No \\
-ChronosLex~\cite{chalkidis2023chronoslex} & EU / US & Temporal Classification & Document & Timestamp & No \\
-TEMPO~\cite{tan2026tempo} & Multi & Temporal Reasoning IR & Passage & Event time & Partial \\
-French Tax~\cite{dehaene2026temporalmisgrounding} & France & Versioned Tax RAG & Article & Versioned & Yes \\
+Zalo Legal~\cite{zalo_legal_retrieval} & Vietnam & Statute Retr.\ (61.4k arts.) & Article & None & No & Yes \\
+VLQA~\cite{nguyen2025vlqacomprehensivelargehighquality} & Vietnam & Legal QA (59.6k arts.) & Article & None & No & Yes \\
+ALQAC 2025~\cite{do2025alqac} & Vietnam & Statute Retr.\ \& QA & Article & None & No & Yes \\
+LeCaRDv2~\cite{li2024lecardv2} & China & Case Retr.\ (55.2k cases) & Full case & None & No & Yes \\
+LegalBench-RAG~\cite{pipitone2024legalbenchragbenchmarkretrievalaugmentedgeneration} & US & Contract / Doc RAG & Span/Chunk & None & No & No \\
+ChronosLex~\cite{santosh2024chronoslex} & EU / US & Temporal Classification & Document & Timestamp & No & -- \\
+TEMPO~\cite{abdallah2026tempo} & Multi & Temporal Reasoning IR & Passage & Event time & Partial & Yes \\
+French Tax~\cite{cymbler2026temporalmisgrounding} & France & Versioned Tax RAG & Article & Document & Yes & Yes \\
 \midrule
-\textbf{TARViLeg (Ours)} & \textbf{Vietnam} & \textbf{Time-Aware Statute Retr. (93.3k docs / 3.12M chunks)} & \textbf{Point / Clause / Article} & \textbf{Interval $[t_{\text{eff}}, t_{\text{exp}}]$} & \textbf{Yes (Counterparts)} \\
+\textbf{TARViLeg (Ours)} & \textbf{Vietnam} & \textbf{Statute Retr.\ (93.3k docs; 3.12M chunks)} & \textbf{Point/Clause/Art.} & \textbf{Doc \& Prov.\ $[t_{\mathrm{eff}}, t_{\mathrm{exp}})$} & \textbf{Yes} & \textbf{Yes (3.12M)} \\
 \bottomrule
-\end{tabularx}
+\end{tabular}%
+}
 \end{table}

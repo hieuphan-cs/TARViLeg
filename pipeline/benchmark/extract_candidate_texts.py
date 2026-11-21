@@ -3,6 +3,7 @@ import time
 from pathlib import Path
 
 BENCH_PATH = Path("data/TARViLeg_benchmark.json")
+CORPUS_PATH = Path("data/retrieval_corpus.json")
 OUT_PATH = Path("data/candidate_texts.json")
 LAW_JSON_PATH = Path("corpus/Law.json")
 
@@ -11,7 +12,14 @@ def extract_candidate_texts():
     with open(BENCH_PATH, "r", encoding="utf-8") as f:
         bench = json.load(f)
 
-    needed_cids = {c["chunk_id"] for q in bench for c in q["candidates"]}
+    needed_cids = {c["chunk_id"] for q in bench for c in q.get("candidates", [])} | {
+        cid for q in bench for cid in q["true"]
+    }
+    if CORPUS_PATH.exists():
+        with open(CORPUS_PATH, "r", encoding="utf-8") as f:
+            corpus = json.load(f)
+        needed_cids |= {c["chunk_id"] for c in corpus}
+
     extracted_texts = {}
     if OUT_PATH.exists():
         try:
@@ -65,8 +73,10 @@ def extract_candidate_texts():
 
         print(f"Extracted {len(extracted_texts)} / {len(needed_cids)} in {time.time() - t0:.2f}s", flush=True)
 
-    with open(OUT_PATH, "w", encoding="utf-8") as f:
+    tmp = OUT_PATH.with_suffix(".json.tmp")
+    with open(tmp, "w", encoding="utf-8") as f:
         json.dump(extracted_texts, f, ensure_ascii=False, indent=2)
+    tmp.replace(OUT_PATH)
 
 
 if __name__ == "__main__":
