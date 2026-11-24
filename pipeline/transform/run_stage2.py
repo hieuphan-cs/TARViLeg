@@ -66,7 +66,13 @@ def save_atomic_json(filepath: Path, data: list):
 def process_item(item: dict, transformer: Transformation):
     title = item.get('title', '').strip()
     question = item.get('question', '').strip()
-    time_exprs = [te['text'] for te in item.get('extraction', {}).get('time_expressions', [])]
+    # Bỏ ngày đăng câu hỏi (role query_context) nếu nó không có trong câu gốc,
+    # để model không chèn ngày đăng vào câu viết lại.
+    src = f'{title} {question}'.lower()
+    time_exprs = [
+        te['text'] for te in item.get('extraction', {}).get('time_expressions', [])
+        if te.get('role') != 'query_context' or te['text'].lower() in src
+    ]
     time_exprs_str = '\n'.join(f'- {t}' for t in time_exprs) if time_exprs else '(Không có)'
     base_content = f'Tiêu đề: {title}\nCâu hỏi: {question}\nBIỂU THỨC THỜI GIAN PHẢI GIỮ:\n{time_exprs_str}'
 
