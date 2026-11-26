@@ -17,6 +17,17 @@ Butler, A.R., Butler, U.: {Legal RAG Bench}: an end-to-end benchmark for legal
 Butler, U., Butler, A.R., Malec, A.L.: The {Massive} {Legal} {Embedding}
   {Benchmark} ({MLEB}) (Oct 2025). \doi{10.48550/arXiv.2510.19365}
 
+\bibitem{campos2014survey}
+Campos, R., Dias, G., Jorge, A.M., Jatowt, A.: Survey of temporal information
+  retrieval and related applications. ACM Computing Surveys (CSUR)
+  \textbf{47}(2),  31:1--31:41 (2014), dOI: 10.1145/2619088
+
+\bibitem{carmel2022forbidden}
+Carmel, D., Cohen, N., Ingber, A., Kravi, E.: {IR} evaluation and learning in
+  the presence of forbidden documents. In: Proceedings of the 45th
+  International ACM SIGIR Conference on Research and Development in Information
+  Retrieval (SIGIR '22). pp. 556--566 (2022)
+
 \bibitem{chalkidis-etal-2022-lexglue}
 Chalkidis, I., Jana, A., Hartung, D., Bommarito, M., Androutsopoulos, I., Katz,
   D., Aletras, N.: {L}ex{GLUE}: A benchmark dataset for legal language
@@ -32,6 +43,12 @@ Chen, J., Xiao, S., Zhang, P., Luo, K., Lian, D., Liu, Z.: {BGE}
   embeddings through self-knowledge distillation. arXiv preprint
   arXiv:2402.03216  (2024)
 
+\bibitem{clarke2020compatibility}
+Clarke, C.L.A., Smucker, M.D., Vtyurina, A.: Offline evaluation by maximum
+  similarity to an ideal ranking. In: Proceedings of the 29th ACM International
+  Conference on Information \& Knowledge Management (CIKM '20). pp. 225--234
+  (2020)
+
 \bibitem{cormack2009reciprocal}
 Cormack, G.V., Clarke, C.L., B{\"u}ttcher, S.: Reciprocal rank fusion
   outperforms {Condorcet} and individual rank learning methods. In: Proceedings
@@ -39,7 +56,7 @@ Cormack, G.V., Clarke, C.L., B{\"u}ttcher, S.: Reciprocal rank fusion
   Information Retrieval. pp. 758--759 (2009)
 
 \bibitem{cymbler2026temporalmisgrounding}
-Cymbler, R., Fabre, L., Guez, D.: Temporal misgrounding in legal {RAG}: A
+Cymbler, R., Guez, D., Fabre, L.: Temporal misgrounding in legal {RAG}: A
   versioned-corpus benchmark for {French} tax law. In: ICML 2026 Workshop on
   Artificial Intelligence for Law (2026), arXiv:2608.09393
 
@@ -104,6 +121,11 @@ Huynh, T.L., Wang, W., Le, T., Vu, T.T., Ga\v{s}evi\'c, D., Li, Y.F., Do, T.T.:
 J{\"a}rvelin, K., Kek{\"a}l{\"a}inen, J.: Cumulated gain-based evaluation of
   {IR} techniques. ACM Transactions on Information Systems  \textbf{20}(4),
   422--446 (2002)
+
+\bibitem{kanhabua2015temporal}
+Kanhabua, N., Blanco, R., N{\o}rv{\aa}g, K.: Temporal information retrieval.
+  Foundations and Trends in Information Retrieval  \textbf{9}(3--4),  91--208
+  (2015), dOI: 10.1561/1500000043
 
 \bibitem{le-etal-2025-overview}
 Le, A.C., Duong, T.C., Nguyen, V.H., Le, T.V.: Overview of the {L}egal{SLM}
@@ -209,7 +231,7 @@ Salton, G., Buckley, C.: Term-weighting approaches in automatic text retrieval.
 Santosh, T., Vuong, T.Q., Grabmair, M.: {ChronosLex}: Time-aware incremental
   training for temporal generalization of legal classification tasks. In:
   Proceedings of the 62nd Annual Meeting of the Association for Computational
-  Linguistics (ACL 2024). pp. 3060--3075 (2024), 2024.acl-long.166
+  Linguistics (ACL 2024). pp. 3022--3039 (2024), 2024.acl-long.166
 
 \bibitem{thakur2021beir}
 Thakur, N., Reimers, N., R{\"u}ckl{\'e}, A., Srivastava, A., Gurevych, I.:
@@ -235,7 +257,7 @@ X.Tran, D., D.Truong, T., C.Nguyen, K.: {V}i{DRILL}: A multi-stage retrieval
 \bibitem{zalo_legal_retrieval}
 {Zalo AI}: {Zalo AI} legal text retrieval {Vietnamese}.
   \url{https://huggingface.co/datasets/GreenNode/zalo-ai-legal-text-retrieval-vn}
-  (2025), dataset
+  (2025), zalo AI Challenge 2021 dataset; HuggingFace mirror hosted 2025
 
 \bibitem{10.1145/3637870}
 Zhao, W.X., Liu, J., Ren, R., Wen, J.R.: Dense text retrieval based on

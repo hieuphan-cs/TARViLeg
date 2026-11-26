@@ -85,10 +85,24 @@ KẾT QUẢ TRANSFORMATION:
         lr["passed"] = False
         lr["reason"] = f"{lr.get('reason', '')}{reason_suffix}".strip()
         reviewed["leakage_reduced"] = lr
-        reviewed["verdict"] = "no"
         old_fb = (reviewed.get("feedback_transform") or "").strip()
         auto_fb = "Cần loại bỏ hoàn toàn rò rỉ: " + "; ".join(leak_issues) + "."
         reviewed["feedback_transform"] = f"{old_fb} {auto_fb}".strip()
+
+    criteria_keys = (
+        "time_extraction_correct",
+        "target_time_correct",
+        "query_date_plausible",
+        "meaning_preserved",
+        "time_preserved",
+        "leakage_reduced",
+        "fluency",
+    )
+    all_passed = all(
+        isinstance(reviewed.get(k), dict) and reviewed[k].get("passed") is True
+        for k in criteria_keys
+    )
+    reviewed["verdict"] = "yes" if (all_passed and not leak_issues) else "no"
 
     record = dict(item)
     record['review'] = reviewed

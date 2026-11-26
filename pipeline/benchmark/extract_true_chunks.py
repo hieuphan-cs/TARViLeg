@@ -1,8 +1,16 @@
 import json
+import os
 import re
 import sqlite3
+import sys
 from collections import defaultdict
 from pathlib import Path
+
+try:
+    from pipeline.eval.temporal_resolver import RuleBasedTemporalResolver
+except ImportError:
+    sys.path.append(str(Path(__file__).resolve().parents[2]))
+    from pipeline.eval.temporal_resolver import RuleBasedTemporalResolver
 
 AMEND_PATH = Path("data/provision_amendments.json")
 
@@ -500,10 +508,14 @@ def run_step1():
         data = json.load(f)
     yes_samples = [x for x in data if x.get("review", {}).get("verdict") == "yes"]
 
+    strict_event_drop = os.environ.get("TARVILEG_STRICT_EVENT_DROP", "0") == "1"
     results = []
     mapped_count = 0
     total_chunks = 0
     event_preserved = 0
+    event_fallback_count = 0
+    dropped_ambiguous_events = 0
+    test_resolver = RuleBasedTemporalResolver()
 
     for item in yes_samples:
         pred_time, pub_time, ttype = resolve_dates(item)
@@ -526,11 +538,15 @@ def run_step1():
                 chunks_pub.extend(match_chunks(c, pub_time))
             chunks_pub = list(dict.fromkeys(chunks_pub))
             if len(chunks_pub) > len(chunks_pred):
+                if ttype == "event_time" and strict_event_drop:
+                    dropped_ambiguous_events += 1
+                    continue
                 target_time = pub_time
                 true_chunks = chunks_pub
                 if ttype == "event_time":
                     effective_type = "query_time"
                     fallback_to_pub = True
+                    event_fallback_count += 1
             else:
                 target_time = pred_time
                 true_chunks = chunks_pred
@@ -541,6 +557,7 @@ def run_step1():
             or item.get("question")
         ).strip()
         artifacts = detect_query_artifacts(query_text)
+        resolved_test = test_resolver.resolve(query_text, pub_time)
 
         record = {
             "id": item["id"],
@@ -548,10 +565,12 @@ def run_step1():
             "original_question": item.get("question", "").strip(),
             "domain": (item.get("category") or "").strip() or "Lĩnh vực khác",
             "target_time": target_time,
-            "predicted_target_time": pred_time,
+            "predicted_target_time": resolved_test["predicted_target_time"],
             "target_time_type": effective_type,
-            "stage1_predicted_type": ttype,
-            "stage1_predicted_time": pred_time,
+            "predicted_target_time_type": resolved_test["predicted_target_time_type"],
+            "temporal_resolver": resolved_test["resolver"],
+            "stage1_construction_time": pred_time,
+            "stage1_construction_type": ttype,
             "event_fallback_to_pub": fallback_to_pub,
             "published_at": pub_time,
             "answer": item["answer"],
@@ -572,7 +591,8 @@ def run_step1():
 
     print(
         f"Hoàn tất Bước 1: {mapped_count}/{len(yes_samples)} mẫu ánh xạ thành công "
-        f"({total_chunks} true chunks | event_time bảo toàn: {event_preserved}).",
+        f"({total_chunks} true chunks | event_time bảo toàn: {event_preserved} | "
+        f"event_fallback_to_pub: {event_fallback_count} | dropped_ambiguous_events: {dropped_ambiguous_events}).",
         flush=True,
     )
 

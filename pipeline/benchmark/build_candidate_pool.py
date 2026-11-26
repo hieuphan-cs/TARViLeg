@@ -3,9 +3,16 @@ import math
 import random
 import re
 import sqlite3
+import sys
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
+
+try:
+    from pipeline.eval.temporal_resolver import RuleBasedTemporalResolver
+except ImportError:
+    sys.path.append(str(Path(__file__).resolve().parents[2]))
+    from pipeline.eval.temporal_resolver import RuleBasedTemporalResolver
 
 AMEND_PATH = Path("data/provision_amendments.json")
 IN_PATH = Path("data/QA1_benchmark_step1.json")
@@ -190,11 +197,20 @@ def build_candidate_pool():
     sem_years_all = []
     temp_years_all = []
 
+    fallback_resolver = RuleBasedTemporalResolver()
     for item in gold_samples:
         qid = item["id"]
         query = item["query"]
         target_time = item["target_time"]
-        pred_time = item.get("predicted_target_time", target_time)
+        if item.get("temporal_resolver") and item.get("predicted_target_time"):
+            pred_time = item["predicted_target_time"]
+            pred_type = item.get("predicted_target_time_type", "query_time")
+            resolver_name = item["temporal_resolver"]
+        else:
+            res_t = fallback_resolver.resolve(query, item.get("published_at"))
+            pred_time = res_t["predicted_target_time"]
+            pred_type = res_t["predicted_target_time_type"]
+            resolver_name = res_t["resolver"]
         raw_true_ids = item["true"]
 
         true_cands = []
@@ -462,6 +478,8 @@ def build_candidate_pool():
             "target_time": target_time,
             "predicted_target_time": pred_time,
             "target_time_type": item.get("target_time_type", "query_time"),
+            "predicted_target_time_type": pred_type,
+            "temporal_resolver": resolver_name,
             "answer": item["answer"],
             "true_count": len(true_cands),
             "true": [c["chunk_id"] for c in true_cands],

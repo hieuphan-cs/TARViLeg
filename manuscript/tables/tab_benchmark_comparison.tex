@@ -3,7 +3,7 @@
 \caption{Comparison of \textbf{TARViLeg} against existing legal retrieval and temporal IR benchmarks. \textbf{Granularity} denotes the indexed unit; \textbf{Validity Scope} specifies whether temporal bounds are modeled at document or provision level; \textbf{Full-Corpus} indicates exhaustive search without candidate pre-pooling.}
 \label{tab:benchmark_comparison}
 \footnotesize
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{3.3pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llllllc@{}}
 \toprule
@@ -13,10 +13,10 @@ Zalo Legal~\cite{zalo_legal_retrieval} & Vietnam & Statute Retr.\ (61.4k arts.) 
 VLQA~\cite{nguyen2025vlqacomprehensivelargehighquality} & Vietnam & Legal QA (59.6k arts.) & Article & None & No & Yes \\
 ALQAC 2025~\cite{do2025alqac} & Vietnam & Statute Retr.\ \& QA & Article & None & No & Yes \\
 LeCaRDv2~\cite{li2024lecardv2} & China & Case Retr.\ (55.2k cases) & Full case & None & No & Yes \\
-LegalBench-RAG~\cite{pipitone2024legalbenchragbenchmarkretrievalaugmentedgeneration} & US & Contract / Doc RAG & Span/Chunk & None & No & No \\
+LegalBench-RAG~\cite{pipitone2024legalbenchragbenchmarkretrievalaugmentedgeneration} & US & Contract / Doc RAG & Span/Chunk & None & No & Full (714) / Mini \\
 ChronosLex~\cite{santosh2024chronoslex} & EU / US & Temporal Classification & Document & Timestamp & No & -- \\
-TEMPO~\cite{abdallah2026tempo} & Multi & Temporal Reasoning IR & Passage & Event time & Partial & Yes \\
-French Tax~\cite{cymbler2026temporalmisgrounding} & France & Versioned Tax RAG & Article & Document & Yes & Yes \\
+TEMPO~\cite{abdallah2026tempo} & Multi & Temp.\ Reasoning IR (1.65M docs) & Passage / Doc & Multi-period & Partial & Yes \\
+French Tax~\cite{cymbler2026temporalmisgrounding} & France & Versioned Tax RAG (32.4k art.-vers.) & Article & Article-version & Yes & Yes \\
 \midrule
 \textbf{TARViLeg (Ours)} & \textbf{Vietnam} & \textbf{Statute Retr.\ (93.3k docs; 3.12M chunks)} & \textbf{Point/Clause/Art.} & \textbf{Doc \& Prov.\ $[t_{\mathrm{eff}}, t_{\mathrm{exp}})$} & \textbf{Yes} & \textbf{Yes (3.12M)} \\
 \bottomrule

@@ -1,0 +1,22 @@
+\begin{table}[tbp]
+\centering
+\caption{Temporal noise-sensitivity ablation on \texttt{Hybrid-Lin (BGE-M3)} with provision-level validity ($N=433$, $3.12\text{M}$ chunks). Hard gating maximizes accuracy and achieves zero violations under Oracle $t_q^*$, whereas continuous soft decay outperforms hard gating on ranking relevance and joint utility (\textbf{HD-nDCG}) under both realistic upstream predictions ($\hat{t}_q$) and bounded date perturbations ($\pm 90$--$365$ days).}
+\label{tab:noise_ablation}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l rrrr rrrr rrrr@{}}
+\toprule
+\multirow{2}{*}{\textbf{Temporal Input Regime}} & \multicolumn{4}{c}{\textbf{Prov-Gated Hybrid (Hard)}} & \multicolumn{4}{c}{\textbf{Prov-HalfLifeDecay ($h=1.5$)}} & \multicolumn{4}{c}{\textbf{Prov-GaussDecay ($\sigma=1.0$)}} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9} \cmidrule(l){10-13}
+& \textbf{nDCG@10} & \textbf{HD-nDCG} & \textbf{R@100} & \textbf{TVR@10} & \textbf{nDCG@10} & \textbf{HD-nDCG} & \textbf{R@100} & \textbf{TVR@10} & \textbf{nDCG@10} & \textbf{HD-nDCG} & \textbf{R@100} & \textbf{TVR@10} \\
+\midrule
+Oracle ($t_q^*$) & \textbf{0.1616} & \textbf{0.1616} & \textbf{0.3946} & \textbf{0.0000} & 0.1608 & 0.1586 & 0.3939 & 0.0233 & 0.1589 & 0.1539 & 0.3890 & 0.0552 \\
+Perturbed ($\pm 90\text{d}$) & 0.1506 & 0.1484 & 0.3745 & \textbf{0.0372} & 0.1561 & \textbf{0.1528} & \textbf{0.3897} & 0.0462 & \textbf{0.1572} & 0.1517 & 0.3883 & 0.0718 \\
+Perturbed ($\pm 180\text{d}$) & 0.1493 & 0.1461 & 0.3612 & \textbf{0.0573} & 0.1523 & 0.1466 & 0.3788 & 0.0667 & \textbf{0.1552} & \textbf{0.1478} & \textbf{0.3859} & 0.0767 \\
+Perturbed ($\pm 365\text{d}$) & 0.1179 & 0.1135 & 0.2959 & \textbf{0.1300} & 0.1242 & 0.1179 & 0.3261 & 0.1307 & \textbf{0.1284} & \textbf{0.1213} & \textbf{0.3366} & 0.1360 \\
+Independent ($\hat{t}_q$) & 0.1368 & 0.1358 & 0.3415 & \textbf{0.0624} & 0.1448 & \textbf{0.1414} & \textbf{0.3606} & 0.0788 & \textbf{0.1454} & 0.1387 & 0.3590 & 0.1051 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

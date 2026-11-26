@@ -9,7 +9,7 @@ class Criterion(BaseModel):
 class ReviewOutput(BaseModel):
     time_extraction_correct: Criterion
     target_time_correct: Criterion
-    query_date_plausible: Criterion = Field(alias='query_data_plausible')
+    query_date_plausible: Criterion
     meaning_preserved: Criterion
     time_preserved: Criterion
     leakage_reduced: Criterion

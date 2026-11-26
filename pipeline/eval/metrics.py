@@ -79,6 +79,74 @@ def compute_map(ranked_ids, true_ids, k=100):
     return sum_prec / len(true_set)
 
 
+def compute_hit_at_k(ranked_ids, true_ids, k=10):
+    true_set = set(true_ids)
+    if not true_set:
+        return 0.0
+    return 1.0 if any(cid in true_set for cid in ranked_ids[:k]) else 0.0
+
+
+def compute_first_clean_hit_at_k(ranked_candidates, true_ids, target_time, k=10):
+    top_k = ranked_candidates[:k]
+    true_set = set(true_ids)
+    if not top_k or not true_set:
+        return 0.0
+    for c in top_k:
+        if c["chunk_id"] in true_set:
+            return 1.0
+        if not is_valid_at_time(target_time, c.get("effect_date"), c.get("expire_date"), c.get("dead_no_exp", False)):
+            return 0.0
+    return 0.0
+
+
+def compute_weighted_tvr(ranked_candidates, target_time, k=10):
+    top_k = ranked_candidates[:k]
+    if not top_k:
+        return 0.0
+    num = 0.0
+    den = 0.0
+    for i, c in enumerate(top_k, 1):
+        w = 1.0 / math.log2(i + 1)
+        den += w
+        if not is_valid_at_time(target_time, c.get("effect_date"), c.get("expire_date"), c.get("dead_no_exp", False)):
+            num += w
+    return num / den if den > 0 else 0.0
+
+
+def compute_ndcg_min(ranked_candidates, true_ids, target_time, k=10, penalty=0.25):
+    """Bounded signed-gain nDCG_min (Carmel et al., SIGIR 2022) in [0, 1]."""
+    top_k = ranked_candidates[:k]
+    true_set = set(true_ids)
+    if not top_k or not true_set:
+        return 0.0
+    m = len(top_k)
+    sdcg = 0.0
+    wdcg = 0.0
+    for i, c in enumerate(top_k, 1):
+        disc = 1.0 / math.log2(i + 1)
+        wdcg -= penalty * disc
+        if c["chunk_id"] in true_set:
+            gain = 1.0
+        elif is_valid_at_time(target_time, c.get("effect_date"), c.get("expire_date"), c.get("dead_no_exp", False)):
+            gain = 0.0
+        else:
+            gain = -penalty
+        sdcg += gain * disc
+    idcg = sum(1.0 / math.log2(i + 1) for i in range(1, min(m, len(true_set)) + 1))
+    denom = idcg - wdcg
+    if denom <= 0:
+        return 0.0
+    return max(0.0, min(1.0, (sdcg - wdcg) / denom))
+
+
+def compute_harm_discounted_ndcg(ranked_candidates, true_ids, target_time, k=10):
+    """Rank-weighted relevance penalized smoothly by rank-weighted temporal violations."""
+    ranked_ids = [c["chunk_id"] for c in ranked_candidates]
+    ndcg = compute_ndcg(ranked_ids, true_ids, k=k)
+    wtvr = compute_weighted_tvr(ranked_candidates, target_time, k=k)
+    return ndcg * (1.0 - wtvr)
+
+
 def compute_tvr(ranked_candidates, target_time, k=10):
     top_k = ranked_candidates[:k]
     if not top_k:
@@ -138,10 +206,15 @@ def evaluate_system(all_rankings, benchmark_data, return_per_query=False):
         "NDCG@5",
         "NDCG@10",
         "MRR@10",
+        "Hit@10",
         "Recall@10",
         "Recall@20",
         "Recall@100",
         "MAP@100",
+        "FirstCleanHit@10",
+        "HD_NDCG@10",
+        "nDCG_min@10",
+        "wTVR@10",
         "Success@10",
         "TVR@5",
         "TVR@10",
@@ -168,10 +241,15 @@ def evaluate_system(all_rankings, benchmark_data, return_per_query=False):
             "NDCG@5": compute_ndcg(ranked_ids, true_ids, k=5),
             "NDCG@10": compute_ndcg(ranked_ids, true_ids, k=10),
             "MRR@10": compute_mrr(ranked_ids, true_ids, k=10),
+            "Hit@10": compute_hit_at_k(ranked_ids, true_ids, k=10),
             "Recall@10": compute_recall(ranked_ids, true_ids, k=10),
             "Recall@20": compute_recall(ranked_ids, true_ids, k=20),
             "Recall@100": compute_recall(ranked_ids, true_ids, k=100),
             "MAP@100": compute_map(ranked_ids, true_ids, k=100),
+            "FirstCleanHit@10": compute_first_clean_hit_at_k(ranked_cands, true_ids, target_time, k=10),
+            "HD_NDCG@10": compute_harm_discounted_ndcg(ranked_cands, true_ids, target_time, k=10),
+            "nDCG_min@10": compute_ndcg_min(ranked_cands, true_ids, target_time, k=10),
+            "wTVR@10": compute_weighted_tvr(ranked_cands, target_time, k=10),
             "Success@10": compute_success_at_k(ranked_cands, true_ids, target_time, k=10),
             "TVR@5": compute_tvr(ranked_cands, target_time, k=5),
             "TVR@10": tvr10["TVR"],
@@ -196,7 +274,8 @@ def _safe_parse_date(date_str):
         return None
 
 
-def evaluate_stage1_predictions(benchmark_data):
+def evaluate_temporal_resolver(benchmark_data):
+    """Evaluate the independent test-time temporal resolver (predicted_target_time) against target_time."""
     def _eval_subset(items):
         n = len(items)
         if n == 0:
@@ -205,7 +284,7 @@ def evaluate_stage1_predictions(benchmark_data):
         errs = []
         for s in items:
             gold_t = str(s.get("target_time") or "")[:10]
-            pred_t = str(s.get("stage1_predicted_time") or s.get("predicted_target_time") or "")[:10]
+            pred_t = str(s.get("predicted_target_time") or s.get("published_at") or "")[:10]
             if gold_t == pred_t and len(gold_t) == 10:
                 ex_d += 1
             if gold_t[:7] == pred_t[:7] and len(gold_t) >= 7:
@@ -227,12 +306,17 @@ def evaluate_stage1_predictions(benchmark_data):
 
     n = len(benchmark_data)
     if n == 0:
-        return {"overall": _eval_subset([])}
+        return {"resolver_is_independent": False, "overall": _eval_subset([])}
+
+    is_indep = all(
+        bool(s.get("temporal_resolver")) and s.get("temporal_resolver") != "stage1_construction"
+        for s in benchmark_data
+    )
 
     tp = fp = fn = tn = 0
     for s in benchmark_data:
         g_type = s.get("target_time_type", "query_time")
-        p_type = s.get("stage1_predicted_type") or g_type
+        p_type = s.get("predicted_target_time_type") or s.get("stage1_predicted_type") or "query_time"
         if g_type == "event_time" and p_type == "event_time":
             tp += 1
         elif g_type != "event_time" and p_type == "event_time":
@@ -258,10 +342,16 @@ def evaluate_stage1_predictions(benchmark_data):
         "Event_F1": round(ev_f1, 4),
     })
     return {
+        "resolver_is_independent": is_indep,
         "overall": overall,
         "query_time": _eval_subset([s for s in benchmark_data if s.get("target_time_type") == "query_time"]),
         "event_time": _eval_subset([s for s in benchmark_data if s.get("target_time_type") == "event_time"]),
     }
+
+
+def evaluate_stage1_predictions(benchmark_data):
+    """Backward-compatible alias delegating to evaluate_temporal_resolver."""
+    return evaluate_temporal_resolver(benchmark_data)
 
 
 def paired_bootstrap_test(scores_a, scores_b, n_boot=2000, seed=42):

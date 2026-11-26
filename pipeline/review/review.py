@@ -37,6 +37,7 @@ class Review:
                 )
                 if hasattr(response, "parsed") and response.parsed:
                     return response.parsed.model_dump()
+                raise ValueError("Output does not match ReviewOutput schema")
             except Exception as e:
                 delay = self.delay * (2 ** (attempt - 1))
                 print(f"[Attempt {attempt}/{self.retry}] Review API error: {e}. Retrying in {delay}s...")

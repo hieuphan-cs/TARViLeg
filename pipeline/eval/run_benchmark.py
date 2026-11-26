@@ -5,12 +5,13 @@ from pathlib import Path
 import numpy as np
 
 from .metrics import (
-    evaluate_stage1_predictions,
     evaluate_system,
+    evaluate_temporal_resolver,
     holm_bonferroni_adjust,
     paired_bootstrap_test,
     wilcoxon_signed_rank_p,
 )
+from .temporal_resolver import RuleBasedTemporalResolver, build_perturbed_times
 from .models.bm25 import BM25Ranker, TFIDFRanker
 from .models.dense import DenseRanker
 from .models.hybrid import fuse_linear_matrices, fuse_rrf_matrices
@@ -67,7 +68,17 @@ def run_benchmark():
         chunk_texts = json.load(f)
 
     queries = [s["query"] for s in bench_data]
-    pred_times = [s.get("predicted_target_time") or s.get("published_at") or s["target_time"] for s in bench_data]
+    resolver = RuleBasedTemporalResolver()
+    pred_times = []
+    for s in bench_data:
+        if s.get("temporal_resolver") and s.get("temporal_resolver") != "stage1_construction" and s.get("predicted_target_time"):
+            pred_times.append(s["predicted_target_time"])
+        else:
+            res_t = resolver.resolve(s["query"], s.get("published_at"))
+            s["predicted_target_time"] = res_t["predicted_target_time"]
+            s["predicted_target_time_type"] = res_t["predicted_target_time_type"]
+            s["temporal_resolver"] = res_t["resolver"]
+            pred_times.append(res_t["predicted_target_time"])
     oracle_times = [s["target_time"] for s in bench_data]
     n_q = len(bench_data)
     n_c = len(corpus)
@@ -124,58 +135,71 @@ def run_benchmark():
         rand_rankings[s["id"]] = [corpus[j] for j in rng.sample(corpus_indices, min(100, n_c))]
 
     experiments = [
-        ("Random", "Reference", None, 0.0),
-        ("TF-IDF", "Sparse", scores_tfidf, t_tfidf),
-        ("BM25", "Sparse", scores_bm25, t_bm25),
-        ("mMiniLM-L12", "Dense (384-d)", scores_minilm, t_minilm),
-        ("BGE-M3", "Dense (1024-d)", scores_bge, t_bge),
-        ("Hybrid-RRF (mMiniLM)", "Hybrid", scores_rrf_minilm, t_bm25 + t_minilm),
-        ("Hybrid-Lin (mMiniLM)", "Hybrid", scores_lin_minilm, t_bm25 + t_minilm),
-        ("Hybrid-RRF (BGE-M3)", "Hybrid", scores_rrf_bge, t_bm25 + t_bge),
-        ("Hybrid-Lin (BGE-M3)", "Hybrid", scores_lin_bge, t_bm25 + t_bge),
-        ("TempPrompt (mMiniLM)", "Temp. Prompt", scores_minilm_tp, t_minilm),
-        ("TempPrompt (BGE-M3)", "Temp. Prompt", scores_bge_tp, t_bge),
-        ("GaussDecay (mMiniLM)", "Gaussian Decay (TEMPS-style)", apply_gaussian_decay_matrix(scores_minilm, pred_times, time_index, sigma=1.0, granularity="doc"), t_minilm),
-        ("GaussDecay (BGE-M3)", "Gaussian Decay (TEMPS-style)", apply_gaussian_decay_matrix(scores_bge, pred_times, time_index, sigma=1.0, granularity="doc"), t_bge),
-        ("HalfLifeDecay (BGE-M3)", "Half-Life Decay (TimelyRAG-style)", apply_halflife_decay_matrix(scores_bge, pred_times, time_index, half_life=1.5, granularity="doc"), t_bge),
-        ("Date-Gated BM25", "Doc-Gated (t_hat)", apply_date_gating_matrix(scores_bm25, pred_times, time_index, granularity="doc"), t_bm25),
-        ("Date-Gated mMiniLM", "Doc-Gated (t_hat)", apply_date_gating_matrix(scores_minilm, pred_times, time_index, granularity="doc"), t_minilm),
-        ("Date-Gated BGE-M3", "Doc-Gated (t_hat)", apply_date_gating_matrix(scores_bge, pred_times, time_index, granularity="doc"), t_bge),
-        ("Date-Gated Hybrid", "Doc-Gated (t_hat)", apply_date_gating_matrix(scores_lin_bge, pred_times, time_index, granularity="doc"), t_bm25 + t_bge),
-        ("Prov-Gated BM25", "Prov-Gated (t_hat)", apply_date_gating_matrix(scores_bm25, pred_times, time_index, granularity="provision"), t_bm25),
-        ("Prov-Gated mMiniLM", "Prov-Gated (t_hat)", apply_date_gating_matrix(scores_minilm, pred_times, time_index, granularity="provision"), t_minilm),
-        ("Prov-Gated BGE-M3", "Prov-Gated (t_hat)", apply_date_gating_matrix(scores_bge, pred_times, time_index, granularity="provision"), t_bge),
-        ("Prov-Gated Hybrid", "Prov-Gated (t_hat)", apply_date_gating_matrix(scores_lin_bge, pred_times, time_index, granularity="provision"), t_bm25 + t_bge),
+        ("Random", "Reference", "Text-Only", None, 0.0),
+        ("TF-IDF", "Sparse", "Text-Only", scores_tfidf, t_tfidf),
+        ("BM25", "Sparse", "Text-Only", scores_bm25, t_bm25),
+        ("mMiniLM-L12", "Dense (384-d)", "Text-Only", scores_minilm, t_minilm),
+        ("BGE-M3", "Dense (1024-d)", "Text-Only", scores_bge, t_bge),
+        ("Hybrid-RRF (mMiniLM)", "Hybrid", "Text-Only", scores_rrf_minilm, t_bm25 + t_minilm),
+        ("Hybrid-Lin (mMiniLM)", "Hybrid", "Text-Only", scores_lin_minilm, t_bm25 + t_minilm),
+        ("Hybrid-RRF (BGE-M3)", "Hybrid", "Text-Only", scores_rrf_bge, t_bm25 + t_bge),
+        ("Hybrid-Lin (BGE-M3)", "Hybrid", "Text-Only", scores_lin_bge, t_bm25 + t_bge),
+        ("TempPrompt (mMiniLM)", "Temp. Prompt", "Text-Only", scores_minilm_tp, t_minilm),
+        ("TempPrompt (BGE-M3)", "Temp. Prompt", "Text-Only", scores_bge_tp, t_bge),
+        ("GaussDecay (mMiniLM)", "Doc GaussDecay", "Metadata-Aware (Doc)", apply_gaussian_decay_matrix(scores_minilm, pred_times, time_index, sigma=1.0, granularity="doc"), t_minilm),
+        ("GaussDecay (BGE-M3)", "Doc GaussDecay", "Metadata-Aware (Doc)", apply_gaussian_decay_matrix(scores_bge, pred_times, time_index, sigma=1.0, granularity="doc"), t_bge),
+        ("HalfLifeDecay (BGE-M3)", "Doc HalfLifeDecay", "Metadata-Aware (Doc)", apply_halflife_decay_matrix(scores_bge, pred_times, time_index, half_life=1.5, granularity="doc"), t_bge),
+        ("Prov-GaussDecay (BGE-M3)", "Prov GaussDecay", "Metadata-Aware (Provision)", apply_gaussian_decay_matrix(scores_bge, pred_times, time_index, sigma=1.0, granularity="provision"), t_bge),
+        ("Prov-HalfLifeDecay (BGE-M3)", "Prov HalfLifeDecay", "Metadata-Aware (Provision)", apply_halflife_decay_matrix(scores_bge, pred_times, time_index, half_life=1.5, granularity="provision"), t_bge),
+        ("Prov-GaussDecay (Hybrid)", "Prov GaussDecay", "Metadata-Aware (Provision)", apply_gaussian_decay_matrix(scores_lin_bge, pred_times, time_index, sigma=1.0, granularity="provision"), t_bm25 + t_bge),
+        ("Prov-HalfLifeDecay (Hybrid)", "Prov HalfLifeDecay", "Metadata-Aware (Provision)", apply_halflife_decay_matrix(scores_lin_bge, pred_times, time_index, half_life=1.5, granularity="provision"), t_bm25 + t_bge),
+        ("Date-Gated BM25", "Doc-Gated (t_hat)", "Metadata-Aware (Doc)", apply_date_gating_matrix(scores_bm25, pred_times, time_index, granularity="doc"), t_bm25),
+        ("Date-Gated mMiniLM", "Doc-Gated (t_hat)", "Metadata-Aware (Doc)", apply_date_gating_matrix(scores_minilm, pred_times, time_index, granularity="doc"), t_minilm),
+        ("Date-Gated BGE-M3", "Doc-Gated (t_hat)", "Metadata-Aware (Doc)", apply_date_gating_matrix(scores_bge, pred_times, time_index, granularity="doc"), t_bge),
+        ("Date-Gated Hybrid", "Doc-Gated (t_hat)", "Metadata-Aware (Doc)", apply_date_gating_matrix(scores_lin_bge, pred_times, time_index, granularity="doc"), t_bm25 + t_bge),
+        ("Prov-Gated BM25", "Prov-Gated (t_hat)", "Metadata-Aware (Provision)", apply_date_gating_matrix(scores_bm25, pred_times, time_index, granularity="provision"), t_bm25),
+        ("Prov-Gated mMiniLM", "Prov-Gated (t_hat)", "Metadata-Aware (Provision)", apply_date_gating_matrix(scores_minilm, pred_times, time_index, granularity="provision"), t_minilm),
+        ("Prov-Gated BGE-M3", "Prov-Gated (t_hat)", "Metadata-Aware (Provision)", apply_date_gating_matrix(scores_bge, pred_times, time_index, granularity="provision"), t_bge),
+        ("Prov-Gated Hybrid", "Prov-Gated (t_hat)", "Metadata-Aware (Provision)", apply_date_gating_matrix(scores_lin_bge, pred_times, time_index, granularity="provision"), t_bm25 + t_bge),
     ]
 
     all_results = {}
     per_query_store = {}
     table_rows = []
-    for name, family, mat, base_sec in experiments:
+    for name, family, input_group, mat, base_sec in experiments:
         t_eval0 = time.time()
         rankings = rand_rankings if mat is None else extract_top_k_rankings(mat, bench_data, corpus, top_k=100)
         res, pq = evaluate_system(rankings, bench_data, return_per_query=True)
         latency_ms = round(((base_sec + (time.time() - t_eval0)) / n_q) * 1000, 2)
         res["Latency_ms"] = latency_ms
         res["Family"] = family
+        res["Input_Group"] = input_group
         all_results[name] = res
         per_query_store[name] = pq
         table_rows.append(
-            f"| {name:<21} | {family:<18} | {res['NDCG@5']:.4f} | {res['NDCG@10']:.4f} "
-            f"| {res['MRR@10']:.4f} | {res['Recall@10']:.4f} | {res['Recall@20']:.4f} | {res['Recall@100']:.4f} "
-            f"| {res['MAP@100']:.4f} | {res['Success@10']:.4f} | {res['TVR@5']:.4f} | {res['TVR@10']:.4f} "
-            f"| {res['TVR@10_expired']:.4f}/{res['TVR@10_premature']:.4f}/{res['TVR@10_partial_amend']:.4f} "
-            f"| {res['TCR']:.4f} | {latency_ms:>5.1f} |"
+            f"| {name:<27} | {input_group:<25} | {res['NDCG@10']:.4f} | {res['Hit@10']:.4f} "
+            f"| {res['FirstCleanHit@10']:.4f} | {res['HD_NDCG@10']:.4f} | {res['nDCG_min@10']:.4f} "
+            f"| {res['Success@10']:.4f} | {res['TVR@10']:.4f} | {res['wTVR@10']:.4f} | {res['TCR']:.4f} | {latency_ms:>5.1f} |"
         )
         print(
-            f"Done: {name:<21} | NDCG@10: {res['NDCG@10']:.4f} | Succ@10: {res['Success@10']:.4f} "
-            f"| R@100: {res['Recall@100']:.4f} | TVR@10: {res['TVR@10']:.4f} "
-            f"(E/P/A={res['TVR@10_expired']:.3f}/{res['TVR@10_premature']:.3f}/{res['TVR@10_partial_amend']:.3f})",
+            f"Done: {name:<27} | NDCG@10: {res['NDCG@10']:.4f} | Hit@10: {res['Hit@10']:.4f} "
+            f"| FCH@10: {res['FirstCleanHit@10']:.4f} | HD-NDCG: {res['HD_NDCG@10']:.4f} "
+            f"| nDCG_min: {res['nDCG_min@10']:.4f} | TVR@10: {res['TVR@10']:.4f}",
             flush=True,
         )
 
-    # Decoupled Evaluation 1: Stage-1 Temporal Resolution Metrics
-    stage1_eval = evaluate_stage1_predictions(bench_data)
+    # Decoupled Evaluation 1: Independent Test-Time Temporal Resolution Metrics
+    stage1_eval = evaluate_temporal_resolver(bench_data)
+    aq_exact = sum(
+        1 for s in bench_data
+        if str(s.get("target_time") or "")[:10] == str(s.get("published_at") or "")[:10]
+    )
+    aq_reg = sum(1 for s in bench_data if s.get("target_time_type") != "event_time")
+    stage1_eval["always_query_time_baseline"] = {
+        "N": n_q,
+        "Exact_Day": round(aq_exact / max(n_q, 1), 4),
+        "Regime_Acc": round(aq_reg / max(n_q, 1), 4),
+    }
 
     # Decoupled Evaluation 2: Oracle Valid-Slice Upper Bound (Pure Semantic within M_valid(t*))
     oracle_slice_specs = [
@@ -224,11 +248,43 @@ def run_benchmark():
             f"| {res_qt['NDCG@10']:.4f} | {res_ev['NDCG@10']:.4f} | {res_am['NDCG@10']:.4f} | {res_cf['NDCG@10']:.4f} |"
         )
 
-    # Paired Significance Tests vs Hybrid-Lin (BGE-M3) and Date-Gated Hybrid
+    # Temporal Noise-Sensitivity Ablation (+/- 90d, 180d, 365d)
+    pub_only_times = [str(s.get("published_at") or oracle_times[i])[:10] for i, s in enumerate(bench_data)]
+    noise_regimes = [
+        ("Always-QueryTime (pub)", pub_only_times),
+        ("Independent (t_hat)", pred_times),
+        ("Perturbed (+-90d)", build_perturbed_times(oracle_times, 90, seed=42)),
+        ("Perturbed (+-180d)", build_perturbed_times(oracle_times, 180, seed=42)),
+        ("Perturbed (+-365d)", build_perturbed_times(oracle_times, 365, seed=42)),
+        ("Oracle (t*)", oracle_times),
+    ]
+    noise_robustness_results = {}
+    noise_rows = []
+    for reg_lbl, t_list in noise_regimes:
+        m_gated = apply_date_gating_matrix(scores_lin_bge, t_list, time_index, granularity="provision")
+        m_half = apply_halflife_decay_matrix(scores_lin_bge, t_list, time_index, half_life=1.5, granularity="provision")
+        m_gauss = apply_gaussian_decay_matrix(scores_lin_bge, t_list, time_index, sigma=1.0, granularity="provision")
+        r_g = evaluate_system(extract_top_k_rankings(m_gated, bench_data, corpus, top_k=100), bench_data)
+        r_h = evaluate_system(extract_top_k_rankings(m_half, bench_data, corpus, top_k=100), bench_data)
+        r_gs = evaluate_system(extract_top_k_rankings(m_gauss, bench_data, corpus, top_k=100), bench_data)
+        noise_robustness_results[reg_lbl] = {
+            "Prov-Gated Hybrid": r_g,
+            "Prov-HalfLifeDecay (Hybrid)": r_h,
+            "Prov-GaussDecay (Hybrid)": r_gs,
+        }
+        noise_rows.append(
+            f"| {reg_lbl:<20} | {r_g['NDCG@10']:.4f} / {r_g['HD_NDCG@10']:.4f} / {r_g['TVR@10']:.4f} "
+            f"| {r_h['NDCG@10']:.4f} / {r_h['HD_NDCG@10']:.4f} / {r_h['TVR@10']:.4f} "
+            f"| {r_gs['NDCG@10']:.4f} / {r_gs['HD_NDCG@10']:.4f} / {r_gs['TVR@10']:.4f} |"
+        )
+
+    # Paired Significance Tests
     sig_pairs = [
         ("Prov-Gated Hybrid", "Hybrid-Lin (BGE-M3)"),
         ("Prov-Gated Hybrid", "Date-Gated Hybrid"),
+        ("Prov-Gated Hybrid", "Prov-HalfLifeDecay (Hybrid)"),
         ("Prov-Gated Hybrid", "HalfLifeDecay (BGE-M3)"),
+        ("Prov-HalfLifeDecay (Hybrid)", "Hybrid-Lin (BGE-M3)"),
         ("Date-Gated Hybrid", "Hybrid-Lin (BGE-M3)"),
     ]
     sig_results = []
@@ -236,7 +292,7 @@ def run_benchmark():
     for cand_m, base_m in sig_pairs:
         if cand_m not in per_query_store or base_m not in per_query_store:
             continue
-        for metric_k in ("NDCG@10", "Success@10", "TVR@10"):
+        for metric_k in ("NDCG@10", "Hit@10", "FirstCleanHit@10", "HD_NDCG@10", "nDCG_min@10", "TVR@10", "Success@10"):
             boot = paired_bootstrap_test(per_query_store[cand_m][metric_k], per_query_store[base_m][metric_k])
             wp = wilcoxon_signed_rank_p(per_query_store[cand_m][metric_k], per_query_store[base_m][metric_k])
             sig_results.append({
@@ -252,8 +308,8 @@ def run_benchmark():
         rec["holm_p"] = adj_p
 
     header = (
-        "| Method                | Family             | NDCG@5 | NDCG@10 | MRR@10 | R@10   | R@20   | R@100  | MAP@100 | Succ@10 | TVR@5  | TVR@10 | TVR E/P/A           | TCR    | ms    |"
-        "\n|:----------------------|:-------------------|:-------|:--------|:-------|:-------|:-------|:-------|:--------|:--------|:-------|:-------|:--------------------|:-------|:------|"
+        "| Method                      | Input Group               | NDCG@10 | Hit@10 | FCH@10 | HD-NDCG | nDCG_min | Succ@10 | TVR@10 | wTVR@10 | TCR    | ms    |"
+        "\n|:----------------------------|:--------------------------|:--------|:-------|:-------|:--------|:---------|:--------|:-------|:--------|:-------|:------|"
     )
     full_table = header + "\n" + "\n".join(table_rows)
 
@@ -262,6 +318,12 @@ def run_benchmark():
         "\n|:-------------------------------------|:---------|:--------|:--------|:--------|:--------|:-----------|:-------------|"
     )
     ab_table = ab_header + "\n" + "\n".join(ablation_rows)
+
+    noise_header = (
+        "| Temporal Regime      | Prov-Gated (NDCG/HD/TVR) | Prov-HalfLife (NDCG/HD/TVR) | Prov-Gauss (NDCG/HD/TVR) |"
+        "\n|:---------------------|:-------------------------|:----------------------------|:-------------------------|"
+    )
+    noise_table = noise_header + "\n" + "\n".join(noise_rows)
 
     payload = {
         "meta": {
@@ -276,6 +338,7 @@ def run_benchmark():
         "main_results": all_results,
         "oracle_valid_slice_results": oracle_valid_results,
         "ablation_results": ablation_results,
+        "noise_robustness_results": noise_robustness_results,
         "significance_tests": sig_results,
     }
     with open(results_json, "w", encoding="utf-8") as f:
@@ -288,14 +351,17 @@ def run_benchmark():
             f"`amendment_sensitive`: {len(amend_subset)}, `citation_free`: {len(cit_free_subset)}) | "
             f"Shared Corpus Size: **{n_c}** provision chunks | Retrieval Depth: **K=100**\n\n"
         )
-        f.write("## Main Retrieval Leaderboard (Using Predicted Reference Date)\n\n")
+        f.write("## Main Retrieval Leaderboard (Using Independent Predicted Reference Date)\n\n")
         f.write(full_table + "\n\n")
         f.write("## Ablation & Slice Breakdown\n\n")
-        f.write(ab_table + "\n")
+        f.write(ab_table + "\n\n")
+        f.write("## Temporal Noise-Sensitivity Ablation\n\n")
+        f.write(noise_table + "\n")
 
     print("\n" + "=" * 95)
     print(full_table)
     print("\n" + ab_table)
+    print("\n" + noise_table)
     print("=" * 95 + "\n")
 
 

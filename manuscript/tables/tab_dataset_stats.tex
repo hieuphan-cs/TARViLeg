@@ -1,6 +1,6 @@
-\begin{table}[t]
+\begin{table}[tbp]
 \centering
-\caption{Summary statistics of the \textbf{TARViLeg} statutory corpus, provision-level amendment graph, and full-corpus evaluation benchmark ($N = 572$ queries; $3,116,805$ chunks).}
+\caption{Summary statistics of the \textbf{TARViLeg} statutory corpus, provision-level amendment graph, and citation-free full-corpus evaluation benchmark ($N = 433$ queries; $3,116,805$ chunks).}
 \label{tab:dataset_stats}
 \footnotesize
 \setlength{\tabcolsep}{6pt}
@@ -22,16 +22,18 @@ Provision-level chunk expiration overrides mapped & 52,127 \\
 \quad Breakdown (Modify / Repeal / Replace / Suspend) & 36,236 / 12,939 / 2,909 / 43 \\
 Amended base statutes / Article amendment chains & 6,293 / 17,670 \\
 \midrule
-\multicolumn{2}{@{}l}{\textit{Grounded Full-Corpus Evaluation Benchmark}} \\
-Grounded evaluation queries ($N$) & 572 \\
-\quad \texttt{query\_time} vs.\ \texttt{event\_time} regime split & 475 (83.0\%) / 97 (17.0\%) \\
-\quad Amendment-sensitive queries & 196 (34.3\%) \\
-\quad Stage-1 predicted vs.\ true date divergence ($\hat{t}_q \neq t_q^*$) & 30 (5.2\%) \\
-Verified query--provision relevance pairs ($q, p$) & 4,665 \\
-\quad Mean target chunks per query / Unique true chunks & 8.16 / 2,969 \\
-\quad Unique governing base statutes cited & 230 \\
-\quad Mean normalized query length (words) & 139.2 \\
-\quad Regulatory domains (Fin / Lab / Con / Cul / Soc) & 145 / 140 / 137 / 81 / 69 \\
+\multicolumn{2}{@{}l}{\textit{Citation-Free Full-Corpus Evaluation Benchmark}} \\
+Stratified inquiry pool (2021--2026) / Stage-3 accepted & 960 / 941 \\
+Grounded evaluation queries ($N$) & 433 \\
+\quad Consultation years ('21 / '22 / '23 / '24 / '25 / '26) & 41 / 69 / 77 / 72 / 79 / 95 \\
+\quad \texttt{query\_time} vs.\ \texttt{event\_time} regime split & 368 (85.0\%) / 65 (15.0\%) \\
+\quad Amendment-sensitive queries & 242 (55.9\%) \\
+\quad Citation-free (\texttt{no\_docnum\_no\_art} / \texttt{strict\_free}) & 433 (100\%) / 256 (59.1\%) \\
+Verified query--provision relevance pairs ($q, p$) & 3,806 \\
+\quad Mean target chunks per query / Unique true chunks & 8.79 / 2,740 \\
+\quad Unique governing statutes / 2021--2026 cited chunks & 269 / 1,452 \\
+\quad Mean length (orig.\ / rewritten words; Jaccard overlap) & 150.0 / 135.7 (0.410) \\
+\quad Regulatory domains (Lab / Fin / Con / Cul / Soc / Oth) & 115 / 113 / 104 / 54 / 38 / 9 \\
 \bottomrule
 \end{tabularx}
 \end{table}

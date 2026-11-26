@@ -53,8 +53,10 @@ class CorpusTimeIndex:
         return np.maximum(fut_gap, exp_gap).astype(np.float32)
 
 
-def compute_temporal_distance_years(target_time_str, effect_str, expire_str):
+def compute_temporal_distance_years(target_time_str, effect_str, expire_str, dead_no_exp=False):
     if not target_time_str or not effect_str:
+        return 5.0
+    if dead_no_exp and not expire_str:
         return 5.0
     try:
         t_target = datetime.strptime(target_time_str[:10], "%Y-%m-%d")
@@ -70,9 +72,11 @@ def compute_temporal_distance_years(target_time_str, effect_str, expire_str):
         return 5.0
 
 
-def compute_temporal_state(target_time_str, effect_str, expire_str):
+def compute_temporal_state(target_time_str, effect_str, expire_str, dead_no_exp=False):
     if not target_time_str or not effect_str:
         return "unknown", 5.0
+    if dead_no_exp and not expire_str:
+        return "expired", 5.0
     try:
         t_target = datetime.strptime(target_time_str[:10], "%Y-%m-%d")
         t_eff = datetime.strptime(effect_str[:10], "%Y-%m-%d")
@@ -135,7 +139,8 @@ class HardFilterRanker:
         for c, s in base_ranked:
             eff = c.get("doc_effect_date") if self.granularity == "doc" else c.get("effect_date")
             exp = c.get("doc_expire_date") if self.granularity == "doc" else c.get("expire_date")
-            if is_valid_at_time(target_time, eff or c.get("effect_date"), exp):
+            dead = bool(c.get("dead_no_exp", False))
+            if is_valid_at_time(target_time, eff or c.get("effect_date"), exp, dead_no_exp=dead):
                 valid_cands.append((c, s))
             else:
                 invalid_cands.append((c, s - 1000.0))
@@ -143,14 +148,18 @@ class HardFilterRanker:
 
 
 class TEMPSGaussianRanker:
-    def __init__(self, base_ranker, sigma=1.0):
+    def __init__(self, base_ranker, sigma=1.0, granularity="provision"):
         self.base_ranker = base_ranker
         self.sigma = sigma
+        self.granularity = granularity
 
     def rank(self, query, target_time, candidates):
         adjusted = []
         for c, s in self.base_ranker.rank(query, candidates):
-            dist = compute_temporal_distance_years(target_time, c.get("effect_date"), c.get("expire_date"))
+            eff = (c.get("doc_effect_date") or c.get("effect_date")) if self.granularity == "doc" else c.get("effect_date")
+            exp = c.get("doc_expire_date") if self.granularity == "doc" else c.get("expire_date")
+            dead = bool(c.get("dead_no_exp", False))
+            dist = compute_temporal_distance_years(target_time, eff, exp, dead_no_exp=dead)
             kernel = math.exp(-(dist**2) / (2.0 * (self.sigma**2)))
             adjusted.append((c, max(s, 1e-4) * kernel))
         adjusted.sort(key=lambda x: x[1], reverse=True)
@@ -158,14 +167,18 @@ class TEMPSGaussianRanker:
 
 
 class TimelyRAGRanker:
-    def __init__(self, base_ranker, half_life_years=1.5):
+    def __init__(self, base_ranker, half_life_years=1.5, granularity="provision"):
         self.base_ranker = base_ranker
         self.half_life_years = half_life_years
+        self.granularity = granularity
 
     def rank(self, query, target_time, candidates):
         adjusted = []
         for c, s in self.base_ranker.rank(query, candidates):
-            dist = compute_temporal_distance_years(target_time, c.get("effect_date"), c.get("expire_date"))
+            eff = (c.get("doc_effect_date") or c.get("effect_date")) if self.granularity == "doc" else c.get("effect_date")
+            exp = c.get("doc_expire_date") if self.granularity == "doc" else c.get("expire_date")
+            dead = bool(c.get("dead_no_exp", False))
+            dist = compute_temporal_distance_years(target_time, eff, exp, dead_no_exp=dead)
             decay = 0.5 ** (dist / self.half_life_years)
             adjusted.append((c, max(s, 1e-4) * decay))
         adjusted.sort(key=lambda x: x[1], reverse=True)
@@ -212,7 +225,8 @@ class TARViLegRanker:
         return bonus
 
     def _temporal_kernel(self, target_time, cand):
-        state, delta = compute_temporal_state(target_time, cand.get("effect_date"), cand.get("expire_date"))
+        dead = bool(cand.get("dead_no_exp", False))
+        state, delta = compute_temporal_state(target_time, cand.get("effect_date"), cand.get("expire_date"), dead_no_exp=dead)
         if state == "valid":
             return 1.0
         if state == "future":

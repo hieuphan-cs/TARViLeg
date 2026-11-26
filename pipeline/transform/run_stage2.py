@@ -38,6 +38,32 @@ def check_transform_leakage(text: str) -> list[str]:
     return issues
 
 
+RE_TEMPORAL_KEEP = re.compile(
+    r"(?:\b\d{1,2}[/\-\.]\d{1,2}[/\-\.](?:19|20)\d{2}\b|\b\d{1,2}[/\-\.](?:19|20)\d{2}\b|"
+    r"\b(?:19|20)\d{2}\b|\b(?:ngày|tháng|năm|hiện\s+nay|hiện\s+tại|bây\s+giờ|"
+    r"trước\s+đây|vừa\s+qua|dịch|từ\s+khi|sau\s+khi|trước\s+khi)\b)",
+    re.IGNORECASE,
+)
+
+
+def sanitize_must_keep_time_expr(text: str) -> str | None:
+    """Strip legal document numbers/titles from mixed expressions while preserving real temporal phrases."""
+    raw = (text or "").strip()
+    if not raw:
+        return None
+    if not check_transform_leakage(raw):
+        return raw
+    cleaned = raw
+    for pat in (RE_LEAK_DOCNUM, RE_LEAK_PROVISION, RE_LEAK_ISO, RE_LEAK_LAWNUM):
+        cleaned = pat.sub(" ", cleaned)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip(" ,.;:-()")
+    if not cleaned or check_transform_leakage(cleaned):
+        return None
+    if not RE_TEMPORAL_KEEP.search(cleaned):
+        return None
+    return cleaned
+
+
 def load_processed_ids(output_path: Path) -> set[str]:
     processed_ids = set()
     if not output_path.exists():
@@ -71,11 +97,18 @@ def process_item(item: dict, transformer: Transformation):
     # Bỏ cả các biểu thức là số hiệu văn bản hoặc Điều/Khoản/Điểm (Stage 1 đôi khi coi là mốc thời gian
     # vì có năm, ví dụ 10/2019/TT-BXD): giữ chúng sẽ mâu thuẫn với quy tắc 3 của prompt (loại bỏ số hiệu).
     src = f'{title} {question}'.lower()
-    time_exprs = [
-        te['text'] for te in item.get('extraction', {}).get('time_expressions', [])
-        if (te.get('role') != 'query_context' or te['text'].lower() in src)
-        and not check_transform_leakage(te['text'])
-    ]
+    time_exprs = []
+    seen_exprs = set()
+    for te in item.get('extraction', {}).get('time_expressions', []):
+        raw_t = (te.get('text') or '').strip()
+        if not raw_t:
+            continue
+        if te.get('role') == 'query_context' and raw_t.lower() not in src:
+            continue
+        safe_t = sanitize_must_keep_time_expr(raw_t)
+        if safe_t and safe_t.lower() not in seen_exprs:
+            seen_exprs.add(safe_t.lower())
+            time_exprs.append(safe_t)
     time_exprs_str = '\n'.join(f'- {t}' for t in time_exprs) if time_exprs else '(Không có)'
     base_content = f'Tiêu đề: {title}\nCâu hỏi: {question}\nBIỂU THỨC THỜI GIAN PHẢI GIỮ:\n{time_exprs_str}'
 

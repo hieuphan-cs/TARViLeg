@@ -1,7 +1,8 @@
 import json
+import os
+import re
 import time
 from datetime import datetime
-import os
 from pathlib import Path
 from tqdm import tqdm
 
@@ -74,6 +75,59 @@ def normalize_target_time(raw_time: str | None, fallback_iso: str | None) -> str
     return fallback_iso[:10] if fallback_iso else None
 
 
+RE_STAGE1_DOCNUM = re.compile(r"\b\d+/\d{4}/[A-ZĐa-zđ0-9\-]+|\b\d{4}/[A-ZĐ\-]+", re.IGNORECASE)
+RE_STAGE1_PROVISION = re.compile(r"\b(?:Điều|Khoản|Điểm)\s+\d+", re.IGNORECASE)
+RE_STAGE1_LAWNUM = re.compile(
+    r"\b(?:Luật|Bộ\s+luật|Nghị\s+định|Thông\s+tư|Quyết\s+định|Nghị\s+quyết)\s+(?:số\s+)?\d+",
+    re.IGNORECASE,
+)
+RE_STAGE1_LAW_YEAR = re.compile(
+    r"\b(?:Bộ\s+luật|Luật|Nghị\s+định|Thông\s+tư|Quyết\s+định|Nghị\s+quyết)\s+[^\d,\.\n]{2,60}?(?:năm\s+)?(?:19|20)\d{2}\b",
+    re.IGNORECASE,
+)
+RE_STAGE1_TEMPORAL_SIGNAL = re.compile(
+    r"\b(?:\d{1,2}[/\-\.]\d{1,2}[/\-\.](?:19|20)\d{2}|\d{1,2}[/\-\.](?:19|20)\d{2}|"
+    r"(?:ngày|tháng|năm|quý|giai\s+đoạn|hiện\s+nay|hiện\s+tại|bây\s+giờ|hiện\s+hành|"
+    r"trước\s+đây|vừa\s+qua|sắp\s+tới|từ\s+khi|sau\s+khi|trước\s+khi|đến\s+nay)\b|"
+    r"(?:19|20)\d{2})",
+    re.IGNORECASE,
+)
+
+
+def sanitize_time_expressions(extracted: dict, question: str, pub_iso: str | None) -> dict:
+    """Drop leaked header published_at and bare legal citation tokens from Stage 1 time_expressions."""
+    if not isinstance(extracted, dict):
+        return extracted
+    q_low = (question or "").lower()
+    cleaned = []
+    seen = set()
+    for te in extracted.get("time_expressions") or []:
+        if not isinstance(te, dict):
+            continue
+        raw_text = (te.get("text") or "").strip()
+        if not raw_text:
+            continue
+        low = raw_text.lower()
+        if "ngày đăng câu hỏi" in low and "ngày đăng câu hỏi" not in q_low:
+            continue
+        if pub_iso and pub_iso.lower() in low and pub_iso.lower() not in q_low:
+            continue
+        stripped = RE_STAGE1_DOCNUM.sub(" ", raw_text)
+        stripped = RE_STAGE1_PROVISION.sub(" ", stripped)
+        stripped = RE_STAGE1_LAWNUM.sub(" ", stripped)
+        stripped = RE_STAGE1_LAW_YEAR.sub(" ", stripped)
+        stripped = re.sub(r"[\s,.;:()\-]+", " ", stripped).strip()
+        if not stripped or not RE_STAGE1_TEMPORAL_SIGNAL.search(stripped):
+            continue
+        key = low
+        if key not in seen:
+            seen.add(key)
+            cleaned.append(te)
+    out = dict(extracted)
+    out["time_expressions"] = cleaned
+    return out
+
+
 def process_item(item: dict, extractor: Extraction):
     question = item.get('question', '').strip()
     pub_raw = item.get('published_at', '')
@@ -83,6 +137,7 @@ def process_item(item: dict, extractor: Extraction):
     extracted = extractor.generate(content)
     if not extracted:
         return None
+    extracted = sanitize_time_expressions(extracted, question, pub_iso)
     target_time = extracted.get('target_time')
 
     if target_time:

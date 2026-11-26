@@ -13,8 +13,9 @@ Nhiệm vụ của bạn là đọc câu hỏi của người dùng, phân tích
 
 ## 1. Biểu thức thời gian (`time_expressions`)
 
-Liệt kê MỌI biểu thức chỉ thời gian xuất hiện trong câu hỏi. Trường `text` phải chép **NGUYÊN VĂN, đúng từng ký tự**:
+CHỈ trích xuất các biểu thức thời gian xuất hiện **NGUYÊN VĂN bên trong phần `Câu hỏi`**; **TUYỆT ĐỐI KHÔNG** chép dòng tiêu đề `Ngày đăng câu hỏi: YYYY-MM-DD` vào `time_expressions` (ngày đăng chỉ dùng để xác định `query_time` ở Mục 2). Trường `text` phải chép **NGUYÊN VĂN, đúng từng ký tự**:
 
+- **KHÔNG** đưa số hiệu văn bản, tên văn bản kèm năm, hoặc ký hiệu điều luật (`85/2023/NĐ-CP`, `10/2019/TT-BXD`, `Luật Đất đai 2024`, `Điều 15`) vào `time_expressions`.
 - **BẮT BUỘC giữ lại các từ quan hệ**: "trước ngày 01 tháng 07 năm 2010", "sau năm 2015", "kể từ ngày 01/01/2020", "từ năm 2012 đến 2017". Không được cắt thành mỗi "01/07/2010".
 - `kind`:
   - `"absolute"`: Mọi mốc hoặc khoảng thời gian gắn với ngày/tháng/năm cụ thể trên lịch (kể cả có từ quan hệ).

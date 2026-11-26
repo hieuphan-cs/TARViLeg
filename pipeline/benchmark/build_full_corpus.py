@@ -2,8 +2,15 @@ import gzip
 import json
 import os
 import sqlite3
+import sys
 import time
 from pathlib import Path
+
+try:
+    from pipeline.eval.temporal_resolver import RuleBasedTemporalResolver
+except ImportError:
+    sys.path.append(str(Path(__file__).resolve().parents[2]))
+    from pipeline.eval.temporal_resolver import RuleBasedTemporalResolver
 
 AMEND_PATH = Path("data/provision_amendments.json")
 STEP1_PATH = Path("data/QA1_benchmark_step1.json")
@@ -102,6 +109,7 @@ def build_full_corpus_bundle():
     # Build clean TARViLeg_benchmark.json with ALL valid ground-truth provisions (no [:15] cap)
     bench_records = []
     all_true_cids = set()
+    fallback_resolver = RuleBasedTemporalResolver()
     for item in step1_data:
         if not item.get("in_corpus") or not item.get("true"):
             continue
@@ -146,6 +154,16 @@ def build_full_corpus_bundle():
         is_amend_sens = any(
             (p["doc_id"] in amended_doc_ids) or p["provision_amended"] for p in true_provs
         )
+        if item.get("temporal_resolver") and item.get("predicted_target_time"):
+            pred_t = item["predicted_target_time"]
+            pred_type = item.get("predicted_target_time_type", "query_time")
+            resolver_name = item["temporal_resolver"]
+        else:
+            res_t = fallback_resolver.resolve(item["query"], item.get("published_at"))
+            pred_t = res_t["predicted_target_time"]
+            pred_type = res_t["predicted_target_time_type"]
+            resolver_name = res_t["resolver"]
+
         bench_records.append({
             "id": str(item["id"]),
             "query": item["query"],
@@ -153,10 +171,12 @@ def build_full_corpus_bundle():
             "domain": item.get("domain", "Lĩnh vực khác"),
             "published_at": item.get("published_at"),
             "target_time": target_time,
-            "predicted_target_time": item.get("predicted_target_time", target_time),
+            "predicted_target_time": pred_t,
             "target_time_type": item.get("target_time_type", "query_time"),
-            "stage1_predicted_type": item.get("stage1_predicted_type", item.get("target_time_type", "query_time")),
-            "stage1_predicted_time": item.get("stage1_predicted_time", item.get("predicted_target_time", target_time)),
+            "predicted_target_time_type": pred_type,
+            "temporal_resolver": resolver_name,
+            "stage1_construction_time": item.get("stage1_construction_time") or item.get("stage1_predicted_time"),
+            "stage1_construction_type": item.get("stage1_construction_type") or item.get("stage1_predicted_type"),
             "event_fallback_to_pub": bool(item.get("event_fallback_to_pub", False)),
             "leak_level": item.get("leak_level", "unknown"),
             "has_iso_artifact": bool(item.get("has_iso_artifact", False)),

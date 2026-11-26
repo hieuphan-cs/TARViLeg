@@ -11,8 +11,8 @@ This document provides the complete bibliography of relevant papers in **Tempora
 ### 1. TEMPS: Temporal Sentence Embeddings for Temporal Information Retrieval
 * **Authors**: Mourad Hassani, Julien Romero, Amel Bouzeghoub, Christian Jacquelinet
 * **Venue**: EMNLP 2026 (`2026.emnlp-main.2657`) / arXiv:2609.28048 (2026)
-* **Core Contribution**: Introduces *Temporal Textual Similarity (TTS)* and a modular temporal branch (`TEMPS`) attached to frozen dense semantic retrievers. Models validity intervals via continuous Gaussian distributions and optimizes an alignment loss without manual supervision.
-* **Inspiration for TARViLeg**: Provides the theoretical foundation for transforming discrete statutory validity intervals $[effect\_date, expire\_date]$ into continuous, differentiable temporal kernels.
+* **Core Contribution**: Introduces *Temporal Textual Similarity (TTS)* and trains an anchor-date-conditioned temporal branch (`TEMPS`) attached to frozen semantic encoders via moment-matching into directional Gaussian distributions scored with Gaussian-KL inclusion.
+* **Relevance to TARViLeg**: Motivates our continuous `GaussDecay` baseline, adapted in TARViLeg to training-free scalar validity intervals $[effect\_date, expire\_date]$.
 ```bibtex
 @inproceedings{hassani2026temps,
   title={{TEMPS}: Temporal Sentence Embeddings for Temporal Information Retrieval},
@@ -26,8 +26,8 @@ This document provides the complete bibliography of relevant papers in **Tempora
 ### 2. TimelyRAG: Semantic-Temporal Hybrid Retrieval for Time-Critical Question Answering in Overlapping-Evolving Documents
 * **Authors**: Youngeun Nam, Joeun Kim, Hwanjun Song, Susik Yoon, Jae-Gil Lee, Byung Suk Lee
 * **Venue**: Findings of EMNLP 2026, pp. 8414–8430 / arXiv:2609.11572 (2026)
-* **Core Contribution**: Proposes a semantic-temporal hybrid retrieval framework demonstrating that evolving document corpora benefit from explicit temporal decay functions preventing obsolete versions from surfacing.
-* **Inspiration for TARViLeg**: Guides the design of our Soft Temporal Decay baseline scoring function $\exp(-\lambda \cdot \Delta t)$.
+* **Core Contribution**: Studies *overlapping-evolving environments* (laws and institutional regulations amended at clause granularity) via two-stage semantic retrieval + temporal reranking with exponential decay on normalized temporal distances and benchmark `TimelyQABench`.
+* **Relevance to TARViLeg**: Precedent for clause-level evolving regulatory retrieval and inspiration for our `HalfLifeDecay` exponential temporal scoring baseline.
 ```bibtex
 @inproceedings{nam2026timelyrag,
   title={{TimelyRAG}: Semantic-Temporal Hybrid Retrieval for Time-Critical Question Answering in Overlapping-Evolving Documents},
@@ -99,22 +99,9 @@ This document provides the complete bibliography of relevant papers in **Tempora
 }
 ```
 
-### 7. Right Answer at the Right Time: Temporal RAG via Graph Summarization (STAR-RAG)
-* **Authors**: Yuxuan Zhu, et al.
-* **Venue**: NeurIPS 2025 Workshop / OpenReview (September 2025)
-* **Core Contribution**: Training-free temporal GraphRAG framework using time-aligned rule graphs and evidence propagation to prune invalid temporal paths.
-```bibtex
-@inproceedings{zhu2025starrag,
-  title={Right Answer at the Right Time: Temporal Retrieval-Augmented Generation via Graph Summarization},
-  author={Zhu, Yuxuan and others},
-  booktitle={NeurIPS Workshop on Temporal Graph Learning},
-  year={2025}
-}
-```
-
-### 8. TIME: A Multi-level Benchmark for Temporal Reasoning of LLMs in Real-World Scenarios
+### 7. TIME: A Multi-level Benchmark for Temporal Reasoning of LLMs in Real-World Scenarios
 * **Authors**: Shaohang Wei, Wei Li, Feifan Song, Wen Luo, Tianyi Zhuang, Haochen Tan, Zhijiang Guo, Houfeng Wang
-* **Venue**: Advances in Neural Information Processing Systems (NeurIPS 2025) / arXiv:2505.12891 (2025)
+* **Venue**: Advances in Neural Information Processing Systems (NeurIPS 2025 Spotlight) / arXiv:2505.12891 (2025)
 * **Core Contribution**: Multi-level benchmark assessing temporal reasoning across real-world scenarios.
 ```bibtex
 @inproceedings{wei2025time,
@@ -126,52 +113,26 @@ This document provides the complete bibliography of relevant papers in **Tempora
 }
 ```
 
-### 9. Still Fresh? Evaluating Temporal Drift in Retrieval Benchmarks (FreshStack)
-* **Authors**: Jacob Perkins, et al.
-* **Venue**: arXiv:2603.04118 (March 2026)
-* **Core Contribution**: Analyzes how documentation evolution and API deprecation cause temporal drift in code and technical search benchmarks.
-```bibtex
-@article{perkins2026freshstack,
-  title={Still Fresh? Evaluating Temporal Drift in Retrieval Benchmarks},
-  author={Perkins, Jacob and others},
-  journal={arXiv preprint arXiv:2603.04118},
-  year={2026}
-}
-```
-
-### 10. Temporal Information Retrieval via Time-Specifier Model Merging (TSM)
-* **Authors**: Sangwon Han, et al.
-* **Venue**: arXiv:2507.03912 (July 2025)
-* **Core Contribution**: Merges specialized sub-retrievers trained on distinct temporal specifiers to prevent catastrophic forgetting on non-temporal queries.
-```bibtex
-@article{han2025tsm,
-  title={Temporal Information Retrieval via Time-Specifier Model Merging},
-  author={Han, Sangwon and others},
-  journal={arXiv preprint arXiv:2507.03912},
-  year={2025}
-}
-```
-
 ---
 
 ## Track 2: Legal AI & Legal Information Retrieval (2024–2026)
 
-### 11. Temporal Misgrounding in Legal RAG: A Versioned-Corpus Benchmark for French Tax Law
-* **Authors**: Rose Cymbler, Laurent Fabre, Daniel Guez
+### 8. Temporal Misgrounding in Legal RAG: A Versioned-Corpus Benchmark for French Tax Law
+* **Authors**: Rose Cymbler, Daniel Guez, Laurent Fabre
 * **Venue**: ICML 2026 Workshop on AI for Law / arXiv:2608.09393 (2026)
-* **Core Contribution**: Formally defines **Temporal Misgrounding** on a versioned-corpus benchmark for French Tax Law and studies date-conditioned retrieval.
-* **Inspiration for TARViLeg**: Direct justification for TARViLeg's motivation and document-gated baselines (`TVR@10`, `TCR`).
+* **Core Contribution**: Formally defines **Temporal Misgrounding** on FiscalQA Pro, evaluating retrieval across 32,436 article-versions of the French General Tax Code (*Code Général des Impôts*, 1938–2031) using temporally conditioned multi-version indices.
+* **Relevance to TARViLeg**: Defines temporal misgrounding and motivates safety metrics (`TVR@10`, `TCR`, `wTVR@10`) alongside nationwide multi-statute Vietnamese hierarchy modeling.
 ```bibtex
 @inproceedings{cymbler2026temporalmisgrounding,
   title={Temporal Misgrounding in Legal {RAG}: A Versioned-Corpus Benchmark for {French} Tax Law},
-  author={Cymbler, Rose and Fabre, Laurent and Guez, Daniel},
+  author={Cymbler, Rose and Guez, Daniel and Fabre, Laurent},
   booktitle={ICML 2026 Workshop on Artificial Intelligence for Law},
   note={arXiv:2608.09393},
   year={2026}
 }
 ```
 
-### 12. Legal-R1: Agentic Retrieval for Evidence-Based Legal Reasoning
+### 9. Legal-R1: Agentic Retrieval for Evidence-Based Legal Reasoning
 * **Authors**: Huaiwen Pang, Jiale Han, Junying Chen, Wenjun Xiao, Benyou Wang
 * **Venue**: arXiv:2610.18611 (October 2026)
 * **Core Contribution**: Multi-turn agentic framework where a lawyer agent interacts with a retriever to iteratively verify and retrieve statutory provisions matching missing legal elements.
@@ -184,7 +145,7 @@ This document provides the complete bibliography of relevant papers in **Tempora
 }
 ```
 
-### 13. LegalMALR: Multi-Agent Query Understanding and LLM-Based Reranking for Chinese Statute Retrieval
+### 10. LegalMALR: Multi-Agent Query Understanding and LLM-Based Reranking for Chinese Statute Retrieval
 * **Authors**: Yunhan Li, Mingjie Xie, Gaoli Kang, Zihan Gong, Gengshen Wu, Min Yang
 * **Venue**: arXiv:2601.17692 (January 2026)
 * **Core Contribution**: Uses Multi-Agent systems optimized with Group Relative Policy Optimization (GRPO) combined with zero-shot LLM rerankers for statute law search.
@@ -197,7 +158,7 @@ This document provides the complete bibliography of relevant papers in **Tempora
 }
 ```
 
-### 14. COLIEE 2025 Overview: Legal Case Law and Statute Law Information Retrieval and Entailment
+### 11. COLIEE 2025 Overview: Legal Case Law and Statute Law Information Retrieval and Entailment
 * **Authors**: Randy Goebel, Yoshinobu Kano, Mi-Young Kim, Calum Kwan, Ken Satoh, Hiroaki Yamada, Masaharu Yoshioka
 * **Venue**: Proceedings of ICAIL 2025 (2025)
 * **Core Contribution**: International competition and benchmark evaluating legal case law and statute law retrieval and entailment.
@@ -210,7 +171,7 @@ This document provides the complete bibliography of relevant papers in **Tempora
 }
 ```
 
-### 15. LeCaRDv2: A Large-Scale Chinese Legal Case Retrieval Dataset
+### 12. LeCaRDv2: A Large-Scale Chinese Legal Case Retrieval Dataset
 * **Authors**: Haitao Li, Yunqiu Shao, Yueyue Wu, Qingyao Ai, Yixiao Ma, Yiqun Liu
 * **Venue**: Proceedings of the 47th International ACM SIGIR Conference (SIGIR 2024)
 * **Core Contribution**: Large-scale Chinese judicial case retrieval dataset annotated with query-candidate relevance judgments.
@@ -223,16 +184,16 @@ This document provides the complete bibliography of relevant papers in **Tempora
 }
 ```
 
-### 16. ChronosLex: Time-aware Incremental Training for Temporal Generalization of Legal Classification Tasks
+### 13. ChronosLex: Time-aware Incremental Training for Temporal Generalization of Legal Classification Tasks
 * **Authors**: Santosh T.Y.S.S., Tuan-Quang Vuong, Matthias Grabmair
-* **Venue**: Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL 2024), pp. 3060–3075 (`2024.acl-long.166`)
+* **Venue**: Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL 2024), pp. 3022–3039 (`2024.acl-long.166`)
 * **Core Contribution**: Analyzes temporal distribution shifts and time-aware incremental training for temporal generalization in legal classification tasks.
 ```bibtex
 @inproceedings{santosh2024chronoslex,
   title={{ChronosLex}: Time-aware Incremental Training for Temporal Generalization of Legal Classification Tasks},
   author={Santosh, T.Y.S.S. and Vuong, Tuan-Quang and Grabmair, Matthias},
   booktitle={Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL 2024)},
-  pages={3060--3075},
+  pages={3022--3039},
   note={2024.acl-long.166},
   year={2024}
 }
@@ -242,7 +203,7 @@ This document provides the complete bibliography of relevant papers in **Tempora
 
 ## Track 3: Vietnamese Legal NLP & Cross-Domain Benchmarks (2025–2026)
 
-### 17. A Summary of the ALQAC 2025 Competition
+### 14. A Summary of the ALQAC 2025 Competition
 * **Authors**: Dinh-Truong Do, Son T. Luu, Trang Pham, Trung Vo, Tan-Minh Nguyen, Ha-Thanh Nguyen, Vu Tran, Le-Minh Nguyen
 * **Venue**: Proceedings of KSE 2025 (2025)
 * **Core Contribution**: Annual shared task for Vietnamese legal retrieval and QA highlighting the challenge of precise article/clause retrieval in Vietnamese statutory law.
@@ -255,29 +216,102 @@ This document provides the complete bibliography of relevant papers in **Tempora
 }
 ```
 
-### 19. ViLegalLM: Continual Pre-training for Vietnamese Legal Language Processing
-* **Authors**: Khoi Tran, et al.
-* **Venue**: arXiv Preprint (2025 / 2026)
-* **Core Contribution**: Domain-adapted pretrained models for Vietnamese law (`ViLegalBERT`, `ViLegalQwen`) trained on a 16GB statutory and regulatory text corpus.
+### 15. ViLegalLM: Language Models for Vietnamese Legal Text
+* **Authors**: Truong-Phuc Nguyen, Quy-Nhan Nguyen, Minh-Tien Nguyen
+* **Venue**: Findings of the Association for Computational Linguistics: ACL 2026, pp. 36136–36150 (`2026.findings-acl.1801`)
+* **Core Contribution**: Suite of domain-adapted Vietnamese legal pretrained language models (`ViLegalBERT`, `ViLegalQwen`) trained on a 16GB Vietnamese statutory corpus (`ViLegalTexts`) alongside synthetic legal NLI/QA benchmarks (`ViLegalNLI`, `ViLegalTF`, `ViLegalMCQ`).
 ```bibtex
-@article{tran2025vilegallm,
-  title={ViLegalLM: Continual Pre-training of Large Language Models for Vietnamese Legal Text Processing},
-  author={Tran, Khoi and others},
-  journal={arXiv preprint},
-  year={2025}
+@inproceedings{nguyen2026vilegallm,
+  title={{ViLegalLM}: Language Models for {Vietnamese} Legal Text},
+  author={Nguyen, Truong-Phuc and Nguyen, Quy-Nhan and Nguyen, Minh-Tien},
+  booktitle={Findings of the Association for Computational Linguistics: ACL 2026},
+  pages={36136--36150},
+  note={2026.findings-acl.1801},
+  year={2026}
 }
 ```
 
-### 20. FinTMMBench: A Multi-modal Benchmark for Time-Sensitive Financial Information Retrieval
-* **Authors**: Ananya Sharma, et al.
-* **Venue**: arXiv:2511.08712 (November 2025)
-* **Core Contribution**: Proves that financial QA requires strict Point-in-Time constraints to eliminate forward-looking data leakage.
+---
+
+## Track 4: Foundational Temporal IR & Harm-Aware IR Evaluation Metrics
+
+### 16. IR Evaluation and Learning in the Presence of Forbidden Documents
+* **Authors**: David Carmel, Nachshon Cohen, Amir Ingber, Elad Kravi
+* **Venue**: Proceedings of the 45th International ACM SIGIR Conference (SIGIR 2022), pp. 556–566
+* **Core Contribution**: Formalizes ranking evaluation when collections contain harmful/forbidden items via signed negative relevance gains and bounds-corrected $\text{nDCG}_{\min}$ / $\text{nDCG}_f$ normalization, preventing collapse from zero-gain clipping.
+* **Relevance to TARViLeg**: Theoretical foundation for `nDCG_min@10`, explicitly penalizing temporally inapplicable (superseded or premature) legal provisions surfaced alongside relevant results.
 ```bibtex
-@article{sharma2025fintmmbench,
-  title={FinTMMBench: A Multi-modal Benchmark for Time-Sensitive Financial Information Retrieval},
-  author={Sharma, Ananya and others},
-  journal={arXiv preprint arXiv:2511.08712},
-  year={2025}
+@inproceedings{carmel2022forbidden,
+  title={{IR} Evaluation and Learning in the Presence of Forbidden Documents},
+  author={Carmel, David and Cohen, Nachshon and Ingber, Amir and Kravi, Elad},
+  booktitle={Proceedings of the 45th International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR '22)},
+  pages={556--566},
+  year={2022}
 }
 ```
+
+### 17. Offline Evaluation without Gain
+* **Authors**: Charles L. A. Clarke, Alexandra Vtyurina, Mark D. Smucker
+* **Venue**: Proceedings of the 2020 ACM SIGIR International Conference on Theory of Information Retrieval (ICTIR 2020), pp. 185–192
+* **Core Contribution**: Analyzes failures of binary/thresholded gain assumptions and introduces gain-free rank compatibility axioms.
+```bibtex
+@inproceedings{clarke2020offline,
+  title={Offline Evaluation without Gain},
+  author={Clarke, Charles L. A. and Vtyurina, Alexandra and Smucker, Mark D.},
+  booktitle={Proceedings of the 2020 ACM SIGIR on International Conference on Theory of Information Retrieval (ICTIR '20)},
+  pages={185--192},
+  year={2020}
+}
+```
+
+### 18. Offline Evaluation by Maximum Similarity to an Ideal Ranking
+* **Authors**: Charles L. A. Clarke, Mark D. Smucker, Alexandra Vtyurina
+* **Venue**: Proceedings of the 29th ACM International Conference on Information & Knowledge Management (CIKM 2020), pp. 225–234
+* **Core Contribution**: Formulates rank-order compatibility separating helpful retrieval from harmful misinformation exposure (used in TREC Health Misinformation).
+* **Relevance to TARViLeg**: Motivates `FirstCleanHit@10` and continuous harm-discounted `HD_NDCG@10` over binary all-or-nothing pass/fail cutoffs.
+```bibtex
+@inproceedings{clarke2020compatibility,
+  title={Offline Evaluation by Maximum Similarity to an Ideal Ranking},
+  author={Clarke, Charles L. A. and Smucker, Mark D. and Vtyurina, Alexandra},
+  booktitle={Proceedings of the 29th ACM International Conference on Information \& Knowledge Management (CIKM '20)},
+  pages={225--234},
+  year={2020}
+}
+```
+
+### 19. Survey of Temporal Information Retrieval and Related Applications
+* **Authors**: Ricardo Campos, Gaël Dias, Alípio M. Jorge, Adam Jatowt
+* **Venue**: ACM Computing Surveys (CSUR), Vol. 47, No. 2, Article 31 (2014), DOI: `10.1145/2619088`
+* **Core Contribution**: Canonical taxonomy of Temporal IR, decoupling `(query_text, query_timestamp)` metadata from explicit vs. implicit temporal intents inside queries.
+* **Relevance to TARViLeg**: Supports separating session `published_at` metadata from natural-language citizen queries in our test-time temporal resolver.
+```bibtex
+@article{campos2014survey,
+  title={Survey of Temporal Information Retrieval and Related Applications},
+  author={Campos, Ricardo and Dias, Ga{\"e}l and Jorge, Al{\'\i}pio M. and Jatowt, Adam},
+  journal={ACM Computing Surveys (CSUR)},
+  volume={47},
+  number={2},
+  pages={31:1--31:41},
+  note={DOI: 10.1145/2619088},
+  year={2014}
+}
+```
+
+### 20. Temporal Information Retrieval
+* **Authors**: Nattiya Kanhabua, Roi Blanco, Kjetil Nørvåg
+* **Venue**: Foundations and Trends in Information Retrieval, Vol. 9, No. 3–4, pp. 91–208 (2015), DOI: `10.1561/1500000043`
+* **Core Contribution**: Foundational monograph covering temporal query analysis, time-aware ranking models, and sensitivity to temporal resolver errors.
+```bibtex
+@article{kanhabua2015temporal,
+  title={Temporal Information Retrieval},
+  author={Kanhabua, Nattiya and Blanco, Roi and N{\o}rv{\aa}g, Kjetil},
+  journal={Foundations and Trends in Information Retrieval},
+  volume={9},
+  number={3--4},
+  pages={91--208},
+  note={DOI: 10.1561/1500000043},
+  year={2015}
+}
+```
+
 
