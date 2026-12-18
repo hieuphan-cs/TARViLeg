@@ -1,0 +1,5918 @@
+{
+  "summary": {
+    "documents": 93331,
+    "queries": 434,
+    "unique_gold_chunks": 2768,
+    "chunks": 3116805,
+    "changed_chunk_intervals": 46414,
+    "original_non_document_intervals": 45803,
+    "gold_pairs": 3837,
+    "flagged_pairs": 169,
+    "flagged_queries": 25,
+    "queries_with_all_pairs_flagged": [
+      "63611",
+      "67643"
+    ],
+    "vs_previous_graph": {
+      "original": 52127,
+      "current": 38876,
+      "removed": 32077,
+      "added": 18826,
+      "changed_expiry": 627
+    }
+  },
+  "review": [
+    {
+      "id": "24236",
+      "target_time": "2021-09-06",
+      "original_pairs": 58,
+      "flagged_pairs": [
+        {
+          "chunk_id": "nd_20ac509686c12062d35d6761213d7b7a_ch3_sec1_a23_c1_pa",
+          "base": "109/2016/NĐ-CP",
+          "expire_date": "2018-11-12",
+          "first_amendment": {
+            "doc_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340",
+            "doc_identity": "155/2018/NĐ-CP",
+            "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch5_a11_c5_2",
+            "effect_date": "2018-11-12",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_20ac509686c12062d35d6761213d7b7a_ch3_sec1_a23_c1_pb",
+          "base": "109/2016/NĐ-CP",
+          "expire_date": "2018-11-12",
+          "first_amendment": {
+            "doc_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340",
+            "doc_identity": "155/2018/NĐ-CP",
+            "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch5_a11_c5_2",
+            "effect_date": "2018-11-12",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_20ac509686c12062d35d6761213d7b7a_ch3_sec1_a23_c2_pa",
+          "base": "109/2016/NĐ-CP",
+          "expire_date": "2018-11-12",
+          "first_amendment": {
+            "doc_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340",
+            "doc_identity": "155/2018/NĐ-CP",
+            "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch5_a11_c5_2",
+            "effect_date": "2018-11-12",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_20ac509686c12062d35d6761213d7b7a_ch3_sec1_a23_c2_pb",
+          "base": "109/2016/NĐ-CP",
+          "expire_date": "2018-11-12",
+          "first_amendment": {
+            "doc_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340",
+            "doc_identity": "155/2018/NĐ-CP",
+            "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch5_a11_c5_2",
+            "effect_date": "2018-11-12",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_20ac509686c12062d35d6761213d7b7a_ch3_sec1_a23_c2_pc",
+          "base": "109/2016/NĐ-CP",
+          "expire_date": "2018-11-12",
+          "first_amendment": {
+            "doc_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340",
+            "doc_identity": "155/2018/NĐ-CP",
+            "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch5_a11_c5_2",
+            "effect_date": "2018-11-12",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_20ac509686c12062d35d6761213d7b7a_ch3_sec1_a23_c3_pa",
+          "base": "109/2016/NĐ-CP",
+          "expire_date": "2018-11-12",
+          "first_amendment": {
+            "doc_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340",
+            "doc_identity": "155/2018/NĐ-CP",
+            "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch5_a11_c5_2",
+            "effect_date": "2018-11-12",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_20ac509686c12062d35d6761213d7b7a_ch3_sec1_a23_c3_pb",
+          "base": "109/2016/NĐ-CP",
+          "expire_date": "2018-11-12",
+          "first_amendment": {
+            "doc_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340",
+            "doc_identity": "155/2018/NĐ-CP",
+            "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch5_a11_c5_2",
+            "effect_date": "2018-11-12",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_20ac509686c12062d35d6761213d7b7a_ch3_sec1_a23_c4_pa",
+          "base": "109/2016/NĐ-CP",
+          "expire_date": "2018-11-12",
+          "first_amendment": {
+            "doc_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340",
+            "doc_identity": "155/2018/NĐ-CP",
+            "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch5_a11_c5_2",
+            "effect_date": "2018-11-12",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_20ac509686c12062d35d6761213d7b7a_ch3_sec1_a23_c4_pb",
+          "base": "109/2016/NĐ-CP",
+          "expire_date": "2018-11-12",
+          "first_amendment": {
+            "doc_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340",
+            "doc_identity": "155/2018/NĐ-CP",
+            "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch5_a11_c5_2",
+            "effect_date": "2018-11-12",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_20ac509686c12062d35d6761213d7b7a_ch3_sec1_a23_c5_pa",
+          "base": "109/2016/NĐ-CP",
+          "expire_date": "2018-11-12",
+          "first_amendment": {
+            "doc_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340",
+            "doc_identity": "155/2018/NĐ-CP",
+            "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch5_a11_c5_2",
+            "effect_date": "2018-11-12",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_20ac509686c12062d35d6761213d7b7a_ch3_sec1_a23_c5_pb",
+          "base": "109/2016/NĐ-CP",
+          "expire_date": "2018-11-12",
+          "first_amendment": {
+            "doc_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340",
+            "doc_identity": "155/2018/NĐ-CP",
+            "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch5_a11_c5_2",
+            "effect_date": "2018-11-12",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_20ac509686c12062d35d6761213d7b7a_ch3_sec1_a23_c5_pc",
+          "base": "109/2016/NĐ-CP",
+          "expire_date": "2018-11-12",
+          "first_amendment": {
+            "doc_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340",
+            "doc_identity": "155/2018/NĐ-CP",
+            "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch5_a11_c5_2",
+            "effect_date": "2018-11-12",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_20ac509686c12062d35d6761213d7b7a_ch3_sec1_a23_c5_pd",
+          "base": "109/2016/NĐ-CP",
+          "expire_date": "2018-11-12",
+          "first_amendment": {
+            "doc_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340",
+            "doc_identity": "155/2018/NĐ-CP",
+            "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch5_a11_c5_2",
+            "effect_date": "2018-11-12",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_20ac509686c12062d35d6761213d7b7a_ch3_sec1_a23_c5_pdd",
+          "base": "109/2016/NĐ-CP",
+          "expire_date": "2018-11-12",
+          "first_amendment": {
+            "doc_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340",
+            "doc_identity": "155/2018/NĐ-CP",
+            "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch5_a11_c5_2",
+            "effect_date": "2018-11-12",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_20ac509686c12062d35d6761213d7b7a_ch3_sec1_a23_c5_pe",
+          "base": "109/2016/NĐ-CP",
+          "expire_date": "2018-11-12",
+          "first_amendment": {
+            "doc_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340",
+            "doc_identity": "155/2018/NĐ-CP",
+            "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch5_a11_c5_2",
+            "effect_date": "2018-11-12",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_20ac509686c12062d35d6761213d7b7a_ch3_sec1_a23_c5_pg",
+          "base": "109/2016/NĐ-CP",
+          "expire_date": "2018-11-12",
+          "first_amendment": {
+            "doc_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340",
+            "doc_identity": "155/2018/NĐ-CP",
+            "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch5_a11_c5_2",
+            "effect_date": "2018-11-12",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_20ac509686c12062d35d6761213d7b7a_ch3_sec1_a23_c5_ph",
+          "base": "109/2016/NĐ-CP",
+          "expire_date": "2018-11-12",
+          "first_amendment": {
+            "doc_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340",
+            "doc_identity": "155/2018/NĐ-CP",
+            "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch5_a11_c5_2",
+            "effect_date": "2018-11-12",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_20ac509686c12062d35d6761213d7b7a_ch3_sec1_a23_c5_pi",
+          "base": "109/2016/NĐ-CP",
+          "expire_date": "2018-11-12",
+          "first_amendment": {
+            "doc_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340",
+            "doc_identity": "155/2018/NĐ-CP",
+            "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch5_a11_c5_2",
+            "effect_date": "2018-11-12",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_20ac509686c12062d35d6761213d7b7a_ch3_sec1_a23_c5_pk",
+          "base": "109/2016/NĐ-CP",
+          "expire_date": "2018-11-12",
+          "first_amendment": {
+            "doc_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340",
+            "doc_identity": "155/2018/NĐ-CP",
+            "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch5_a11_c5_2",
+            "effect_date": "2018-11-12",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_20ac509686c12062d35d6761213d7b7a_ch3_sec1_a23_c6_pa",
+          "base": "109/2016/NĐ-CP",
+          "expire_date": "2018-11-12",
+          "first_amendment": {
+            "doc_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340",
+            "doc_identity": "155/2018/NĐ-CP",
+            "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch5_a11_c5_2",
+            "effect_date": "2018-11-12",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_20ac509686c12062d35d6761213d7b7a_ch3_sec1_a23_c6_pb",
+          "base": "109/2016/NĐ-CP",
+          "expire_date": "2018-11-12",
+          "first_amendment": {
+            "doc_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340",
+            "doc_identity": "155/2018/NĐ-CP",
+            "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch5_a11_c5_2",
+            "effect_date": "2018-11-12",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_20ac509686c12062d35d6761213d7b7a_ch3_sec1_a23_c6_pc",
+          "base": "109/2016/NĐ-CP",
+          "expire_date": "2018-11-12",
+          "first_amendment": {
+            "doc_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340",
+            "doc_identity": "155/2018/NĐ-CP",
+            "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch5_a11_c5_2",
+            "effect_date": "2018-11-12",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_20ac509686c12062d35d6761213d7b7a_ch3_sec1_a23_c6_pd",
+          "base": "109/2016/NĐ-CP",
+          "expire_date": "2018-11-12",
+          "first_amendment": {
+            "doc_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340",
+            "doc_identity": "155/2018/NĐ-CP",
+            "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch5_a11_c5_2",
+            "effect_date": "2018-11-12",
+            "amend_type": "MODIFY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "28695",
+      "target_time": "2020-07-01",
+      "original_pairs": 16,
+      "flagged_pairs": [
+        {
+          "chunk_id": "nd_7b4fc8c42ab4c25107e8c91bdf23e41a_ch7_sec2_a65_c3_pe",
+          "base": "43/2014/NĐ-CP",
+          "expire_date": "2017-03-03",
+          "first_amendment": {
+            "doc_id": "nd_9f20af6f00f750615a7cbd55a41cd7b1",
+            "doc_identity": "01/2017/NĐ-CP",
+            "chunk_id": "nd_9f20af6f00f750615a7cbd55a41cd7b1_a2_c5_pc_2",
+            "effect_date": "2017-03-03",
+            "amend_type": "MODIFY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "61103",
+      "target_time": "2022-02-23",
+      "original_pairs": 52,
+      "flagged_pairs": [
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch1_a2_c2_pb_9",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2015-07-30",
+          "first_amendment": {
+            "doc_id": "tt_0cd2d78a18bc9765766b11ba5a8f4386",
+            "doc_identity": "92/2015/TT-BTC",
+            "chunk_id": "tt_0cd2d78a18bc9765766b11ba5a8f4386_ch3_a11_c1",
+            "effect_date": "2015-07-30",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch1_a2_c2_pdd_1",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2015-07-30",
+          "first_amendment": {
+            "doc_id": "tt_0cd2d78a18bc9765766b11ba5a8f4386",
+            "doc_identity": "92/2015/TT-BTC",
+            "chunk_id": "tt_0cd2d78a18bc9765766b11ba5a8f4386_ch3_a11_c2",
+            "effect_date": "2015-07-30",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch1_a2_c2_pdd_2",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2015-07-30",
+          "first_amendment": {
+            "doc_id": "tt_0cd2d78a18bc9765766b11ba5a8f4386",
+            "doc_identity": "92/2015/TT-BTC",
+            "chunk_id": "tt_0cd2d78a18bc9765766b11ba5a8f4386_ch3_a11_c3",
+            "effect_date": "2015-07-30",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch1_a2_c2_pdd_5",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2015-07-30",
+          "first_amendment": {
+            "doc_id": "tt_0cd2d78a18bc9765766b11ba5a8f4386",
+            "doc_identity": "92/2015/TT-BTC",
+            "chunk_id": "tt_0cd2d78a18bc9765766b11ba5a8f4386_ch3_a11_c4",
+            "effect_date": "2015-07-30",
+            "amend_type": "MODIFY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "62635",
+      "target_time": "2022-01-15",
+      "original_pairs": 22,
+      "flagged_pairs": [
+        {
+          "chunk_id": "luat_01f533bf892a605642a403b18b810ff2_ch2_a8_c1",
+          "base": "13/2008/QH12",
+          "expire_date": "2014-01-01",
+          "first_amendment": {
+            "doc_id": "luat_8d6333b7c88d46b2bed97454d1d95628",
+            "doc_identity": "31/2013/QH13",
+            "chunk_id": "luat_8d6333b7c88d46b2bed97454d1d95628_a1_c8_pb_1",
+            "effect_date": "2014-01-01",
+            "amend_type": "MODIFY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "63611",
+      "target_time": "2022-07-12",
+      "original_pairs": 1,
+      "flagged_pairs": [
+        {
+          "chunk_id": "tt_8c59519aa5a5bfa335f209efbd5f1a57_ch3_sec1_a16_c4",
+          "base": "219/2013/TT-BTC",
+          "expire_date": "2014-09-01",
+          "first_amendment": {
+            "doc_id": "tt_4debe23c59b71d5663132df34cc1676a",
+            "doc_identity": "119/2014/TT-BTC",
+            "chunk_id": "tt_4debe23c59b71d5663132df34cc1676a_a2_pc_4",
+            "effect_date": "2014-09-01",
+            "amend_type": "MODIFY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "63752",
+      "target_time": "2022-07-21",
+      "original_pairs": 26,
+      "flagged_pairs": [
+        {
+          "chunk_id": "tt_163db5969c086bce3cf089903180074b_ch2_a10",
+          "base": "151/2014/TT-BTC",
+          "expire_date": "2015-01-01",
+          "first_amendment": {
+            "doc_id": "tt_d11efe9c208a8337330e823ec3f3a7b2",
+            "doc_identity": "26/2015/TT-BTC",
+            "chunk_id": "tt_d11efe9c208a8337330e823ec3f3a7b2_a1_c10",
+            "effect_date": "2015-01-01",
+            "amend_type": "MODIFY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "65982",
+      "target_time": "2022-12-14",
+      "original_pairs": 8,
+      "flagged_pairs": [
+        {
+          "chunk_id": "nd_77f3fe8ccf8edbe48d16b1a39c0f4919_qdinh_ch3_sec1_a31_c5_pb",
+          "base": "54/2017/NĐ-CP",
+          "expire_date": "2018-11-12",
+          "first_amendment": {
+            "doc_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340",
+            "doc_identity": "155/2018/NĐ-CP",
+            "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch2_a5_c2_pa_3",
+            "effect_date": "2018-11-12",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_77f3fe8ccf8edbe48d16b1a39c0f4919_qdinh_ch3_sec1_a31_c5_pc",
+          "base": "54/2017/NĐ-CP",
+          "expire_date": "2018-11-12",
+          "first_amendment": {
+            "doc_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340",
+            "doc_identity": "155/2018/NĐ-CP",
+            "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch2_a5_c2_pb_3",
+            "effect_date": "2018-11-12",
+            "amend_type": "MODIFY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "63482",
+      "target_time": "2022-07-04",
+      "original_pairs": 6,
+      "flagged_pairs": [
+        {
+          "chunk_id": "nd_7b4fc8c42ab4c25107e8c91bdf23e41a_ch7_sec3_a87_c4_pb",
+          "base": "43/2014/NĐ-CP",
+          "expire_date": "2017-03-03",
+          "first_amendment": {
+            "doc_id": "nd_9f20af6f00f750615a7cbd55a41cd7b1",
+            "doc_identity": "01/2017/NĐ-CP",
+            "chunk_id": "nd_9f20af6f00f750615a7cbd55a41cd7b1_a72a_c3_pc_1",
+            "effect_date": "2017-03-03",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_7b4fc8c42ab4c25107e8c91bdf23e41a_ch7_sec3_a87_c4_pc",
+          "base": "43/2014/NĐ-CP",
+          "expire_date": "2017-03-03",
+          "first_amendment": {
+            "doc_id": "nd_9f20af6f00f750615a7cbd55a41cd7b1",
+            "doc_identity": "01/2017/NĐ-CP",
+            "chunk_id": "nd_9f20af6f00f750615a7cbd55a41cd7b1_a72a_c3_pc_1",
+            "effect_date": "2017-03-03",
+            "amend_type": "MODIFY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "67643",
+      "target_time": "2023-03-31",
+      "original_pairs": 1,
+      "flagged_pairs": [
+        {
+          "chunk_id": "luat_22208900c9a8800e7ff75257689d5e09_ch3_sec4_a55_c1_pb",
+          "base": "58/2014/QH13",
+          "expire_date": "2021-01-01",
+          "first_amendment": {
+            "doc_id": "bl_8680dd55cf741ae869eb0f099f1cab4a",
+            "doc_identity": "45/2019/QH14",
+            "chunk_id": "bl_8680dd55cf741ae869eb0f099f1cab4a_ch17_a219_c4_pb",
+            "effect_date": "2021-01-01",
+            "amend_type": "MODIFY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "70620",
+      "target_time": "2023-11-06",
+      "original_pairs": 42,
+      "flagged_pairs": [
+        {
+          "chunk_id": "nd_edc996380afd9e40aa6d61d9066ec4f4_ch2_sec3_a30_c3",
+          "base": "119/2017/NĐ-CP",
+          "expire_date": "2022-01-01",
+          "first_amendment": {
+            "doc_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97",
+            "doc_identity": "126/2021/NĐ-CP",
+            "chunk_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97_a2_c7_pa_23",
+            "effect_date": "2022-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_edc996380afd9e40aa6d61d9066ec4f4_ch2_sec3_a31_c4_pa",
+          "base": "119/2017/NĐ-CP",
+          "expire_date": "2022-01-01",
+          "first_amendment": {
+            "doc_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97",
+            "doc_identity": "126/2021/NĐ-CP",
+            "chunk_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97_a2_c7_ph_3",
+            "effect_date": "2022-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_edc996380afd9e40aa6d61d9066ec4f4_ch2_sec3_a31_c4_pb",
+          "base": "119/2017/NĐ-CP",
+          "expire_date": "2022-01-01",
+          "first_amendment": {
+            "doc_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97",
+            "doc_identity": "126/2021/NĐ-CP",
+            "chunk_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97_a2_c7_ph_3",
+            "effect_date": "2022-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_edc996380afd9e40aa6d61d9066ec4f4_ch2_sec3_a31_c4_pc",
+          "base": "119/2017/NĐ-CP",
+          "expire_date": "2022-01-01",
+          "first_amendment": {
+            "doc_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97",
+            "doc_identity": "126/2021/NĐ-CP",
+            "chunk_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97_a2_c7_ph_3",
+            "effect_date": "2022-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_edc996380afd9e40aa6d61d9066ec4f4_ch2_sec3_a31_c4_pd",
+          "base": "119/2017/NĐ-CP",
+          "expire_date": "2022-01-01",
+          "first_amendment": {
+            "doc_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97",
+            "doc_identity": "126/2021/NĐ-CP",
+            "chunk_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97_a2_c7_ph_3",
+            "effect_date": "2022-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_edc996380afd9e40aa6d61d9066ec4f4_ch2_sec3_a31_c4_pdd",
+          "base": "119/2017/NĐ-CP",
+          "expire_date": "2022-01-01",
+          "first_amendment": {
+            "doc_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97",
+            "doc_identity": "126/2021/NĐ-CP",
+            "chunk_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97_a2_c7_ph_3",
+            "effect_date": "2022-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_edc996380afd9e40aa6d61d9066ec4f4_ch2_sec3_a31_c4_pe",
+          "base": "119/2017/NĐ-CP",
+          "expire_date": "2022-01-01",
+          "first_amendment": {
+            "doc_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97",
+            "doc_identity": "126/2021/NĐ-CP",
+            "chunk_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97_a2_c7_ph_3",
+            "effect_date": "2022-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_edc996380afd9e40aa6d61d9066ec4f4_ch2_sec3_a31_c4_pg",
+          "base": "119/2017/NĐ-CP",
+          "expire_date": "2022-01-01",
+          "first_amendment": {
+            "doc_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97",
+            "doc_identity": "126/2021/NĐ-CP",
+            "chunk_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97_a2_c7_ph_3",
+            "effect_date": "2022-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_edc996380afd9e40aa6d61d9066ec4f4_ch2_sec3_a31_c4_ph",
+          "base": "119/2017/NĐ-CP",
+          "expire_date": "2022-01-01",
+          "first_amendment": {
+            "doc_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97",
+            "doc_identity": "126/2021/NĐ-CP",
+            "chunk_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97_a2_c7_ph_3",
+            "effect_date": "2022-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_edc996380afd9e40aa6d61d9066ec4f4_ch2_sec3_a31_c5_pa",
+          "base": "119/2017/NĐ-CP",
+          "expire_date": "2022-01-01",
+          "first_amendment": {
+            "doc_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97",
+            "doc_identity": "126/2021/NĐ-CP",
+            "chunk_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97_a5_c2",
+            "effect_date": "2022-01-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "nd_edc996380afd9e40aa6d61d9066ec4f4_ch2_sec3_a31_c5_pb",
+          "base": "119/2017/NĐ-CP",
+          "expire_date": "2022-01-01",
+          "first_amendment": {
+            "doc_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97",
+            "doc_identity": "126/2021/NĐ-CP",
+            "chunk_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97_a5_c2",
+            "effect_date": "2022-01-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "nd_edc996380afd9e40aa6d61d9066ec4f4_ch2_sec3_a31_c5_pc",
+          "base": "119/2017/NĐ-CP",
+          "expire_date": "2022-01-01",
+          "first_amendment": {
+            "doc_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97",
+            "doc_identity": "126/2021/NĐ-CP",
+            "chunk_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97_a5_c2",
+            "effect_date": "2022-01-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "nd_edc996380afd9e40aa6d61d9066ec4f4_ch2_sec3_a31_c5_pd",
+          "base": "119/2017/NĐ-CP",
+          "expire_date": "2022-01-01",
+          "first_amendment": {
+            "doc_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97",
+            "doc_identity": "126/2021/NĐ-CP",
+            "chunk_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97_a5_c2",
+            "effect_date": "2022-01-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "nd_edc996380afd9e40aa6d61d9066ec4f4_ch2_sec3_a31_c5_pdd",
+          "base": "119/2017/NĐ-CP",
+          "expire_date": "2022-01-01",
+          "first_amendment": {
+            "doc_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97",
+            "doc_identity": "126/2021/NĐ-CP",
+            "chunk_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97_a5_c2",
+            "effect_date": "2022-01-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "nd_edc996380afd9e40aa6d61d9066ec4f4_ch2_sec3_a31_c5_pe",
+          "base": "119/2017/NĐ-CP",
+          "expire_date": "2022-01-01",
+          "first_amendment": {
+            "doc_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97",
+            "doc_identity": "126/2021/NĐ-CP",
+            "chunk_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97_a5_c2",
+            "effect_date": "2022-01-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "nd_edc996380afd9e40aa6d61d9066ec4f4_ch2_sec3_a31_c5_pg",
+          "base": "119/2017/NĐ-CP",
+          "expire_date": "2022-01-01",
+          "first_amendment": {
+            "doc_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97",
+            "doc_identity": "126/2021/NĐ-CP",
+            "chunk_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97_a5_c2",
+            "effect_date": "2022-01-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "nd_edc996380afd9e40aa6d61d9066ec4f4_ch2_sec3_a31_c5_ph",
+          "base": "119/2017/NĐ-CP",
+          "expire_date": "2022-01-01",
+          "first_amendment": {
+            "doc_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97",
+            "doc_identity": "126/2021/NĐ-CP",
+            "chunk_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97_a5_c2",
+            "effect_date": "2022-01-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "nd_edc996380afd9e40aa6d61d9066ec4f4_ch2_sec3_a31_c5_pi",
+          "base": "119/2017/NĐ-CP",
+          "expire_date": "2022-01-01",
+          "first_amendment": {
+            "doc_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97",
+            "doc_identity": "126/2021/NĐ-CP",
+            "chunk_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97_a5_c2",
+            "effect_date": "2022-01-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "nd_edc996380afd9e40aa6d61d9066ec4f4_ch2_sec3_a31_c5_pk",
+          "base": "119/2017/NĐ-CP",
+          "expire_date": "2022-01-01",
+          "first_amendment": {
+            "doc_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97",
+            "doc_identity": "126/2021/NĐ-CP",
+            "chunk_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97_a5_c2",
+            "effect_date": "2022-01-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "nd_edc996380afd9e40aa6d61d9066ec4f4_ch2_sec3_a31_c6",
+          "base": "119/2017/NĐ-CP",
+          "expire_date": "2022-01-01",
+          "first_amendment": {
+            "doc_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97",
+            "doc_identity": "126/2021/NĐ-CP",
+            "chunk_id": "nd_c6539f2be6c2958cc062f4af5fd8cb97_a5_c2",
+            "effect_date": "2022-01-01",
+            "amend_type": "REPEAL"
+          }
+        }
+      ]
+    },
+    {
+      "id": "68151",
+      "target_time": "2023-05-12",
+      "original_pairs": 33,
+      "flagged_pairs": [
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_1",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_2",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_3",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_4",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_5",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_6",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_7",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_8",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_9",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_10",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_11",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_12",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_13",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_14",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_15",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "68195",
+      "target_time": "2023-03-15",
+      "original_pairs": 63,
+      "flagged_pairs": [
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_1",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_2",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_3",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_4",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_5",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_6",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_7",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_8",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_9",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_10",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_11",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_12",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_13",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_14",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_15",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "70418",
+      "target_time": "2023-10-24",
+      "original_pairs": 52,
+      "flagged_pairs": [
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch1_a2_c2_pb_9",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2015-07-30",
+          "first_amendment": {
+            "doc_id": "tt_0cd2d78a18bc9765766b11ba5a8f4386",
+            "doc_identity": "92/2015/TT-BTC",
+            "chunk_id": "tt_0cd2d78a18bc9765766b11ba5a8f4386_ch3_a11_c1",
+            "effect_date": "2015-07-30",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch1_a2_c2_pdd_1",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2015-07-30",
+          "first_amendment": {
+            "doc_id": "tt_0cd2d78a18bc9765766b11ba5a8f4386",
+            "doc_identity": "92/2015/TT-BTC",
+            "chunk_id": "tt_0cd2d78a18bc9765766b11ba5a8f4386_ch3_a11_c2",
+            "effect_date": "2015-07-30",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch1_a2_c2_pdd_2",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2015-07-30",
+          "first_amendment": {
+            "doc_id": "tt_0cd2d78a18bc9765766b11ba5a8f4386",
+            "doc_identity": "92/2015/TT-BTC",
+            "chunk_id": "tt_0cd2d78a18bc9765766b11ba5a8f4386_ch3_a11_c3",
+            "effect_date": "2015-07-30",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch1_a2_c2_pdd_5",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2015-07-30",
+          "first_amendment": {
+            "doc_id": "tt_0cd2d78a18bc9765766b11ba5a8f4386",
+            "doc_identity": "92/2015/TT-BTC",
+            "chunk_id": "tt_0cd2d78a18bc9765766b11ba5a8f4386_ch3_a11_c4",
+            "effect_date": "2015-07-30",
+            "amend_type": "MODIFY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "67432",
+      "target_time": "2023-03-19",
+      "original_pairs": 52,
+      "flagged_pairs": [
+        {
+          "chunk_id": "nd_7b4fc8c42ab4c25107e8c91bdf23e41a_ch5_a18_c2_pc",
+          "base": "43/2014/NĐ-CP",
+          "expire_date": "2017-03-03",
+          "first_amendment": {
+            "doc_id": "nd_9f20af6f00f750615a7cbd55a41cd7b1",
+            "doc_identity": "01/2017/NĐ-CP",
+            "chunk_id": "nd_9f20af6f00f750615a7cbd55a41cd7b1_a2_c16_pd",
+            "effect_date": "2017-03-03",
+            "amend_type": "MODIFY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "76640",
+      "target_time": "2024-12-13",
+      "original_pairs": 6,
+      "flagged_pairs": [
+        {
+          "chunk_id": "luat_22208900c9a8800e7ff75257689d5e09_ch3_sec4_a54_c1_pb",
+          "base": "58/2014/QH13",
+          "expire_date": "2021-01-01",
+          "first_amendment": {
+            "doc_id": "bl_8680dd55cf741ae869eb0f099f1cab4a",
+            "doc_identity": "45/2019/QH14",
+            "chunk_id": "bl_8680dd55cf741ae869eb0f099f1cab4a_ch17_a219_c1_pa",
+            "effect_date": "2021-01-01",
+            "amend_type": "MODIFY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "72672",
+      "target_time": "2024-04-10",
+      "original_pairs": 6,
+      "flagged_pairs": [
+        {
+          "chunk_id": "nd_a8118a49afc69fcbe0c367b8905f387a_ch6_a77_c2_pa",
+          "base": "25/2020/NĐ-CP",
+          "expire_date": "2021-03-29",
+          "first_amendment": {
+            "doc_id": "nd_03c058e7b5373d6a95d5ad20f0bf1209",
+            "doc_identity": "35/2021/NĐ-CP",
+            "chunk_id": "nd_03c058e7b5373d6a95d5ad20f0bf1209_ch8_a51d_c22",
+            "effect_date": "2021-03-29",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_a8118a49afc69fcbe0c367b8905f387a_ch6_a77_c2_pb",
+          "base": "25/2020/NĐ-CP",
+          "expire_date": "2021-03-29",
+          "first_amendment": {
+            "doc_id": "nd_03c058e7b5373d6a95d5ad20f0bf1209",
+            "doc_identity": "35/2021/NĐ-CP",
+            "chunk_id": "nd_03c058e7b5373d6a95d5ad20f0bf1209_ch8_a51d_c22",
+            "effect_date": "2021-03-29",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_a8118a49afc69fcbe0c367b8905f387a_ch6_a77_c2_pc",
+          "base": "25/2020/NĐ-CP",
+          "expire_date": "2021-03-29",
+          "first_amendment": {
+            "doc_id": "nd_03c058e7b5373d6a95d5ad20f0bf1209",
+            "doc_identity": "35/2021/NĐ-CP",
+            "chunk_id": "nd_03c058e7b5373d6a95d5ad20f0bf1209_ch8_a51d_c22",
+            "effect_date": "2021-03-29",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_a8118a49afc69fcbe0c367b8905f387a_ch6_a77_c2_pd",
+          "base": "25/2020/NĐ-CP",
+          "expire_date": "2021-03-29",
+          "first_amendment": {
+            "doc_id": "nd_03c058e7b5373d6a95d5ad20f0bf1209",
+            "doc_identity": "35/2021/NĐ-CP",
+            "chunk_id": "nd_03c058e7b5373d6a95d5ad20f0bf1209_ch8_a51d_c22",
+            "effect_date": "2021-03-29",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "nd_a8118a49afc69fcbe0c367b8905f387a_ch6_a79_c3_pb",
+          "base": "25/2020/NĐ-CP",
+          "expire_date": "2021-03-29",
+          "first_amendment": {
+            "doc_id": "nd_03c058e7b5373d6a95d5ad20f0bf1209",
+            "doc_identity": "35/2021/NĐ-CP",
+            "chunk_id": "nd_03c058e7b5373d6a95d5ad20f0bf1209_ch8_a51d_c24_pa",
+            "effect_date": "2021-03-29",
+            "amend_type": "MODIFY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "74359",
+      "target_time": "2024-07-20",
+      "original_pairs": 9,
+      "flagged_pairs": [
+        {
+          "chunk_id": "bl_312895f82baae4caa99be7356b6196d2_partthu_hai_ch18_sec3_a227_c4_pa",
+          "base": "100/2015/QH13",
+          "expire_date": "2018-01-01",
+          "first_amendment": {
+            "doc_id": "luat_fd59633f341a2066cf05ed95803712f0",
+            "doc_identity": "12/2017/QH14",
+            "chunk_id": "luat_fd59633f341a2066cf05ed95803712f0_a1_c54_pb_2",
+            "effect_date": "2018-01-01",
+            "amend_type": "MODIFY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "71566",
+      "target_time": "2024-01-11",
+      "original_pairs": 16,
+      "flagged_pairs": [
+        {
+          "chunk_id": "nd_7b4fc8c42ab4c25107e8c91bdf23e41a_ch7_sec2_a68_c5_pd",
+          "base": "43/2014/NĐ-CP",
+          "expire_date": "2023-05-20",
+          "first_amendment": {
+            "doc_id": "nd_743ff2bd6a8fa19b4713046a5ea1993c",
+            "doc_identity": "10/2023/NĐ-CP",
+            "chunk_id": "nd_743ff2bd6a8fa19b4713046a5ea1993c_a3_c2",
+            "effect_date": "2023-05-20",
+            "amend_type": "MODIFY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "82054",
+      "target_time": "2025-10-23",
+      "original_pairs": 39,
+      "flagged_pairs": [
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_1",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_2",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_3",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_4",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_5",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_6",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_7",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_8",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_9",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_10",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_11",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_12",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_13",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_14",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_15",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "81113",
+      "target_time": "2025-09-12",
+      "original_pairs": 53,
+      "flagged_pairs": [
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_1",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_2",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_3",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_4",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_5",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_6",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_7",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_8",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_9",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_10",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_11",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_12",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_13",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_14",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a9_c1_pg_15",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2023-01-01",
+          "first_amendment": {
+            "doc_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c",
+            "doc_identity": "79/2022/TT-BTC",
+            "chunk_id": "tt_82f359aebc9c9d5be14d7d453bba7c2c_a1_pg",
+            "effect_date": "2023-01-01",
+            "amend_type": "MODIFY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "80975",
+      "target_time": "2025-09-06",
+      "original_pairs": 26,
+      "flagged_pairs": [
+        {
+          "chunk_id": "nd_6abce994fff02d267bb5364fc412b5cf_a1_c4_pa",
+          "base": "35/2023/NĐ-CP",
+          "expire_date": "2025-07-01",
+          "first_amendment": {
+            "doc_id": "nd_4967935146a98fe7087f0ff99e54b6a4",
+            "doc_identity": "178/2025/NĐ-CP",
+            "chunk_id": "nd_4967935146a98fe7087f0ff99e54b6a4_qdinh_ch5_a29_c3",
+            "effect_date": "2025-07-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "nd_6abce994fff02d267bb5364fc412b5cf_a1_c4_pb",
+          "base": "35/2023/NĐ-CP",
+          "expire_date": "2025-07-01",
+          "first_amendment": {
+            "doc_id": "nd_4967935146a98fe7087f0ff99e54b6a4",
+            "doc_identity": "178/2025/NĐ-CP",
+            "chunk_id": "nd_4967935146a98fe7087f0ff99e54b6a4_qdinh_ch5_a29_c3",
+            "effect_date": "2025-07-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "nd_6abce994fff02d267bb5364fc412b5cf_a1_c4_pc",
+          "base": "35/2023/NĐ-CP",
+          "expire_date": "2025-07-01",
+          "first_amendment": {
+            "doc_id": "nd_4967935146a98fe7087f0ff99e54b6a4",
+            "doc_identity": "178/2025/NĐ-CP",
+            "chunk_id": "nd_4967935146a98fe7087f0ff99e54b6a4_qdinh_ch5_a29_c3",
+            "effect_date": "2025-07-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "nd_6abce994fff02d267bb5364fc412b5cf_a1_c4_pa_1",
+          "base": "35/2023/NĐ-CP",
+          "expire_date": "2025-07-01",
+          "first_amendment": {
+            "doc_id": "nd_4967935146a98fe7087f0ff99e54b6a4",
+            "doc_identity": "178/2025/NĐ-CP",
+            "chunk_id": "nd_4967935146a98fe7087f0ff99e54b6a4_qdinh_ch5_a29_c3",
+            "effect_date": "2025-07-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "nd_6abce994fff02d267bb5364fc412b5cf_a1_c4_pb_1",
+          "base": "35/2023/NĐ-CP",
+          "expire_date": "2025-07-01",
+          "first_amendment": {
+            "doc_id": "nd_4967935146a98fe7087f0ff99e54b6a4",
+            "doc_identity": "178/2025/NĐ-CP",
+            "chunk_id": "nd_4967935146a98fe7087f0ff99e54b6a4_qdinh_ch5_a29_c3",
+            "effect_date": "2025-07-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "nd_6abce994fff02d267bb5364fc412b5cf_a1_c4_pc_1",
+          "base": "35/2023/NĐ-CP",
+          "expire_date": "2025-07-01",
+          "first_amendment": {
+            "doc_id": "nd_4967935146a98fe7087f0ff99e54b6a4",
+            "doc_identity": "178/2025/NĐ-CP",
+            "chunk_id": "nd_4967935146a98fe7087f0ff99e54b6a4_qdinh_ch5_a29_c3",
+            "effect_date": "2025-07-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "nd_6abce994fff02d267bb5364fc412b5cf_a1_c4_pd",
+          "base": "35/2023/NĐ-CP",
+          "expire_date": "2025-07-01",
+          "first_amendment": {
+            "doc_id": "nd_4967935146a98fe7087f0ff99e54b6a4",
+            "doc_identity": "178/2025/NĐ-CP",
+            "chunk_id": "nd_4967935146a98fe7087f0ff99e54b6a4_qdinh_ch5_a29_c3",
+            "effect_date": "2025-07-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "nd_6abce994fff02d267bb5364fc412b5cf_a2_c5_pa",
+          "base": "35/2023/NĐ-CP",
+          "expire_date": "2025-07-01",
+          "first_amendment": {
+            "doc_id": "nd_4967935146a98fe7087f0ff99e54b6a4",
+            "doc_identity": "178/2025/NĐ-CP",
+            "chunk_id": "nd_4967935146a98fe7087f0ff99e54b6a4_qdinh_ch5_a29_c3",
+            "effect_date": "2025-07-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "nd_6abce994fff02d267bb5364fc412b5cf_a2_c5_pb",
+          "base": "35/2023/NĐ-CP",
+          "expire_date": "2025-07-01",
+          "first_amendment": {
+            "doc_id": "nd_4967935146a98fe7087f0ff99e54b6a4",
+            "doc_identity": "178/2025/NĐ-CP",
+            "chunk_id": "nd_4967935146a98fe7087f0ff99e54b6a4_qdinh_ch5_a29_c3",
+            "effect_date": "2025-07-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "nd_6abce994fff02d267bb5364fc412b5cf_a2_c5_pc",
+          "base": "35/2023/NĐ-CP",
+          "expire_date": "2025-07-01",
+          "first_amendment": {
+            "doc_id": "nd_4967935146a98fe7087f0ff99e54b6a4",
+            "doc_identity": "178/2025/NĐ-CP",
+            "chunk_id": "nd_4967935146a98fe7087f0ff99e54b6a4_qdinh_ch5_a29_c3",
+            "effect_date": "2025-07-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "nd_6abce994fff02d267bb5364fc412b5cf_a2_c5_pa_1",
+          "base": "35/2023/NĐ-CP",
+          "expire_date": "2025-07-01",
+          "first_amendment": {
+            "doc_id": "nd_4967935146a98fe7087f0ff99e54b6a4",
+            "doc_identity": "178/2025/NĐ-CP",
+            "chunk_id": "nd_4967935146a98fe7087f0ff99e54b6a4_qdinh_ch5_a29_c3",
+            "effect_date": "2025-07-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "nd_6abce994fff02d267bb5364fc412b5cf_a2_c5_pb_1",
+          "base": "35/2023/NĐ-CP",
+          "expire_date": "2025-07-01",
+          "first_amendment": {
+            "doc_id": "nd_4967935146a98fe7087f0ff99e54b6a4",
+            "doc_identity": "178/2025/NĐ-CP",
+            "chunk_id": "nd_4967935146a98fe7087f0ff99e54b6a4_qdinh_ch5_a29_c3",
+            "effect_date": "2025-07-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "nd_6abce994fff02d267bb5364fc412b5cf_a2_c5_pc_1",
+          "base": "35/2023/NĐ-CP",
+          "expire_date": "2025-07-01",
+          "first_amendment": {
+            "doc_id": "nd_4967935146a98fe7087f0ff99e54b6a4",
+            "doc_identity": "178/2025/NĐ-CP",
+            "chunk_id": "nd_4967935146a98fe7087f0ff99e54b6a4_qdinh_ch5_a29_c3",
+            "effect_date": "2025-07-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "nd_6abce994fff02d267bb5364fc412b5cf_a2_c5_pd",
+          "base": "35/2023/NĐ-CP",
+          "expire_date": "2025-07-01",
+          "first_amendment": {
+            "doc_id": "nd_4967935146a98fe7087f0ff99e54b6a4",
+            "doc_identity": "178/2025/NĐ-CP",
+            "chunk_id": "nd_4967935146a98fe7087f0ff99e54b6a4_qdinh_ch5_a29_c3",
+            "effect_date": "2025-07-01",
+            "amend_type": "REPEAL"
+          }
+        }
+      ]
+    },
+    {
+      "id": "84656",
+      "target_time": "2026-03-11",
+      "original_pairs": 13,
+      "flagged_pairs": [
+        {
+          "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch1_a2_c2_pb_9",
+          "base": "111/2013/TT-BTC",
+          "expire_date": "2015-07-30",
+          "first_amendment": {
+            "doc_id": "tt_0cd2d78a18bc9765766b11ba5a8f4386",
+            "doc_identity": "92/2015/TT-BTC",
+            "chunk_id": "tt_0cd2d78a18bc9765766b11ba5a8f4386_ch3_a11_c1",
+            "effect_date": "2015-07-30",
+            "amend_type": "MODIFY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "89864",
+      "target_time": "2026-07-13",
+      "original_pairs": 63,
+      "flagged_pairs": [
+        {
+          "chunk_id": "luat_89486eaa1245cd8945d89d6ab1bf15d8_ch1_a5_c1",
+          "base": "48/2024/QH15",
+          "expire_date": "2026-01-01",
+          "first_amendment": {
+            "doc_id": "luat_8b33b5df3e9ff27df184c7949423e5fc",
+            "doc_identity": "149/2025/QH15",
+            "chunk_id": "luat_8b33b5df3e9ff27df184c7949423e5fc_a1_c1_pa",
+            "effect_date": "2026-01-01",
+            "amend_type": "MODIFY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "83913",
+      "target_time": "2026-01-23",
+      "original_pairs": 27,
+      "flagged_pairs": [
+        {
+          "chunk_id": "luat_89486eaa1245cd8945d89d6ab1bf15d8_ch1_a5_c1",
+          "base": "48/2024/QH15",
+          "expire_date": "2026-01-01",
+          "first_amendment": {
+            "doc_id": "luat_8b33b5df3e9ff27df184c7949423e5fc",
+            "doc_identity": "149/2025/QH15",
+            "chunk_id": "luat_8b33b5df3e9ff27df184c7949423e5fc_a1_c1_pa",
+            "effect_date": "2026-01-01",
+            "amend_type": "MODIFY"
+          }
+        }
+      ]
+    },
+    {
+      "id": "84170",
+      "target_time": "2026-02-06",
+      "original_pairs": 41,
+      "flagged_pairs": [
+        {
+          "chunk_id": "nd_7aa3301485eb24ee00344a9f363e8e25_ch4_a18_c3_pb",
+          "base": "01/2019/NĐ-CP",
+          "expire_date": "2026-01-26",
+          "first_amendment": {
+            "doc_id": "nd_e34549b32a186c2be4e668fd43a775fc",
+            "doc_identity": "42/2026/NĐ-CP",
+            "chunk_id": "nd_e34549b32a186c2be4e668fd43a775fc_ch4_a67_c2",
+            "effect_date": "2026-01-26",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "luat_01456245bbe4715ad3d47affa6ac1f75_ch11_sec1_a102_c1_pd",
+          "base": "16/2017/QH14",
+          "expire_date": "2026-01-01",
+          "first_amendment": {
+            "doc_id": "luat_97acaa02913d59f5fc36038b884bbb16",
+            "doc_identity": "146/2025/QH15",
+            "chunk_id": "luat_97acaa02913d59f5fc36038b884bbb16_a8_c19",
+            "effect_date": "2026-01-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "luat_01456245bbe4715ad3d47affa6ac1f75_ch11_sec1_a102_c1_ph",
+          "base": "16/2017/QH14",
+          "expire_date": "2026-01-01",
+          "first_amendment": {
+            "doc_id": "luat_97acaa02913d59f5fc36038b884bbb16",
+            "doc_identity": "146/2025/QH15",
+            "chunk_id": "luat_97acaa02913d59f5fc36038b884bbb16_a8_c17_pa",
+            "effect_date": "2026-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "luat_01456245bbe4715ad3d47affa6ac1f75_ch11_sec1_a102_c2_pa",
+          "base": "16/2017/QH14",
+          "expire_date": "2026-01-01",
+          "first_amendment": {
+            "doc_id": "luat_97acaa02913d59f5fc36038b884bbb16",
+            "doc_identity": "146/2025/QH15",
+            "chunk_id": "luat_97acaa02913d59f5fc36038b884bbb16_a8_c19",
+            "effect_date": "2026-01-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "luat_01456245bbe4715ad3d47affa6ac1f75_ch11_sec1_a102_c2_pb",
+          "base": "16/2017/QH14",
+          "expire_date": "2026-01-01",
+          "first_amendment": {
+            "doc_id": "luat_97acaa02913d59f5fc36038b884bbb16",
+            "doc_identity": "146/2025/QH15",
+            "chunk_id": "luat_97acaa02913d59f5fc36038b884bbb16_a8_c19",
+            "effect_date": "2026-01-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "luat_01456245bbe4715ad3d47affa6ac1f75_ch11_sec1_a102_c2_pc",
+          "base": "16/2017/QH14",
+          "expire_date": "2026-01-01",
+          "first_amendment": {
+            "doc_id": "luat_97acaa02913d59f5fc36038b884bbb16",
+            "doc_identity": "146/2025/QH15",
+            "chunk_id": "luat_97acaa02913d59f5fc36038b884bbb16_a8_c19",
+            "effect_date": "2026-01-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "luat_01456245bbe4715ad3d47affa6ac1f75_ch11_sec1_a102_c2_pd",
+          "base": "16/2017/QH14",
+          "expire_date": "2026-01-01",
+          "first_amendment": {
+            "doc_id": "luat_97acaa02913d59f5fc36038b884bbb16",
+            "doc_identity": "146/2025/QH15",
+            "chunk_id": "luat_97acaa02913d59f5fc36038b884bbb16_a8_c19",
+            "effect_date": "2026-01-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "luat_01456245bbe4715ad3d47affa6ac1f75_ch11_sec1_a102_c2_pdd",
+          "base": "16/2017/QH14",
+          "expire_date": "2026-01-01",
+          "first_amendment": {
+            "doc_id": "luat_97acaa02913d59f5fc36038b884bbb16",
+            "doc_identity": "146/2025/QH15",
+            "chunk_id": "luat_97acaa02913d59f5fc36038b884bbb16_a8_c19",
+            "effect_date": "2026-01-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "luat_01456245bbe4715ad3d47affa6ac1f75_ch11_sec1_a102_c2_pe",
+          "base": "16/2017/QH14",
+          "expire_date": "2026-01-01",
+          "first_amendment": {
+            "doc_id": "luat_97acaa02913d59f5fc36038b884bbb16",
+            "doc_identity": "146/2025/QH15",
+            "chunk_id": "luat_97acaa02913d59f5fc36038b884bbb16_a8_c19",
+            "effect_date": "2026-01-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "luat_01456245bbe4715ad3d47affa6ac1f75_ch11_sec1_a102_c2_pg",
+          "base": "16/2017/QH14",
+          "expire_date": "2026-01-01",
+          "first_amendment": {
+            "doc_id": "luat_97acaa02913d59f5fc36038b884bbb16",
+            "doc_identity": "146/2025/QH15",
+            "chunk_id": "luat_97acaa02913d59f5fc36038b884bbb16_a8_c19",
+            "effect_date": "2026-01-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "luat_01456245bbe4715ad3d47affa6ac1f75_ch11_sec1_a102_c2_ph",
+          "base": "16/2017/QH14",
+          "expire_date": "2026-01-01",
+          "first_amendment": {
+            "doc_id": "luat_97acaa02913d59f5fc36038b884bbb16",
+            "doc_identity": "146/2025/QH15",
+            "chunk_id": "luat_97acaa02913d59f5fc36038b884bbb16_a8_c19",
+            "effect_date": "2026-01-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "luat_01456245bbe4715ad3d47affa6ac1f75_ch11_sec1_a102_c2_pi",
+          "base": "16/2017/QH14",
+          "expire_date": "2026-01-01",
+          "first_amendment": {
+            "doc_id": "luat_97acaa02913d59f5fc36038b884bbb16",
+            "doc_identity": "146/2025/QH15",
+            "chunk_id": "luat_97acaa02913d59f5fc36038b884bbb16_a8_c19",
+            "effect_date": "2026-01-01",
+            "amend_type": "REPEAL"
+          }
+        },
+        {
+          "chunk_id": "luat_01456245bbe4715ad3d47affa6ac1f75_ch11_sec1_a102_c3_pa",
+          "base": "16/2017/QH14",
+          "expire_date": "2026-01-01",
+          "first_amendment": {
+            "doc_id": "luat_97acaa02913d59f5fc36038b884bbb16",
+            "doc_identity": "146/2025/QH15",
+            "chunk_id": "luat_97acaa02913d59f5fc36038b884bbb16_a8_c17_pc",
+            "effect_date": "2026-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "luat_01456245bbe4715ad3d47affa6ac1f75_ch11_sec1_a102_c3_pb",
+          "base": "16/2017/QH14",
+          "expire_date": "2026-01-01",
+          "first_amendment": {
+            "doc_id": "luat_97acaa02913d59f5fc36038b884bbb16",
+            "doc_identity": "146/2025/QH15",
+            "chunk_id": "luat_97acaa02913d59f5fc36038b884bbb16_a8_c17_pc",
+            "effect_date": "2026-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "luat_01456245bbe4715ad3d47affa6ac1f75_ch11_sec1_a102_c3_pc",
+          "base": "16/2017/QH14",
+          "expire_date": "2026-01-01",
+          "first_amendment": {
+            "doc_id": "luat_97acaa02913d59f5fc36038b884bbb16",
+            "doc_identity": "146/2025/QH15",
+            "chunk_id": "luat_97acaa02913d59f5fc36038b884bbb16_a8_c17_pc",
+            "effect_date": "2026-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "luat_01456245bbe4715ad3d47affa6ac1f75_ch11_sec1_a102_c3_pd",
+          "base": "16/2017/QH14",
+          "expire_date": "2026-01-01",
+          "first_amendment": {
+            "doc_id": "luat_97acaa02913d59f5fc36038b884bbb16",
+            "doc_identity": "146/2025/QH15",
+            "chunk_id": "luat_97acaa02913d59f5fc36038b884bbb16_a8_c17_pc",
+            "effect_date": "2026-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "luat_01456245bbe4715ad3d47affa6ac1f75_ch11_sec1_a102_c3_pdd",
+          "base": "16/2017/QH14",
+          "expire_date": "2026-01-01",
+          "first_amendment": {
+            "doc_id": "luat_97acaa02913d59f5fc36038b884bbb16",
+            "doc_identity": "146/2025/QH15",
+            "chunk_id": "luat_97acaa02913d59f5fc36038b884bbb16_a8_c17_pc",
+            "effect_date": "2026-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "luat_01456245bbe4715ad3d47affa6ac1f75_ch11_sec1_a102_c3_pe",
+          "base": "16/2017/QH14",
+          "expire_date": "2026-01-01",
+          "first_amendment": {
+            "doc_id": "luat_97acaa02913d59f5fc36038b884bbb16",
+            "doc_identity": "146/2025/QH15",
+            "chunk_id": "luat_97acaa02913d59f5fc36038b884bbb16_a8_c17_pc",
+            "effect_date": "2026-01-01",
+            "amend_type": "MODIFY"
+          }
+        },
+        {
+          "chunk_id": "luat_01456245bbe4715ad3d47affa6ac1f75_ch11_sec2_a105_c2",
+          "base": "16/2017/QH14",
+          "expire_date": "2026-01-01",
+          "first_amendment": {
+            "doc_id": "luat_97acaa02913d59f5fc36038b884bbb16",
+            "doc_identity": "146/2025/QH15",
+            "chunk_id": "luat_97acaa02913d59f5fc36038b884bbb16_a8_c19",
+            "effect_date": "2026-01-01",
+            "amend_type": "REPEAL"
+          }
+        }
+      ]
+    }
+  ],
+  "graph_review_sample": [
+    {
+      "chunk_id": "nd_860f926eae8fccd49e5e0eb81997912f_a1_c11_pc_1",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2025-11-29",
+        "sources": [
+          "nd_9a34c1fcf80109217d9581e90b641f00_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_77f3fe8ccf8edbe48d16b1a39c0f4919_qdinh_ch8_sec1_a131_c4_pb",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2018-11-12",
+        "sources": [
+          "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch2_a5_c70_pc"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_d728ca144aacbab8b0f2f6812bbece03_ch2_a9",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "1992-08-10",
+        "sources": [
+          "nd_d925550320953cdffc3c836d91a278bd_a2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_9dd45f99ae62da41408f56a21792a689_a1_c1_pd",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2021-08-12",
+        "sources": [
+          "nq_9b0010551405b6260530aa0006e6e669_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_6ec718fb90c208c71a0c14c24f4058c1_a3",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2022-11-01",
+        "sources": [
+          "qd_0f4f4aae3a8a3da0678b145ff79e4de4_a1_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_187b97dc9ade2af93d44293e9b5d92c4_ch7_a58_c6",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2013-03-01",
+        "sources": [
+          "tt_25a7c5930a1caf1955f8d49f75210355_sec5_a22_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_4a0031b9663878a2d430d9560f74caab_ch1_sec1_a2_c2",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2016-08-01",
+        "sources": [
+          "nd_4a8ed8c755c5101326cf6c8ee60f36c6_a2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_4818f363e760e88373882fbb7c13bc1b_ch8_a28_c1_pdd",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2011-03-14",
+        "sources": [
+          "tt_18dfc196126fd1bcf1ac37aedb88ac1f_a2_c6_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_03cd646d9d40464aa28d7df47177d5aa_ch3_a19_c2_pa",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2026-08-05",
+        "sources": [
+          "nd_6ebfc2a8ecd2202767a18f4f824d1b87_a15_c9"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_6bf944c7399162e051c404ff23f63d7c_qdinh_ch2_a13_c11",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2019-05-25",
+        "sources": [
+          "qd_887aa81fb799c756217ec25e65319370_a1_c5"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_46684d5ff1e28dccb131fc988b022a30_qdinh_sec1_a4_pc_1",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2024-01-27",
+        "sources": [
+          "tt_2aba86e1f6f0fb6396c086ecfaeb52d7_a4_c2_pd"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_63145ab247ee2ba8998db32f0e003f9c_a1_c2_pc",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2013-05-03",
+        "sources": [
+          "nq_69fdfff5fb0125e47bd4da47e87cd11a_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_d0ffa04c1300e20df2250c5d3ffb22ac_qdinh_ch2_a6_c2",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2016-12-01",
+        "sources": [
+          "qd_8325f8654b64592c4355c45f41ed0d5b_a2_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_7f6304a0c399f926936389af4cde880b_a2_c29",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2018-12-10",
+        "sources": [
+          "qd_9ab4207f23386081ed46c86d8309b486_a2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_1e19131a6f87cd6baa141ae99ac1edb7_ch1_a6_c4_pb",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2025-11-18",
+        "sources": [
+          "tt_27c494ddd51ed0c8985f91970f317a2d_a6"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_1ae015ffce2ef8428601b577ea2f4c98_a1_c2_pc",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2026-05-30",
+        "sources": [
+          "qd_1bdcf791bd8d88d8903d7e70b6f4e195_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_9738fb33f2fe5dc0b7f35b80a3f870e2_ch3_a21_c2_pk",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2025-08-31",
+        "sources": [
+          "tt_070a407923097e065582905356d1e387_a10_c3"
+        ]
+      },
+      "current": {
+        "expire_date": "2025-12-01",
+        "sources": [
+          "tt_070a407923097e065582905356d1e387_a10_c3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_5766608a4b59b7909aaa699a96390323_ch4_a11_c1_pc",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2025-05-05",
+        "sources": [
+          "tt_0743449405403541615e55ea984f575c_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_9f3e1c9f82adb22dac4d5502d3b7d04a_a2_c2",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2025-06-13",
+        "sources": [
+          "qd_aac1de4c82253516d8136e83c7d67dae_a1_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "luat_408ac80ca1031f6fc172e96bd600ef28_ch2_a8_c2",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "1993-09-01",
+        "sources": [
+          "luat_793492112720fe5863717413aed9ca5c_a1"
+        ]
+      },
+      "current": {
+        "expire_date": "1996-01-01",
+        "sources": [
+          "luat_5785b54305300dbdfb84fd96719da943_a1_c2_1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_9d01134aa833838e29bec4ddd0bcec4c_a1",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2026-03-13",
+        "sources": [
+          "nd_777820a63ad828d2ce7247510e104874_a1",
+          "nd_777820a63ad828d2ce7247510e104874_a1_1",
+          "nd_777820a63ad828d2ce7247510e104874_pl4_a1",
+          "nd_777820a63ad828d2ce7247510e104874_pl16_a1"
+        ]
+      },
+      "current": {
+        "expire_date": "2026-03-13",
+        "sources": [
+          "nd_777820a63ad828d2ce7247510e104874_a1",
+          "nd_777820a63ad828d2ce7247510e104874_a1_1",
+          "nd_777820a63ad828d2ce7247510e104874_pl16_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_1a6988825b4964c79b198f7c72c79d86_a1",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2025-04-25",
+        "sources": [
+          "qd_b5dfae82d8555d60cb4b896c05f34eb8_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_9db6984f65174d5a93276483fef51a82_a4_c5",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2026-07-01",
+        "sources": [
+          "tt_78464708ca4ff2c1234b03c57c4bf24d_a5_c3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_684ee56a8e66992da074e672fd860b9f_a1_c3_pa",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2023-02-15",
+        "sources": [
+          "qd_3e0ad42e7ba74bc56f3b0c23024b8b31_a1"
+        ]
+      },
+      "current": {
+        "expire_date": "2024-07-12",
+        "sources": [
+          "nq_a319b1e5e2aaf455cee3ec042db35d88_a1_c4_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_55c5235e80ff3e349d4b3480a258a85a_ch2_a7_c3",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2023-04-27",
+        "sources": [
+          "tt_3e643dcbfa05ce8cdd9482de72c9a788_a1_c4"
+        ]
+      },
+      "current": {
+        "expire_date": "2021-01-01",
+        "sources": [
+          "tt_833f8dfdf265ecaae0435325400c57fa_a1_c8_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_1398d5111d517d7ee540554dbed40147_a2_c3",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2019-05-15",
+        "sources": [
+          "qd_90d50804d76b6294a763be189c8ca402_a1_c1",
+          "qd_90d50804d76b6294a763be189c8ca402_a1_c2",
+          "qd_90d50804d76b6294a763be189c8ca402_a2",
+          "qd_90d50804d76b6294a763be189c8ca402_a4"
+        ]
+      },
+      "current": {
+        "expire_date": "2021-05-01",
+        "sources": [
+          "qd_0add7d511a881db21eba79dc15a71309_a2_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "luat_8ff1d7939fbdb5fd3e6d7dd52fc81f78_ch3_a40_c4_pd",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2026-07-01",
+        "sources": [
+          "luat_6da4052717efcea06eee122e6a78bfc7_a9_c7_pc"
+        ]
+      }
+    },
+    {
+      "chunk_id": "luat_559ee646f8dca540613d575a3fda6bb6_ch2_sec1_a12_c7",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2021-07-01",
+        "sources": [
+          "luat_1c4069ef213cd356292c2e37bfd23b5e_a1_c4_pc"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_96c22f5c1915ea7e036028da170176e2_a1_c6_2",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2025-11-11",
+        "sources": [
+          "tt_2b402493cbf8625984759fb14c35de8a_a1"
+        ]
+      },
+      "current": {
+        "expire_date": "2021-10-14",
+        "sources": [
+          "tt_5635e6ddb0a3f6188f34dd6f574023b5_a2_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_8cec091218576d83a03f79354b9c45f6_a1_c1_pb",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2015-08-10",
+        "sources": [
+          "qd_5d0db415d4ae3fa670c779315d2bb034_a2"
+        ]
+      },
+      "current": {
+        "expire_date": "2020-02-10",
+        "sources": [
+          "qd_5e7169dfebdc3e236d9924d65e1c7f9c_a1_c2_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_3829c4acb1c743e9a92b7222de18a50f_a2_c1",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2026-02-03",
+        "sources": [
+          "tt_ca38003fcc27f6784309cf5e65cc22df_ch1_a1"
+        ]
+      },
+      "current": {
+        "expire_date": "2025-05-05",
+        "sources": [
+          "tt_81812a81a1a8438ad75bf87fe8e16584_a3_c3_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_3ac840c5c58ffb1c34aa7203f378e70b_a1_c3",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2018-09-22",
+        "sources": [
+          "qd_442144eed3116d573b6d9639433dbda6_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "bl_312895f82baae4caa99be7356b6196d2_partthu_hai_ch23_sec1_a355_c5",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2025-07-01",
+        "sources": [
+          "luat_17791040be3cce33ec965cc6a9d449ec_a252_c24"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_5fbc66e6412b36275246ccf52b4cb349_a1_c3_pb",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2021-08-15",
+        "sources": [
+          "nq_29e702ad34f86d266604e137ebeadee3_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_67d8674b7615994c1a7d12cbfbd750c6_a3_c2_pb",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2022-12-19",
+        "sources": [
+          "nq_a03abb9ed609e2f104f9aad2f734ca81_a1_c1"
+        ]
+      },
+      "current": {
+        "expire_date": "2023-12-17",
+        "sources": [
+          "nq_6dd247be523b71b72dd1f5d0a658882b_a1_c2_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_737840a7a773faa532a839cb3275bd07_qdinh_ch3_a12_c10_pb",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2026-04-23",
+        "sources": [
+          "qd_0f9259b55fa93697418cd9ac8e880cce_a2_c10_pb",
+          "qd_0f9259b55fa93697418cd9ac8e880cce_a2_c10_pc"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_2d5de4df04007eee3d08a7a890ddfdd4_a2_c12_pc",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2018-06-10",
+        "sources": [
+          "qd_1e3e989599f600dbc04ab22d9f46fab2_a1",
+          "qd_1e3e989599f600dbc04ab22d9f46fab2_a2",
+          "qd_1e3e989599f600dbc04ab22d9f46fab2_a3",
+          "qd_1e3e989599f600dbc04ab22d9f46fab2_a4"
+        ]
+      }
+    },
+    {
+      "chunk_id": "luat_a0ec6b2f829b842166376747c87e9646_ch6_sec5_a247_c1",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2018-01-01",
+        "sources": [
+          "luat_37daf8b22108e2df88af0029982608a3_ch8_a112_c3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "bl_312895f82baae4caa99be7356b6196d2_partthu_hai_ch21_sec1_a277_c2_pa",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2018-01-01",
+        "sources": [
+          "luat_fd59633f341a2066cf05ed95803712f0_a1_c5_pc_88"
+        ]
+      },
+      "current": {
+        "expire_date": "2018-01-01",
+        "sources": [
+          "luat_fd59633f341a2066cf05ed95803712f0_a1_c5_pc_88"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_4db694b957b253d87ed0f887327c2355_a1_c3",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2024-08-05",
+        "sources": [
+          "nq_a51157ad677182e315facaec8669fa37_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "bl_312895f82baae4caa99be7356b6196d2_partthu_hai_ch21_sec3_a303_c2_pe",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2018-01-01",
+        "sources": [
+          "luat_fd59633f341a2066cf05ed95803712f0_a1_c5_pdd_39"
+        ]
+      },
+      "current": {
+        "expire_date": "2018-01-01",
+        "sources": [
+          "luat_fd59633f341a2066cf05ed95803712f0_a1_c5_pdd_39"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_1497c1f0aab3530b46576a5367be9020_ch3_sec6_a56_c5_pa",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2026-08-01",
+        "sources": [
+          "nd_0a1d8165a017b74544bdc2f265ccf5a3_a26_c8"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_fc8a80c0b6a57db1141fd074e5eab3de_ch7_sec5_a134_c4_pb",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2018-06-05",
+        "sources": [
+          "tt_1fa2ab04641df8d0e3d89d6f32f8635c_a52đ_c11_pc_9"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_3ca96a7778427753176cf83b9d81240d_qdinh_a13_c1_pb",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2026-05-19",
+        "sources": [
+          "tt_71b899304f120b209523c37b775fbaa8_ch3_a13"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_a8118a49afc69fcbe0c367b8905f387a_ch1_a7_c1",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2021-03-29",
+        "sources": [
+          "nd_03c058e7b5373d6a95d5ad20f0bf1209_ch8_a89_c5_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_49eb6a4496ff8887c631c85581e1c172_a1_c3_pd",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2024-12-20",
+        "sources": [
+          "nq_08cf350773e7c80d5f842a84626d6c72_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_8805eefbf476d916d439609ae1175f8a_qdinh_ch2_sec1_a3_c1",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2017-11-20",
+        "sources": [
+          "qd_211d6433e58fe712e7865d065e3ac859_a1_c2"
+        ]
+      },
+      "current": {
+        "expire_date": "2017-11-20",
+        "sources": [
+          "qd_211d6433e58fe712e7865d065e3ac859_a1_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_bfbea273dd87310ca5cce45e6dcdef09_qdinh_ch5_a18_c2_pa",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2025-01-31",
+        "sources": [
+          "tt_91e0ffb36dba020f2dafdcc903d079f2_a1_c26_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_9e5297cb0aef4dc1755046fb6c311835_a2_pb",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2023-12-16",
+        "sources": [
+          "nq_73e6cd2655d90b299aaacc5e6e42ff6d_a2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_396423f9a965e51ec53bf19c4d877d52_a4_c1_pb",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2017-11-16",
+        "sources": [
+          "tt_6831570a71c62cfefcd2a222ea194348_a1_c3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_a943db4ce5db521c04658d50822fa3a5_qdinh_a3_c2_pe",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2017-11-20",
+        "sources": [
+          "qd_90c752e3aed8468a45c89896ec797e05_a1_c3_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_93bcb18d52da403a8c7c3bb20dd43c59_part1_a3_c8.1_pc_1",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2014-05-01",
+        "sources": [
+          "tt_64837191419b0353b5acfc220fb122c0_a1_c4"
+        ]
+      },
+      "current": {
+        "expire_date": "2014-05-01",
+        "sources": [
+          "tt_64837191419b0353b5acfc220fb122c0_a1_c4"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_6582d5af57ae8dc373e31a722d4f76dd_a3_c2",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2025-01-01",
+        "sources": [
+          "tt_435a04543bc89a190824c6f278061a12_a3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_0ddd59b870c00c5759f85ddc50bbf131_ch4_sec2_a80_c8_pb",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2022-01-01",
+        "sources": [
+          "nd_08c947f24c312baa835f824e44e6aa0c_a2_c10_pdd_15"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_11a5c2da9d50ec533c31e4498a6c3792_a1",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2009-04-27",
+        "sources": [
+          "nq_a64f8767ead5a1605c18389c5849bb60_a1_c1",
+          "nq_a64f8767ead5a1605c18389c5849bb60_a1_c2",
+          "nq_a64f8767ead5a1605c18389c5849bb60_a1_c3",
+          "nq_a64f8767ead5a1605c18389c5849bb60_a1_c4",
+          "nq_a64f8767ead5a1605c18389c5849bb60_a2_c1",
+          "nq_a64f8767ead5a1605c18389c5849bb60_a2_c2"
+        ]
+      },
+      "current": {
+        "expire_date": "2008-11-01",
+        "sources": [
+          "nq_3980b3719192970e8a45fb214ff2b7bf_a2_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_83dbcb6e229297617911dfdbbe24dd4b_ch3_sec2_a18_c4",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2013-07-01",
+        "sources": [
+          "tt_65a51fe0226a852bc43dad496a66cc2c_a1_c10"
+        ]
+      },
+      "current": {
+        "expire_date": "2013-07-01",
+        "sources": [
+          "tt_65a51fe0226a852bc43dad496a66cc2c_a1_c10"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_03d00a9457a82cfc00c3ed65219ae31f_ch5_sec3_a64_c2_pc_1",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2020-04-01",
+        "sources": [
+          "nd_53ba495de092b628c6f088ddbd9fc01f_a1_c4"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_9a8e51df9c3c06d8a3a21107191134ce_a2",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2022-01-10",
+        "sources": [
+          "qd_877abcdcd25444485907ab36b0813ffe_a2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_569b07aa4d03f2e3361c5631160bda4f_a1_c2_pd",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2016-09-30",
+        "sources": [
+          "qd_6ee39daf81584e5d64eca8bb09b27744_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_3b465b9544120f787f7166ed8c49cc16_a10_c3_pa",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2022-12-19",
+        "sources": [
+          "nq_14b5044b4a53b74a8650433b27df19bb_a1_c1",
+          "nq_14b5044b4a53b74a8650433b27df19bb_a1_c2",
+          "nq_14b5044b4a53b74a8650433b27df19bb_a1_c3",
+          "nq_14b5044b4a53b74a8650433b27df19bb_a1_c4"
+        ]
+      },
+      "current": {
+        "expire_date": "2022-12-19",
+        "sources": [
+          "nq_14b5044b4a53b74a8650433b27df19bb_a1_c3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_7237d86956901df81ed78647a6ddbdb1_part2_ch2_a15_c3_pe",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2024-06-01",
+        "sources": [
+          "tt_6982650f74956b910e98456d91b54170_a4_c3_pb_4"
+        ]
+      },
+      "current": {
+        "expire_date": "2019-12-01",
+        "sources": [
+          "tt_508bd18d2439794db94214186c186224_a1_c11_pdd"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_41c9e45fa8d35b9f806088f9a7d2bbc2_a9_c4_pb",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2026-07-01",
+        "sources": [
+          "tt_808fbbfb599e0902e3a967715f42fd12_a5"
+        ]
+      },
+      "current": {
+        "expire_date": "2025-12-31",
+        "sources": [
+          "tt_fa8eb5305b9dae819367b2a7e9ad4e9c_ch5_a15_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_6bc37e853410d237d7c75fd9f320d540_qdinh_sec2_a20_c1_pd",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2020-01-01",
+        "sources": [
+          "tt_5b4ee4594e4a14c690be3384687e97ae_a2_c9"
+        ]
+      },
+      "current": {
+        "expire_date": "2020-01-01",
+        "sources": [
+          "tt_5b4ee4594e4a14c690be3384687e97ae_a2_c9"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_2d9c0efb5c58ac61a78fbb1177924106_qdinh_ch1_a2_c9",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2019-08-08",
+        "sources": [
+          "qd_9f190d31828e66b66141da683f9a47c0_a2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_978be7aaea9afb39db20458bd4939426_qdinh_ch4_a16_c1",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2010-05-01",
+        "sources": [
+          "qd_5430c6aeebdaa0a5ae3e080a3a354f57_a3_c7"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_38ceab8dbd64dd235589078e02443ed2_ch2_sec3_a16_c4",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2014-02-01",
+        "sources": [
+          "nd_422e5db0724762cbdf25bb4105340097_a1_c6_pd"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_4ebb70008e23d5164e304afde0365bbc_ch1_sec3_a19_c6_pdd",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2012-11-10",
+        "sources": [
+          "nd_15c7b62a260f88fbb12df3e237f5607d_a1_c10_pc_13"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_5c41e3df1702bfce90235a31e09ede50_ch2_a4_c1_pd",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2025-03-01",
+        "sources": [
+          "tt_64909e14800012111c6a19df9bb610a3_a1_c3_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_6abce994fff02d267bb5364fc412b5cf_a8_c2",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2026-01-15",
+        "sources": [
+          "nd_bf0c212f9f1c67385677d416fb4de28e_qdinh_a12_c5"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_650bff1439f5d5699e750ac3f4f5975d_qdinh_a12_c3",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2013-11-10",
+        "sources": [
+          "qd_283b9241714caf53a90ea3396405ea22_a1_c1"
+        ]
+      },
+      "current": {
+        "expire_date": "2013-11-10",
+        "sources": [
+          "qd_283b9241714caf53a90ea3396405ea22_a1_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_796a4d22dcfe258206ee257012499f63_a1_c1.2",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2010-04-20",
+        "sources": [
+          "qd_2f57f67148f338f28af81ee4434320ee_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_7c843c93172d6c0f5160fa23d5def998_qdinh_ch4_a24_c6",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2023-06-05",
+        "sources": [
+          "qd_39eb1796efebf24c78d36a41518e9775_a3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_60e07b6a4bc33f2fa09195c9a6b45bb9_a1_c2",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2019-09-01",
+        "sources": [
+          "qd_2b30b066faad40df1637522338a5290e_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_bb7e776d5a3565a731b4ce1131408923_ch1_sec7_a50_c4",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2026-05-15",
+        "sources": [
+          "nd_5a27e295d327084086327229c1d889f6_ch2_a50"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_57c2937f3ccdff79e5360c9627b423cd_a1",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2024-01-01",
+        "sources": [
+          "qd_4a557a611f067f61cbced7545972a5f4_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "luat_72f0fe56bd23120dc51fa76cdb083762_ch5_sec2_a79_c2_pd",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2026-01-01",
+        "sources": [
+          "luat_97acaa02913d59f5fc36038b884bbb16_a14_c20_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_7b4fc8c42ab4c25107e8c91bdf23e41a_ch7_sec3_a72_c4_pb",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2023-05-20",
+        "sources": [
+          "nd_743ff2bd6a8fa19b4713046a5ea1993c_a1_c11"
+        ]
+      },
+      "current": {
+        "expire_date": "2023-05-20",
+        "sources": [
+          "nd_743ff2bd6a8fa19b4713046a5ea1993c_a1_c11"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_9f5b4c8ae9b84087b26778972cbba5b8_qdinh_sec3_a11_c1_pdd",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2024-07-11",
+        "sources": [
+          "nq_168439f2435561149304c244d5b956f4_a1_c1"
+        ]
+      },
+      "current": {
+        "expire_date": "2024-07-11",
+        "sources": [
+          "nq_168439f2435561149304c244d5b956f4_a1_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_c189145a3cc1306e8c3a16bb1a6dfaf2_ch4_sec2_a60_c2_pc",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2018-09-15",
+        "sources": [
+          "nd_3d70af301e14f49cd2ec94fd623eab0d_a1_c4_pc_2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_246acb09aa0d31f9f41b287d769f1993_ch4_sec1_a51_c5",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2011-05-08",
+        "sources": [
+          "nd_2cda9af5cdf81524d4e465711bb69c39_qdinh_ch5_a51_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_42a88a2b830bf20e7e6638a748db65ee_ch2_a5_pc",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2016-07-29",
+        "sources": [
+          "tt_02775e20e346e3e78c887ce9e7a0f755_a1_c1"
+        ]
+      },
+      "current": {
+        "expire_date": "2016-07-29",
+        "sources": [
+          "tt_02775e20e346e3e78c887ce9e7a0f755_a1_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_40e652fc92f5812c489a915773c78958_ch2_sec1_a6_c4_pd",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2016-07-01",
+        "sources": [
+          "tt_18a17b41f7f7228776436b28b4917128_a2_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_5f7527bd467b9bfb884f997032ebc464_ch2_a11_c2_pa_7",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2015-07-30",
+        "sources": [
+          "tt_0cd2d78a18bc9765766b11ba5a8f4386_ch3_a16_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_54c06eb491e7ae4751cba392c7b8036e_ch2_sec8_a33_c1_pd",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2024-11-15",
+        "sources": [
+          "nd_6243e11e82415d6cf65279da05aced3f_a17a_c4_pb_14"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_0160a1a23a5bb6c54e113da9a297b6dc_qdinh_ch2_a3_c1",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2009-11-30",
+        "sources": [
+          "qd_aaca8612955cde0efefabb212be69cb2_a1_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "luat_0114010841682b1628b0549360689f49_ch2_sec1_a11_c3",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2019-01-01",
+        "sources": [
+          "luat_84af5cd584983cb07fe3a4cd95cad253_a7_c16"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_3b5904fc8b4dbf55dbbe698d765998f9_qdinh_a6_c2",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2018-06-01",
+        "sources": [
+          "qd_23074b2914b39fad4d4bbd031ec7bebb_a1_c1",
+          "qd_23074b2914b39fad4d4bbd031ec7bebb_a2",
+          "qd_23074b2914b39fad4d4bbd031ec7bebb_a3"
+        ]
+      },
+      "current": {
+        "expire_date": "2021-01-11",
+        "sources": [
+          "qd_7ac363b0b1094d76bf723bb78ad89fd0_a1_c5"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_4e21147ec95575ee2c491f2ff87c9edd_qdinh_ch3_a16_c2",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2023-03-09",
+        "sources": [
+          "qd_74756e0345240eb0812a9b8473f4493b_a1_c5"
+        ]
+      },
+      "current": {
+        "expire_date": "2019-05-15",
+        "sources": [
+          "qd_7ebb674580892c5234ef20325e90414b_a1_c15"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_8c59519aa5a5bfa335f209efbd5f1a57_ch3_sec2_a18_c3_pa",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2023-04-14",
+        "sources": [
+          "tt_3e63825c5817e5c6dc80289ae7986c2c_a1_c3"
+        ]
+      },
+      "current": {
+        "expire_date": "2015-01-01",
+        "sources": [
+          "tt_d11efe9c208a8337330e823ec3f3a7b2_a1_c12_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "luat_1b63a1a0b5e50ef7895cafecd6e28258_partthu_ba_ch8_sec2_a107_c2_pc",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2026-04-01",
+        "sources": [
+          "luat_5467d2a879cac4c48490ae161ea2346e_a11b_c32"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_9190064e5ade0ce8f1d3da5258ffe7ec_ch2_a15_c2",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2026-03-15",
+        "sources": [
+          "nd_e4d24637e38c3f7fc477d3dd515ac793_a3_c18"
+        ]
+      },
+      "current": {
+        "expire_date": "2026-03-15",
+        "sources": [
+          "nd_e4d24637e38c3f7fc477d3dd515ac793_a3_c18"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_58293e1519bc9ca162953244772d5670_a1",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2024-05-08",
+        "sources": [
+          "qd_2795edbd76661a1dc4ffbc0f110ec6b5_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_4b406be1bcda124db403c9124a4d9c3b_ch2_sec1_a6_c2_pc",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2021-08-15",
+        "sources": [
+          "tt_76d111e043bc0d3ff396f49b3db0bedc_a1_c3_1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_70be6dbac7c9ef9c3aff807024041105_a1_c3",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2018-09-01",
+        "sources": [
+          "qd_760914215bb9175ca8ce686e23ab507c_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_a89ea45f60fc807ba80cd39d0e50410b_a2_c3_pd",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2018-09-24",
+        "sources": [
+          "qd_2fd0c97e3c20ec95fb374b2842fbeca2_a1_c4"
+        ]
+      },
+      "current": {
+        "expire_date": "2018-09-24",
+        "sources": [
+          "qd_2fd0c97e3c20ec95fb374b2842fbeca2_a1_c4"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_96c22f5c1915ea7e036028da170176e2_a1_c6",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2025-11-11",
+        "sources": [
+          "tt_2b402493cbf8625984759fb14c35de8a_a1"
+        ]
+      },
+      "current": {
+        "expire_date": "2021-10-14",
+        "sources": [
+          "tt_5635e6ddb0a3f6188f34dd6f574023b5_a2_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "luat_8d417713f27c807cfb1bf7a59c177dc0_ch8_a58_c2_pd",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2026-01-01",
+        "sources": [
+          "luat_97acaa02913d59f5fc36038b884bbb16_a6_c5_pa"
+        ]
+      },
+      "current": {
+        "expire_date": "2026-01-01",
+        "sources": [
+          "luat_97acaa02913d59f5fc36038b884bbb16_a6_c5_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "luat_6e966ed7859e6c90dac3e350853e8a8b_partthu_tuw_ch2_a123_c1_pdd",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2025-07-01",
+        "sources": [
+          "luat_8edf8f9e58fb9b842696d84192ac81cf_a1_c24_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "luat_7744223ee1d054d85c8a32c50d4b65ea_ch2_sec1_a11_c3_pdd",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2019-01-01",
+        "sources": [
+          "luat_84af5cd584983cb07fe3a4cd95cad253_a5_c2"
+        ]
+      },
+      "current": {
+        "expire_date": "2019-01-01",
+        "sources": [
+          "luat_84af5cd584983cb07fe3a4cd95cad253_a5_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_684ee56a8e66992da074e672fd860b9f_a1_c3_pdd",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2023-02-15",
+        "sources": [
+          "qd_3e0ad42e7ba74bc56f3b0c23024b8b31_a1"
+        ]
+      },
+      "current": {
+        "expire_date": "2024-07-12",
+        "sources": [
+          "nq_a319b1e5e2aaf455cee3ec042db35d88_a1_c3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "bl_312895f82baae4caa99be7356b6196d2_partthu_hai_ch19_a237_c5_pd",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2018-01-01",
+        "sources": [
+          "luat_fd59633f341a2066cf05ed95803712f0_a1_c5_pdd",
+          "luat_fd59633f341a2066cf05ed95803712f0_a1_c5_pa_2"
+        ]
+      },
+      "current": {
+        "expire_date": "2025-07-01",
+        "sources": [
+          "luat_17791040be3cce33ec965cc6a9d449ec_a1_c6_pe_2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_864495c8f04d22395f61f29c5a33b0c2_qdinh_ch4_a22_c2_pa",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2024-11-01",
+        "sources": [
+          "qd_b940bdf7692d87c2c0e442c1745d95b6_a1_c3_pb"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_53750c60f5e7c67dc5e4f5d7329125b1_qdinh_ch2_a4_c5",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2017-10-15",
+        "sources": [
+          "qd_7bdcaa5af65a8d6358dd815936308927_a1_c5_pc"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_6d1c895a14c5c03b5d46ef155c441f52_qdinh_ch2_a7_c1",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2006-09-04",
+        "sources": [
+          "qd_05e1c3af88800d0098b7e7482e30672a_a1_c2_1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_fc8a80c0b6a57db1141fd074e5eab3de_ch4_sec2_a92_c2",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2018-06-05",
+        "sources": [
+          "tt_1fa2ab04641df8d0e3d89d6f32f8635c_a2_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_edc996380afd9e40aa6d61d9066ec4f4_ch2_sec2_a28_c2_pb",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2022-01-01",
+        "sources": [
+          "nd_c6539f2be6c2958cc062f4af5fd8cb97_a5_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_07d5596324b7982d6970bda5ef40d47a_a3_c4_pb",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2016-08-15",
+        "sources": [
+          "tt_54861a98aee753e2b492750d8f3c976a_a6_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_49055cfb6b1d157d181c47e3be41ce24_qdinh_a1_c2_pe",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2022-06-17",
+        "sources": [
+          "qd_8856974480e1cee443fef369b95a2ffe_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_bfbea273dd87310ca5cce45e6dcdef09_qdinh_ch5_a18_c2_pc",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2025-01-31",
+        "sources": [
+          "tt_91e0ffb36dba020f2dafdcc903d079f2_a1_c26_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "luat_6e966ed7859e6c90dac3e350853e8a8b_partthu_hai_ch2_a39_c1_pc_3",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2025-07-01",
+        "sources": [
+          "luat_8edf8f9e58fb9b842696d84192ac81cf_a1_c30"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_6d4fc041ecc797308acd6b5a022b297e_a1_c2_pd_1",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2020-08-03",
+        "sources": [
+          "tt_3b324fafd48a5a2cdd803c9e04f52222_ch3_a5_c4"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_251b4e1f691db3871e5a5c2d26eee451_ch1_a11_c2",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2018-10-10",
+        "sources": [
+          "nd_292f8c55e515834d6956ba92983c2e2c_a1_c2"
+        ]
+      },
+      "current": {
+        "expire_date": "2018-10-10",
+        "sources": [
+          "nd_292f8c55e515834d6956ba92983c2e2c_a1_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "bl_312895f82baae4caa99be7356b6196d2_partthu_hai_ch14_a143_c2_pc",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2018-01-01",
+        "sources": [
+          "luat_fd59633f341a2066cf05ed95803712f0_a1_c3_pe_1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_ffb445e3c0144da6b72685110f569e7c_ch2_a9_c2_pb_2",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2019-10-15",
+        "sources": [
+          "tt_4bd710cbf458bc65d13ec648df29bb20_a2_c7_1"
+        ]
+      },
+      "current": {
+        "expire_date": "2019-10-15",
+        "sources": [
+          "tt_4bd710cbf458bc65d13ec648df29bb20_a2_c7_1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_1f571061b236c79ddb8befedec5b0a0f_a1_c1_pa",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2024-08-01",
+        "sources": [
+          "nq_79c48a4c307b4892b940b5ed9e316e6c_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_8b24fcf9723827718af193c507dfd5c5_qdinh_ch1_a2_c1",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2022-11-20",
+        "sources": [
+          "qd_16a4f57e111d5fad0487ae648bc70667_a2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_7237d86956901df81ed78647a6ddbdb1_part3_ch2_sec3_a28_c1_ph",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2019-12-01",
+        "sources": [
+          "tt_508bd18d2439794db94214186c186224_a1_c17_pa",
+          "tt_508bd18d2439794db94214186c186224_a1_c17_pb",
+          "tt_508bd18d2439794db94214186c186224_a1_c17_pc",
+          "tt_508bd18d2439794db94214186c186224_a1_c17_pd",
+          "tt_508bd18d2439794db94214186c186224_a1_c17_pdd",
+          "tt_508bd18d2439794db94214186c186224_a1_c17_pe",
+          "tt_508bd18d2439794db94214186c186224_a1_c17_pg",
+          "tt_508bd18d2439794db94214186c186224_a1_c17_ph"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_7aa3301485eb24ee00344a9f363e8e25_ch2_sec2_a10_c2_pb",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2026-01-26",
+        "sources": [
+          "nd_e34549b32a186c2be4e668fd43a775fc_ch4_a68_c5"
+        ]
+      },
+      "current": {
+        "expire_date": "2026-01-26",
+        "sources": [
+          "nd_e34549b32a186c2be4e668fd43a775fc_ch4_a68_c5"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_6d474dc190ccc2a6058e434b094f9766_a2_c4_pb",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2020-05-03",
+        "sources": [
+          "nq_506e0a2b681839bb9a6db98ea17fce7c_a1_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_a2fe9f4d7ce0df618870d8041527b226_a3_c3_pc",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2024-10-04",
+        "sources": [
+          "qd_94c9c7c3d9d7511fab60bd00ddf76316_a1_c2_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_197348a7a71b4af1ea8d0789d7761fdc_ch2_sec3_a20_c10_pa",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2017-09-15",
+        "sources": [
+          "nd_a59a6539beb74d363dfd97135b568b65_ch4_a52_c2_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_0c1a8770fb5444f88e610c3a6ecc5cca_ch3_a12_c1_pa",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2026-07-05",
+        "sources": [
+          "nd_ac9deb1a7b8ffe7f79a3092bffa70664_a4_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_a1a6438fef7797092e876a333e8a12ef_qdinh_ch1_a1_c2_pa",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2018-09-01",
+        "sources": [
+          "qd_89ca93876dfb8bdd1647bbcede149a8a_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_55d333446bcd3f9fdfbefd84c0601526_ch2_a13_c3_pa",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2022-01-06",
+        "sources": [
+          "nd_40cf0b27d6ca63d3ffdcc6c6274e74d8_a4_c9_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_170c7cf034762f27dad9c5a80532792d_qdinh_a26_c2",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2023-06-08",
+        "sources": [
+          "nd_9cd537237069f9437cadf7cef0341329_a2_c1"
+        ]
+      },
+      "current": {
+        "expire_date": "2023-06-08",
+        "sources": [
+          "nd_9cd537237069f9437cadf7cef0341329_a2_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_758acd4912310651f3ee2a8a0a4941c7_a1_c1",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2017-10-15",
+        "sources": [
+          "qd_1a118e9e271d5b3774191fdc54b7895e_a2_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_251b4e1f691db3871e5a5c2d26eee451_ch5_a36_c3",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2018-10-10",
+        "sources": [
+          "nd_292f8c55e515834d6956ba92983c2e2c_a1_c11_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_39c7d85a0d177dc43f7fc698df87ed30_a1_c2_pc",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2021-08-01",
+        "sources": [
+          "tt_6094ccf109cc41ba2c6c35144cf50025_ch5_a18_c3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_0ddd59b870c00c5759f85ddc50bbf131_ch2_sec5_a23_c3_pp",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2022-01-01",
+        "sources": [
+          "nd_08c947f24c312baa835f824e44e6aa0c_a2_c10_pb"
+        ]
+      },
+      "current": {
+        "expire_date": "2026-03-01",
+        "sources": [
+          "nd_c68e963b1ef21fc15d03db4b278d8c50_ch4_a25_c3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_8c59519aa5a5bfa335f209efbd5f1a57_ch3_sec2_a18_c3_pb",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2023-04-14",
+        "sources": [
+          "tt_3e63825c5817e5c6dc80289ae7986c2c_a1_c3"
+        ]
+      },
+      "current": {
+        "expire_date": "2015-01-01",
+        "sources": [
+          "tt_d11efe9c208a8337330e823ec3f3a7b2_a1_c12_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_41c9e45fa8d35b9f806088f9a7d2bbc2_a9_c2",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2026-07-01",
+        "sources": [
+          "tt_808fbbfb599e0902e3a967715f42fd12_a5"
+        ]
+      },
+      "current": {
+        "expire_date": "2025-12-31",
+        "sources": [
+          "tt_fa8eb5305b9dae819367b2a7e9ad4e9c_ch5_a15_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_2a103581419e2bae1f7221d6255f7721_a3_c2_pa",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2020-04-15",
+        "sources": [
+          "qd_5e29ddf9ea4957fe36643dedea251851_a1_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_7f2a1700caa4d04966613a2e5238c4bd_ch2_sec1_a9_c3",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2026-02-10",
+        "sources": [
+          "tt_24a5e3001e7f3146feeff3e776fa4b84_a4_c3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_74ab3095428cc5de6c1b7471c45e4b80_ch3_a12_c7",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2018-07-01",
+        "sources": [
+          "tt_68b7f796fb12303b00bdf1717feae4c7_a1_c5_pb"
+        ]
+      },
+      "current": {
+        "expire_date": "2018-07-01",
+        "sources": [
+          "tt_68b7f796fb12303b00bdf1717feae4c7_a1_c5_pb"
+        ]
+      }
+    },
+    {
+      "chunk_id": "bl_f3efed69b93c2f1eecacd0ea0b5fee5f_part7_chxxxiv_a487_c3",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2025-07-01",
+        "sources": [
+          "luat_848d1150585a48cdf77618894701c5c4_a1_c5_pb_16"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_3d39d3cc87c79a0850f96ebbb35cf43d_a1_c1_pdd",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2020-11-15",
+        "sources": [
+          "qd_1f3f0f267a13600aff2d145817884858_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_520aa8d9b73db48d43c613c2685f4f7d_a3_c1",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2025-04-21",
+        "sources": [
+          "qd_6d0cb939df0b75f7c46642db9a19495b_a1_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_60759431347ea66dea8842ea41abe851_a1_c9",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2020-10-09",
+        "sources": [
+          "nd_3d4b8e5e0012665e1767ced07dddfba1_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_29d5b811f4c2a21db2eec5a503a1332e_a1_c2_pd",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2025-09-29",
+        "sources": [
+          "nq_0a0d07c2bc2aeaa7047e3e9e164c5e0e_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "bl_312895f82baae4caa99be7356b6196d2_partthu_hai_ch21_sec1_a281_c1_pe",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2018-01-01",
+        "sources": [
+          "luat_fd59633f341a2066cf05ed95803712f0_a1_c5_pc_100"
+        ]
+      },
+      "current": {
+        "expire_date": "2018-01-01",
+        "sources": [
+          "luat_fd59633f341a2066cf05ed95803712f0_a1_c5_pc_100"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_0f3f04ff70e81849710c298e5a19f98d_a4_c3",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2019-10-15",
+        "sources": [
+          "qd_bbde6d246c0b8879a546605b69ba8dff_a1_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_460abe7927e6eb9f86bd84307500f99e_a1_c1",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2017-01-30",
+        "sources": [
+          "qd_550490070c57fc656e376b3ebcd32bef_a1",
+          "qd_1f8e47cb2b60e34c4d8b0ec38bbb2899_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_3899d46460bc4e32690c8c6e4dd69032_a3_c2",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2023-01-01",
+        "sources": [
+          "nq_6977e2b8a755cfe707efe4168a8edc2c_a1_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_532c521981421c398fbc02908de4f1b9_qdinh_ch2_a7_c2",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2021-05-31",
+        "sources": [
+          "qd_230e9ae96cbff2ea2187c50432eed2b0_a1_c1"
+        ]
+      },
+      "current": {
+        "expire_date": "2021-05-31",
+        "sources": [
+          "qd_230e9ae96cbff2ea2187c50432eed2b0_a1_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_60c9027bdf5d5dff39473f26c7541e4b_qdinh_ch2_a14_c3_pd",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2022-07-15",
+        "sources": [
+          "qd_743018a76fc069e3813dc58bc76424fd_a1_c4_pc_1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_a065e54661c2be8476ea7565d6b2c921_qdinh_ch1_a1_c1",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2016-04-10",
+        "sources": [
+          "qd_91351c0b5699799c16e169fa3062ed25_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_7d4fa86fc267dba90c92041ab2c59ad9_a1_c5_pdd",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2022-12-09",
+        "sources": [
+          "nq_2747b68a0824f7cf09982ec91937e79d_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_98c1982ce67b6b89a0b4a24731925185_qdinh_ch1_a2_c15_pb",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2021-05-04",
+        "sources": [
+          "qd_3e32c6d403390c32be54302446dfec46_a1_c4_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_12d3bb25ee0702e52bc1eb722390d3ad_a1_c1_pa",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2025-04-04",
+        "sources": [
+          "qd_6fbe9fad405e501c465794c7e6aa83f1_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_233c2ec4b0b0c60a48ea8e89f4c2e50a_qdinh_a5_c6.1_pc",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2023-04-27",
+        "sources": [
+          "nq_a57f379f2ec67fc0bfd05464509e427e_a1_c2",
+          "nq_a57f379f2ec67fc0bfd05464509e427e_a2",
+          "nq_a57f379f2ec67fc0bfd05464509e427e_a3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_b3dd00739598d7858b26a8e1b9d3ecc1_ch2_sec3_a12_c2_ph",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2020-10-09",
+        "sources": [
+          "nd_3d4b8e5e0012665e1767ced07dddfba1_a1"
+        ]
+      },
+      "current": {
+        "expire_date": "2018-05-01",
+        "sources": [
+          "nd_60759431347ea66dea8842ea41abe851_a1_c5_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_384e04c4a86ab393c34be20481c4eef0_a1_c1.1",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2018-01-01",
+        "sources": [
+          "nq_938490247edef5932daac497f602d60f_a1_c1",
+          "nq_938490247edef5932daac497f602d60f_a1_c2",
+          "nq_938490247edef5932daac497f602d60f_a1_c3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_35d9f531b9465c001b3efc160635577d_a1_c2",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2016-08-30",
+        "sources": [
+          "tt_27aeab4661cd64907ecfd165fbe55c08_a2_c1",
+          "tt_27aeab4661cd64907ecfd165fbe55c08_a2_c2"
+        ]
+      },
+      "current": {
+        "expire_date": "2020-02-09",
+        "sources": [
+          "tt_113c9a564424de9c2902e7c0d4a1b8f6_a2_c16"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_10088c43555fc164e87771ae37e35c2f_qdinh_ch6_a24_c2_pa",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2015-11-06",
+        "sources": [
+          "qd_2235b5238c64f420bb2ed1c856314a36_a2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_a96b01492566c5d4d0ec08c2990e2962_a1_c1_pb",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2021-03-25",
+        "sources": [
+          "nq_7df49ce634eae5f7ad1e9041aec06295_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_291cb26896119c0d673e7465c70e4b20_qdinh_ch2_sec2_a11_c2_pb",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2014-05-19",
+        "sources": [
+          "qd_6382fd84e72dc5601dc5c269b9354dfc_a1_c5_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "luat_408ac80ca1031f6fc172e96bd600ef28_ch2_a8_c1_pa",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "1993-09-01",
+        "sources": [
+          "luat_793492112720fe5863717413aed9ca5c_a1"
+        ]
+      },
+      "current": {
+        "expire_date": "1996-01-01",
+        "sources": [
+          "luat_5785b54305300dbdfb84fd96719da943_a1_c2_1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_159b877f590c5f24d0f8b111b2874d29_ch3_sec1_a10_c2",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2024-02-16",
+        "sources": [
+          "tt_55ee896bd9082b944c36d045d18c4552_a1_c2",
+          "tt_55ee896bd9082b944c36d045d18c4552_a2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_3421d55d0f9f07ae8ce9f80c5badd3fe_a1_c7_pa_1",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2020-01-01",
+        "sources": [
+          "qd_98ff8d034a7280f6b9937ef807414f83_a1_c3_pb"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_29dbbdcc44094b7764c2358b2c6816a2_a2_c1",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2025-01-09",
+        "sources": [
+          "nq_2816d6ebfe86d06f1ae9d948b9e176c8_a3_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_0ab83667417decbfa439bb74dd7c4fbf_ch7_a76_c1_pb",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2021-03-26",
+        "sources": [
+          "nd_3d2676d2440e8419188f2f119aeb8046_a1_c2_pdd"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_1497c1f0aab3530b46576a5367be9020_ch3_sec6_a56_c1_pdd",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2026-08-01",
+        "sources": [
+          "nd_0a1d8165a017b74544bdc2f265ccf5a3_a26_c8"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_0901b0d69ee7da1af86e1459ca507197_ch1_a2_c2_pd",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2015-10-01",
+        "sources": [
+          "nd_5cbbed065eecb04898abbb1e9ec0fa72_a1_c1"
+        ]
+      },
+      "current": {
+        "expire_date": "2015-10-01",
+        "sources": [
+          "nd_5cbbed065eecb04898abbb1e9ec0fa72_a1_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_c865fc8e102f604fdf98e70743cbaf92_a1_c1",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2024-01-15",
+        "sources": [
+          "qd_91e653fd2474547c6fd9d41a3b0264d8_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_6389954faff05d520b72aaff16476dc6_qdinh_ch2_a5",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2020-09-18",
+        "sources": [
+          "qd_2a65cdbcd724c541e16e5f68237a3fc0_a1_c3"
+        ]
+      },
+      "current": {
+        "expire_date": "2020-09-18",
+        "sources": [
+          "qd_2a65cdbcd724c541e16e5f68237a3fc0_a1_c3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_fc8a80c0b6a57db1141fd074e5eab3de_ch3_sec1_a60_c3_pa_1",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2018-06-05",
+        "sources": [
+          "tt_1fa2ab04641df8d0e3d89d6f32f8635c_a52đ_c6_pc_5"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_2e7ca381bc3a385f9f037480bcffe7f2_qdinh_ch1_a5_c3_pa",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2025-12-09",
+        "sources": [
+          "tt_7a8d05450ddb67f477ac0f230ba241ce_a5"
+        ]
+      }
+    },
+    {
+      "chunk_id": "luat_72f0fe56bd23120dc51fa76cdb083762_ch5_sec2_a79_c1_pb",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2026-01-01",
+        "sources": [
+          "luat_97acaa02913d59f5fc36038b884bbb16_a14_c20_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_fc8a80c0b6a57db1141fd074e5eab3de_ch3_sec5_a79_c3_pd",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2018-06-05",
+        "sources": [
+          "tt_1fa2ab04641df8d0e3d89d6f32f8635c_a52đ_c2_pb_2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_2892674781b90f378df58c76bf4d8672_ch2_a7_c2",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2026-03-15",
+        "sources": [
+          "nd_e4d24637e38c3f7fc477d3dd515ac793_a4_c4"
+        ]
+      },
+      "current": {
+        "expire_date": "2026-07-01",
+        "sources": [
+          "nd_e4d24637e38c3f7fc477d3dd515ac793_a4_c4"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_5c941f3ae38ba25e878eece013b311e6_ch5_a30_c2_pdd",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2026-07-01",
+        "sources": [
+          "tt_85d779b27693eb741c74d44f32d8e6a2_a12_c4_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_6711589b7c6e887c3dd9feaa606e3af3_a1_c3_pdd",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2024-11-11",
+        "sources": [
+          "nq_8331ea16a7364938c839cba0955948f0_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_8f3743f9c602e083f7d04cf4165f7671_ch2_sec1_a6_c2_pc",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2026-01-26",
+        "sources": [
+          "nd_e34549b32a186c2be4e668fd43a775fc_ch2_a37_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_c189145a3cc1306e8c3a16bb1a6dfaf2_ch4_sec2_a65_c4_pb",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2018-09-15",
+        "sources": [
+          "nd_3d70af301e14f49cd2ec94fd623eab0d_a1_c4_pc_8"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_571f57757b20d1df774b1c89cdc1a5b7_ch3_a26_c3",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2026-08-05",
+        "sources": [
+          "nd_6ebfc2a8ecd2202767a18f4f824d1b87_a10_c2",
+          "nd_6ebfc2a8ecd2202767a18f4f824d1b87_a15_c11"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_137655393c561f43bfed6b151f1204ff_ch2_sec3_a22_c10",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2011-02-01",
+        "sources": [
+          "nd_9e734c055ab85ffaa465b00e21eb4e69_a1_c11_pd"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_95cd387983e9d62131548408f1e384f6_ch4_sec3_a30_c1_pdd",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2019-05-17",
+        "sources": [
+          "nd_a261de87a8c28a4c34ad40c4ba9dc489_a1_c9_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_787ee2af0eb30797746f5087d7aace0b_ch1_a3_c2_pb",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2026-07-03",
+        "sources": [
+          "tt_d97b525fcff1ea99e1a54f734af30147_a3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_a06749553733e02b40010d31dcdf5ca5_ch2_a12_c3",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2014-11-15",
+        "sources": [
+          "tt_163db5969c086bce3cf089903180074b_ch4_a16_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_8055119d7567845a64e38c6550c4c558_a2_c13_pb",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2018-05-15",
+        "sources": [
+          "qd_771afae2f7bf1e588cc88b3c2ef1fad1_a1_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_7f6304a0c399f926936389af4cde880b_a2_c11_pe",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2018-12-10",
+        "sources": [
+          "qd_9ab4207f23386081ed46c86d8309b486_a2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_889b4fabea68e99e4e341348ce725a28_ch1_a1_c2_pb",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2019-12-30",
+        "sources": [
+          "qd_8decd31bee46b08f6ebaf12c6ffd0c75_a1_c1"
+        ]
+      },
+      "current": {
+        "expire_date": "2019-12-30",
+        "sources": [
+          "qd_8decd31bee46b08f6ebaf12c6ffd0c75_a1_c3_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_76d92943ebfb314b3044d75ad4247c04_ch4_sec2_a64_c4_pb",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2012-06-20",
+        "sources": [
+          "nd_a608302bf529ada53a45ce9d31be584a_a1_c24"
+        ]
+      },
+      "current": {
+        "expire_date": "2012-06-20",
+        "sources": [
+          "nd_a608302bf529ada53a45ce9d31be584a_a1_c24"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_227317a78053926424830fa0f9c504e9_a1_c2_pa",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2018-12-16",
+        "sources": [
+          "nq_a87946f5edd300178430fb37ad0bc9fa_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_5e5739b99c3289d8233f4718e882e490_ch3_a17_c2_pk",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2025-10-25",
+        "sources": [
+          "tt_13d35fd9ae369b87154b8d88fed76ad1_a8"
+        ]
+      },
+      "current": {
+        "expire_date": "2026-05-19",
+        "sources": [
+          "tt_3ec74c47a9f5d94bf42013e70b2bcd76_ch5_a20_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_20ac509686c12062d35d6761213d7b7a_ch3_sec1_a25_c4_pb",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2018-11-12",
+        "sources": [
+          "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch5_a11_c7"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_9a69af2835d3fb82bbb5f1796ef14156_ch2_a12_c2_pd",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2026-04-03",
+        "sources": [
+          "nd_6f327aa4a05fb752fddc74ec23b7e6cf_a12"
+        ]
+      }
+    },
+    {
+      "chunk_id": "luat_6e966ed7859e6c90dac3e350853e8a8b_partthu_ba_ch5_a118_c3",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2025-07-01",
+        "sources": [
+          "luat_8edf8f9e58fb9b842696d84192ac81cf_a1_c28_ph",
+          "luat_8edf8f9e58fb9b842696d84192ac81cf_a1_c28_po"
+        ]
+      },
+      "current": {
+        "expire_date": "2026-07-01",
+        "sources": [
+          "luat_0305a84c1b7de12cce23d610eb82d4a4_ch8_a54_c10"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_ffb445e3c0144da6b72685110f569e7c_ch4_a18_c2_pa_5",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2019-10-15",
+        "sources": [
+          "tt_4bd710cbf458bc65d13ec648df29bb20_a2_c17"
+        ]
+      },
+      "current": {
+        "expire_date": "2019-10-15",
+        "sources": [
+          "tt_4bd710cbf458bc65d13ec648df29bb20_a2_c17"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_98c1982ce67b6b89a0b4a24731925185_qdinh_ch2_a4_c1_pc",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2021-05-04",
+        "sources": [
+          "qd_3e32c6d403390c32be54302446dfec46_a1_c12_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_4e2cea03ff083f30f78da7871ce8401c_qdinh_ch2_sec1_a11_c1",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2018-11-01",
+        "sources": [
+          "qd_0f591f919c70ea331db8488a0b3fc103_a1_c2"
+        ]
+      },
+      "current": {
+        "expire_date": "2018-11-01",
+        "sources": [
+          "qd_0f591f919c70ea331db8488a0b3fc103_a1_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_77f3fe8ccf8edbe48d16b1a39c0f4919_qdinh_ch4_sec2_a77_c3_pb",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2018-11-12",
+        "sources": [
+          "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch2_a5_c2_pb_15"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_654531061959428911128ca1d5be2ae7_ch2_sec2_a12_c1_pb",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2011-10-15",
+        "sources": [
+          "nd_9351cce4a357f4cbbca9dea5bfaa2503_a1_c11"
+        ]
+      },
+      "current": {
+        "expire_date": "2011-10-15",
+        "sources": [
+          "nd_9351cce4a357f4cbbca9dea5bfaa2503_a1_c11"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_88a3d691575c16bc554793f8bb429480_qdinh_ch3_sec3_a31_c4",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2018-12-31",
+        "sources": [
+          "qd_3c960f28f0cf453b0e8b6115eafe52c7_a1_c12"
+        ]
+      },
+      "current": {
+        "expire_date": "2018-12-31",
+        "sources": [
+          "qd_3c960f28f0cf453b0e8b6115eafe52c7_a1_c12"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_42d1278a612ade21f98bc7ed7067308b_ch2_a8_c1",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2016-07-01",
+        "sources": [
+          "tt_18a17b41f7f7228776436b28b4917128_a2_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_384143cb602459ed22b420833c0e6442_qdinh_ch3_a8_c2_pa",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2022-01-26",
+        "sources": [
+          "qd_6173c1e80a7e20261f8f3dde83131915_a1_c5"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_96c22f5c1915ea7e036028da170176e2_a1_c5_6",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2025-11-11",
+        "sources": [
+          "tt_2b402493cbf8625984759fb14c35de8a_a1"
+        ]
+      },
+      "current": {
+        "expire_date": "2021-10-14",
+        "sources": [
+          "tt_5635e6ddb0a3f6188f34dd6f574023b5_a2_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_4c02c39420a9bc5ecdd6a97cb4855343_qdinh_ch2_a10_c5",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2019-06-27",
+        "sources": [
+          "qd_64016b4018446657970dcf9e037966b7_a1_c3_pd"
+        ]
+      }
+    },
+    {
+      "chunk_id": "luat_6e966ed7859e6c90dac3e350853e8a8b_partthu_hai_ch2_a46_c1_pd_1",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2025-07-01",
+        "sources": [
+          "luat_8edf8f9e58fb9b842696d84192ac81cf_a1_c30"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_531a337413fd4128908e4ef87f086970_a2_c7_pc",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2018-06-10",
+        "sources": [
+          "qd_1e3e989599f600dbc04ab22d9f46fab2_a1",
+          "qd_1e3e989599f600dbc04ab22d9f46fab2_a2",
+          "qd_1e3e989599f600dbc04ab22d9f46fab2_a3",
+          "qd_1e3e989599f600dbc04ab22d9f46fab2_a4"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_c189145a3cc1306e8c3a16bb1a6dfaf2_ch4_sec1_a53_c1_pb",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2018-09-15",
+        "sources": [
+          "nd_3d70af301e14f49cd2ec94fd623eab0d_a1_c3_pc_7"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_8c59519aa5a5bfa335f209efbd5f1a57_ch2_sec1_a7_c10_pa_5",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2018-10-15",
+        "sources": [
+          "tt_2de5714dc64c8d62a48b1b3bdb282fb1_a1_c1",
+          "tt_2de5714dc64c8d62a48b1b3bdb282fb1_a1_c2",
+          "tt_2de5714dc64c8d62a48b1b3bdb282fb1_a2_c1",
+          "tt_2de5714dc64c8d62a48b1b3bdb282fb1_a2_c2"
+        ]
+      },
+      "current": {
+        "expire_date": "2023-04-14",
+        "sources": [
+          "tt_3e63825c5817e5c6dc80289ae7986c2c_a1_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch4_a9_c3",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2024-11-30",
+        "sources": [
+          "nd_90ec05f157b32696d2859c3bbb69732e_a3_c2_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_3528a02199ea7196b5860a5046826cc2_qdinh_ch5_a20_c1_pc",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2020-11-09",
+        "sources": [
+          "qd_044e3782bec3d6d5ec7f193425194d5a_a3_c3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_32ebfe6b5448161ba66762a96bf38487_qdinh_ch2_a4_c2_pc",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2008-12-09",
+        "sources": [
+          "qd_828915c11f5c7ce50563daaa4ab1e00d_a1_c1"
+        ]
+      },
+      "current": {
+        "expire_date": "2008-12-09",
+        "sources": [
+          "qd_828915c11f5c7ce50563daaa4ab1e00d_a1_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_a06749553733e02b40010d31dcdf5ca5_ch2_a23_c2_pc",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2014-11-15",
+        "sources": [
+          "tt_163db5969c086bce3cf089903180074b_ch4_a20_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_8f978fa3caac1b54a1d08cfcc1929cdf_qdinh_ch2_sec2_a8_c1",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2011-10-08",
+        "sources": [
+          "qd_10dddcf2dea143f842cefc98b6561173_a1_c1_1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_0ddd59b870c00c5759f85ddc50bbf131_ch2_sec4_a21_c4_pb",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2022-01-01",
+        "sources": [
+          "nd_08c947f24c312baa835f824e44e6aa0c_a2_c11"
+        ]
+      },
+      "current": {
+        "expire_date": "2022-01-01",
+        "sources": [
+          "nd_08c947f24c312baa835f824e44e6aa0c_a2_c11"
+        ]
+      }
+    },
+    {
+      "chunk_id": "bl_312895f82baae4caa99be7356b6196d2_partthu_hai_ch21_sec3_a309_c2_pa",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2018-01-01",
+        "sources": [
+          "luat_fd59633f341a2066cf05ed95803712f0_a1_c5_pc_136"
+        ]
+      },
+      "current": {
+        "expire_date": "2018-01-01",
+        "sources": [
+          "luat_fd59633f341a2066cf05ed95803712f0_a1_c5_pc_136"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch7_a14_c1_pn",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2024-11-30",
+        "sources": [
+          "nd_90ec05f157b32696d2859c3bbb69732e_a3_c1_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_639e026f871c0e32ced15861000943f8_a1_c1",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2016-11-01",
+        "sources": [
+          "nq_51443c19a6e3dca98ad716cce067635b_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "luat_6e966ed7859e6c90dac3e350853e8a8b_partthu_hai_ch2_a40_c1_pc",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2025-07-01",
+        "sources": [
+          "luat_8edf8f9e58fb9b842696d84192ac81cf_a1_c30"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_9ee01b954afcdd8104a4c669dfb528ac_qdinh_ch1_a5_c2",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2021-09-01",
+        "sources": [
+          "qd_61a94e23404ee12e4bc28ae76fa44ed7_a1_c3_1"
+        ]
+      },
+      "current": {
+        "expire_date": "2021-09-01",
+        "sources": [
+          "qd_61a94e23404ee12e4bc28ae76fa44ed7_a1_c3_1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "luat_9ef8bef6bd0d45310404e33fd21c39f4_ch2_a13_c2_pdd",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2019-01-01",
+        "sources": [
+          "luat_84af5cd584983cb07fe3a4cd95cad253_a14_c4_2"
+        ]
+      },
+      "current": {
+        "expire_date": "2019-01-01",
+        "sources": [
+          "luat_84af5cd584983cb07fe3a4cd95cad253_a14_c4_2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_131face93debb19d97d6193b4550ab4b_a1_c4",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2019-12-05",
+        "sources": [
+          "qd_93a321bcd964d86b8b98912102769806_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_3ae5ad49ae3dabb8c3f96f7a583b1874_ch1_a3_c2",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2016-07-01",
+        "sources": [
+          "tt_9686c98b4a19ec327cb158448e059490_a1_c1"
+        ]
+      },
+      "current": {
+        "expire_date": "2020-01-07",
+        "sources": [
+          "tt_744a5777a7d6555b9915b30c8aa71110_a1_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_9541cd60576ff3b11cd9758b1b5057b8_qdinh_ch1_a1",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2024-12-26",
+        "sources": [
+          "qd_1a98cc33da92f0591f520cee02d05426_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_c189145a3cc1306e8c3a16bb1a6dfaf2_ch4_sec1_a45_c2_pc",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2018-09-15",
+        "sources": [
+          "nd_3d70af301e14f49cd2ec94fd623eab0d_a1_c6_pc_2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_2f104e2115584a937a2e6c28dd2f31f6_ch2_a6_c3_pdd",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2025-12-12",
+        "sources": [
+          "nq_fa013368709ade04edaef0dd03347f80_a1_c9"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_09cb3f1742957700a62de193fae09484_qdinh_ch1_a4_pb",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2024-02-20",
+        "sources": [
+          "qd_7c1dbefc1d4d397ba11405374a62fb25_a1_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_861131486e23284fe4639b8d95be71c5_a1_c5",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2025-04-14",
+        "sources": [
+          "qd_54480b1fba1ff6eb1899f8376fa48d92_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_a1848e1339b163f72719e2cacbb598f1_ch4_a48_c2",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2007-11-25",
+        "sources": [
+          "nd_0557c60ea97b512504b2a047e557fa16_a1_c1",
+          "nd_0557c60ea97b512504b2a047e557fa16_a1_c2",
+          "nd_0557c60ea97b512504b2a047e557fa16_a3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_23cc8e3a1a31f8135ba910385f1469b7_a1_c10_pi",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2020-01-01",
+        "sources": [
+          "qd_99495612e7024c6ab759fd778607b669_a2_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_2e5fc898635a922c5836a4d627a4c6e7_ch2_sec11_a84_c2_pb",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2016-01-05",
+        "sources": [
+          "nd_0fa22458f7b05ecdcdd1dc24e0ccac44_a1_c8_pb_20"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_690d2d4acf76c3e08787ab2d36a1cdef_a3_c21",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2011-10-15",
+        "sources": [
+          "qd_843e91d54cbc81beaea713346cf9bbf7_a1_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_4477bf231dec8a544fc5267499ee18a5_ch2_a8_c5",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2013-03-31",
+        "sources": [
+          "nd_0544fec82f6ff4c992c869f74888cb5f_a1_c2"
+        ]
+      },
+      "current": {
+        "expire_date": "2012-04-01",
+        "sources": [
+          "nd_49f937b67b099f14011b93a6c18b05d9_a2_pc"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_0ccbb024c15d4c1b32521e9ecd4b1588_qdinh_ch2_a8_c2",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2008-11-10",
+        "sources": [
+          "qd_22c5e702d6a6c2254f811cb379272b99_a1_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_3c5939eef45c440ae7f83af67dc1a711_a9_c2",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2022-05-19",
+        "sources": [
+          "qd_6f576e3cb68bb2d35c46bebebf7bfd89_a1_c3"
+        ]
+      },
+      "current": {
+        "expire_date": "2022-05-19",
+        "sources": [
+          "qd_6f576e3cb68bb2d35c46bebebf7bfd89_a1_c3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "ttlt_1a05e41a752f99bd4cacdb8899de7259_a7_c3_pa",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2025-09-26",
+        "sources": [
+          "tt_0f23509de52a85c0149c23e086df38fa_a5_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "luat_54a49f8c05d8a1e21fa8e97e2e4cbb77_ch3_a6_c5",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "1999-09-01",
+        "sources": [
+          "luat_3c5cf226e2dacdbc73a3877bf4e95e94_a1_c3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_3fc89c577937481fd67f522ee19e40f4_ch4_a29_c4",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2008-12-31",
+        "sources": [
+          "nd_a7dfa058656c84259b01cc4bdeb8140a_a1_c13"
+        ]
+      },
+      "current": {
+        "expire_date": "2008-12-31",
+        "sources": [
+          "nd_a7dfa058656c84259b01cc4bdeb8140a_a1_c13"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_a4fa1eee70b5a979fbb507bc93fcdfe5_ch2_a41_c10",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2012-01-20",
+        "sources": [
+          "nd_75c8d28da7ef5e7ba84260ff3dc953fd_a1_c10_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_55c5235e80ff3e349d4b3480a258a85a_ch2_a7_c5",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2023-04-27",
+        "sources": [
+          "tt_3e643dcbfa05ce8cdd9482de72c9a788_a1_c4"
+        ]
+      },
+      "current": {
+        "expire_date": "2021-01-01",
+        "sources": [
+          "tt_833f8dfdf265ecaae0435325400c57fa_a1_c8_pb"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_243ff71fe27158895c7afafb6454994f_qdinh_ch1_a1",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2024-08-12",
+        "sources": [
+          "qd_a529a89e2495d623135abd73cd3af1f0_a1"
+        ]
+      },
+      "current": {
+        "expire_date": "2017-09-10",
+        "sources": [
+          "qd_a8b906a92739e2383e1006c533180689_a1_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "bl_312895f82baae4caa99be7356b6196d2_partthu_hai_ch18_sec1_a192_c5_pd",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2018-01-01",
+        "sources": [
+          "luat_fd59633f341a2066cf05ed95803712f0_a1_c42_pa"
+        ]
+      },
+      "current": {
+        "expire_date": "2025-07-01",
+        "sources": [
+          "luat_17791040be3cce33ec965cc6a9d449ec_a1_c8_pb_1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "bl_312895f82baae4caa99be7356b6196d2_partthu_hai_ch21_sec1_a279_c4_pd",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2018-01-01",
+        "sources": [
+          "luat_fd59633f341a2066cf05ed95803712f0_a1_c5_pc_94"
+        ]
+      }
+    },
+    {
+      "chunk_id": "bl_312895f82baae4caa99be7356b6196d2_partthu_hai_ch18_sec1_a191_c1_pa",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2018-01-01",
+        "sources": [
+          "luat_fd59633f341a2066cf05ed95803712f0_a1_c41_pa"
+        ]
+      },
+      "current": {
+        "expire_date": "2018-01-01",
+        "sources": [
+          "luat_fd59633f341a2066cf05ed95803712f0_a1_c41_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "bl_312895f82baae4caa99be7356b6196d2_partthu_hai_ch19_a246_c2_pb",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2025-07-01",
+        "sources": [
+          "luat_17791040be3cce33ec965cc6a9d449ec_a242_c5_pdd_3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_84f2a1068ac9d8832d9ff8d2aca41664_sec2_a6_c3",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2026-01-01",
+        "sources": [
+          "tt_8b45f6a22723a8d3ee572b9d32ae837e_ch3_a6"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_7fa3fd1134ce1263997331b26ce1d817_ch3_a15_c1_pc",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2021-05-15",
+        "sources": [
+          "nd_a144cc06328e3792353b368df4096076_a1_c10"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_12395a4d7931d2e63cbb4d8c8acce057_qdinh_ch6_a36_c1_pdd",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2012-03-02",
+        "sources": [
+          "qd_46e27773523f563f0558859f7ba181c6_a1_c2_pb_5"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_24e7005ac5204402b4d95c73a80badaa_a1_c1_pdd",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2025-07-21",
+        "sources": [
+          "nq_a639425732a3396aac3993b4b4288112_a1_c3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_2f104e2115584a937a2e6c28dd2f31f6_ch3_a9_c1_pb",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2025-12-12",
+        "sources": [
+          "nq_fa013368709ade04edaef0dd03347f80_a1_c2"
+        ]
+      },
+      "current": {
+        "expire_date": "2025-12-12",
+        "sources": [
+          "nq_fa013368709ade04edaef0dd03347f80_a1_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_4b99a2ff82082744bd6877c7c0e2e3e9_qdinh_ch3_a6_c3_pd",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2022-12-30",
+        "sources": [
+          "qd_5524c47b75268754cefcea27b9acfa80_a1_c10"
+        ]
+      },
+      "current": {
+        "expire_date": "2017-12-07",
+        "sources": [
+          "qd_555d2521847187d9d280d83b6e0d80c0_a1_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_532ae56126a3954a1b03bf14dea9efcb_qdinh_ch4_a11_c2_pe",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2018-11-12",
+        "sources": [
+          "nd_9f94f4e12eb7d0e1ee5397598a9b4340_ch7_a15_c3_ph"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_3899d46460bc4e32690c8c6e4dd69032_qdinh_ch2_a6_c4.1_2",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2023-01-01",
+        "sources": [
+          "nq_6977e2b8a755cfe707efe4168a8edc2c_a1_c2"
+        ]
+      },
+      "current": {
+        "expire_date": "2024-10-12",
+        "sources": [
+          "nq_80c1d878369ce278d742657e8fff5dde_a1_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_a01b926f480c3d0290c46c48f252e74b_a1_c2_pc",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2011-09-17",
+        "sources": [
+          "tt_954051531d0daf9a5fe0ae277550c373_ch7_a43_c1_pb"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_83c7fb524eb7a714165c7440d5b441cf_ch1_a5_c1",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2012-10-15",
+        "sources": [
+          "tt_5bb69ab8a1118baaf7f954cb96eb3481_a1_c3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_bfbea273dd87310ca5cce45e6dcdef09_qdinh_ch5_a18_c2_pe",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2025-01-31",
+        "sources": [
+          "tt_91e0ffb36dba020f2dafdcc903d079f2_a1_c26_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_0ae211fae2f91cd2e4f1975655700c6e_qdinh_ch1_a1_c4",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2018-01-01",
+        "sources": [
+          "qd_5ad87f125ee54a098266b63e164687c9_a1_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_8bded07ec9562f2280c4b330aa34d8da_ch3_sec3_a20_c2_pb",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2025-01-25",
+        "sources": [
+          "tt_af94f8796db2f948b1856144a67e8b0d_a10_c2_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_8bded07ec9562f2280c4b330aa34d8da_ch6_a41_c2",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2025-01-25",
+        "sources": [
+          "tt_af94f8796db2f948b1856144a67e8b0d_a21_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_edc996380afd9e40aa6d61d9066ec4f4_ch2_sec2_a21_c5_pa",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2022-01-01",
+        "sources": [
+          "nd_c6539f2be6c2958cc062f4af5fd8cb97_a2_c7_pb_8",
+          "nd_c6539f2be6c2958cc062f4af5fd8cb97_a2_c7_pg"
+        ]
+      },
+      "current": {
+        "expire_date": "2022-01-01",
+        "sources": [
+          "nd_c6539f2be6c2958cc062f4af5fd8cb97_a2_c7_pg"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_078e08ee03229acc668be88185deb127_a1_pa",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2026-06-15",
+        "sources": [
+          "qd_44db0c99db0abb4f9ca7a8f295137e34_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_4ff99b043d681ce01b0e52edd1ea461b_a1_c2_1",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2025-12-22",
+        "sources": [
+          "qd_7948befb6957fd22377c499c3199e1b7_a1_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_860f926eae8fccd49e5e0eb81997912f_a1_c7_pb_23",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2025-11-29",
+        "sources": [
+          "nd_9a34c1fcf80109217d9581e90b641f00_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_35d9f531b9465c001b3efc160635577d_a1_c35",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2016-08-30",
+        "sources": [
+          "tt_27aeab4661cd64907ecfd165fbe55c08_a2_c1",
+          "tt_27aeab4661cd64907ecfd165fbe55c08_a2_c2"
+        ]
+      },
+      "current": {
+        "expire_date": "2020-02-09",
+        "sources": [
+          "tt_113c9a564424de9c2902e7c0d4a1b8f6_a2_c16"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_60fbfb2620527d7debf13a13e1e803a6_qdinh_ch2_a6_c3_pc",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2021-11-10",
+        "sources": [
+          "qd_7584e0f6986b0398537bba23269d3396_a1_c10_pb"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_5e5739b99c3289d8233f4718e882e490_ch3_a17_c2_pd",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2025-10-25",
+        "sources": [
+          "tt_13d35fd9ae369b87154b8d88fed76ad1_a8"
+        ]
+      },
+      "current": {
+        "expire_date": "2026-05-19",
+        "sources": [
+          "tt_3ec74c47a9f5d94bf42013e70b2bcd76_ch5_a20_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "bl_312895f82baae4caa99be7356b6196d2_partthu_hai_chxxvi_a421_c1",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2018-01-01",
+        "sources": [
+          "luat_fd59633f341a2066cf05ed95803712f0_a1_c6_pk"
+        ]
+      },
+      "current": {
+        "expire_date": "2025-07-01",
+        "sources": [
+          "luat_17791040be3cce33ec965cc6a9d449ec_a252_c29"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_67d8674b7615994c1a7d12cbfbd750c6_a4_c12",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2023-12-06",
+        "sources": [
+          "nq_05def30c38c20714c8b2a7a576c0ccbe_a1_c3"
+        ]
+      },
+      "current": {
+        "expire_date": "2023-12-17",
+        "sources": [
+          "nq_6dd247be523b71b72dd1f5d0a658882b_a1_c3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_289033f9416cbde5abbabb62b77cf1dd_ch1_a12_c3",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2026-07-23",
+        "sources": [
+          "nd_1673e1bf86a164ed71dd6d964eba8136_a12"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_4b99a2ff82082744bd6877c7c0e2e3e9_qdinh_a3_c3",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2022-12-30",
+        "sources": [
+          "qd_5524c47b75268754cefcea27b9acfa80_a1_c5"
+        ]
+      },
+      "current": {
+        "expire_date": "2017-12-07",
+        "sources": [
+          "qd_555d2521847187d9d280d83b6e0d80c0_a1_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_0bd9003eb7d539d07aed55410af5b541_a2_c1",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2019-09-08",
+        "sources": [
+          "nq_5e5e4b59ce556ed99d36eb44fbb6554f_a2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_2cb099757872b524c60006e44541b4e0_a1",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2011-10-01",
+        "sources": [
+          "tt_90dab45133161b9650ad0abd5e5ef14d_a1"
+        ]
+      },
+      "current": {
+        "expire_date": "2012-08-25",
+        "sources": [
+          "tt_4bcbd31218e069903c6f2ca89f6fc1d1_a1_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_81503fd3dce0aa72d1eddcdfe3e45139_a3_c26",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2011-08-15",
+        "sources": [
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c1",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c2",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c3",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c4",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c5",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c6",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c7",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c8",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c9",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c10",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c11",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c12",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c13",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c14",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c15",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c16",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c17",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c18",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c19",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c20",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c21",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c22",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c23",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c24",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c25",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c26",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c27",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c28",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c29",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c30",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c31",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c32",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c33",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c34",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c35",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c36",
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c37"
+        ]
+      },
+      "current": {
+        "expire_date": "2011-08-15",
+        "sources": [
+          "nd_2c31f27db3d8fc764b074ef8b8865c19_a1_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "luat_ba5f909265bcd617eaa2142e95a69036_a7_c1",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2000-01-01",
+        "sources": [
+          "luat_6a117f47e51a47dc5262fd0c132dfbf3_a1_c2_1"
+        ]
+      },
+      "current": {
+        "expire_date": "2000-01-01",
+        "sources": [
+          "luat_6a117f47e51a47dc5262fd0c132dfbf3_a1_c2_1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_3cb9cc6bd9a521445cbf9db12d0b7df3_a5_c1_pc",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2023-10-02",
+        "sources": [
+          "nq_20dcef04bb8d4b490fccd0f49f736f95_a1_c2_pa"
+        ]
+      },
+      "current": {
+        "expire_date": "2024-06-10",
+        "sources": [
+          "nq_78a2b39829f18e81c7569364063aa0f9_a2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_68de249aa5b8048a655c99eff68d8f8a_qdinh_ch4_a12_c2",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2025-06-27",
+        "sources": [
+          "nq_03d36f577c47576f691f2cfe6ec3b055_a2_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_6ce41d53335dca907b487ab189c79f97_qdinh_ch2_a7_c1",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2019-01-20",
+        "sources": [
+          "qd_538cc276fc25debf9cd94edff222f336_a1_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_6bf944c7399162e051c404ff23f63d7c_qdinh_ch2_a8_c16",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2019-05-25",
+        "sources": [
+          "qd_887aa81fb799c756217ec25e65319370_a1_c3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_5a80c255bd45efc9bd5c834c33cd2738_ch2_a13_c11_pdd",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2024-05-15",
+        "sources": [
+          "nd_8b1c22a601090ecf80ad35eac0390426_a1_c5_pdd"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_237b5fcd1cc284387a6fcba3e5e214d3_a2_c5_pm",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2018-12-10",
+        "sources": [
+          "qd_a70512704c855dc02a11d3af78961f1d_a2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_672e13b4f9ce3f567bc1c68b88465a42_ch3_a19_c1.1",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2020-05-20",
+        "sources": [
+          "tt_5fe018a3332a5b6ecd478a84a7a8d652_a1_c8",
+          "tt_5fe018a3332a5b6ecd478a84a7a8d652_a1_c9"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_d11efe9c208a8337330e823ec3f3a7b2_a1_c12_pa",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2021-08-01",
+        "sources": [
+          "tt_28b28c2182079c3885bce1c5985fd611_a1"
+        ]
+      },
+      "current": {
+        "expire_date": "2023-04-14",
+        "sources": [
+          "tt_3e63825c5817e5c6dc80289ae7986c2c_a1_c3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "luat_8c3bbc1d289af2f39d9b0b15d35448dd_ch13_sec2_a110_c1_pdd",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2025-01-01",
+        "sources": [
+          "luat_0833153d086f18e521a457b35d394266_a5_c19"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_9674fea72df3e6d13af8174c06368f6e_a1",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2020-02-15",
+        "sources": [
+          "qd_579c69acfb2992977c7005214770916f_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_b2da97f306d28fae04f9d0c22afb5f52_a3_c1_pa",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2011-09-17",
+        "sources": [
+          "tt_954051531d0daf9a5fe0ae277550c373_ch7_a43_c1_pc"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_7237d86956901df81ed78647a6ddbdb1_part2_ch2_a14_c3",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2024-06-01",
+        "sources": [
+          "tt_6982650f74956b910e98456d91b54170_a4_c3_pb_2"
+        ]
+      },
+      "current": {
+        "expire_date": "2019-12-01",
+        "sources": [
+          "tt_508bd18d2439794db94214186c186224_a1_c10_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_15307a31ada5ed013854490fcb40e1fb_qdinh_a17_c3_pa",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2026-06-30",
+        "sources": [
+          "tt_ad7ade7d37342c3510973d3c40f213a7_a4_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_61213e6f5f9d4b5531a8b39e78d858d0_ch2_sec1_a4_c2",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2010-09-13",
+        "sources": [
+          "tt_a980632914dba129d217b2e1cb956699_a1_c1"
+        ]
+      },
+      "current": {
+        "expire_date": "2011-07-02",
+        "sources": [
+          "tt_25769415b31e00b55902cfc1c3c89ad8_a1_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_7237d86956901df81ed78647a6ddbdb1_part5_a45",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2019-12-01",
+        "sources": [
+          "tt_508bd18d2439794db94214186c186224_a1_c27"
+        ]
+      },
+      "current": {
+        "expire_date": "2019-12-01",
+        "sources": [
+          "tt_508bd18d2439794db94214186c186224_a1_c27"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_61c06e98eb36efb542c620926cbba26f_qdinh_ch1_a3_c2_pb",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2012-06-28",
+        "sources": [
+          "nq_242117518d1fef142b1603cf167704ff_a1_c1_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_3b5b7b24e7cd845b1140fb4d109391d7_qdinh_a4_c13_pa",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2023-11-23",
+        "sources": [
+          "nq_2b3c99d2b0c395e3c21f11f32496eea9_a2_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_884417826ef4c51fcad0b1bd580430ad_ch2_sec4_a27_c2_pc",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2011-05-08",
+        "sources": [
+          "nd_2cda9af5cdf81524d4e465711bb69c39_qdinh_ch5_a51_c3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_18981adc29908c9397e8d6eff3123971_a3_c1",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2026-06-30",
+        "sources": [
+          "qd_c89d26d40fd1be9490f7fbe7085deea0_ch1_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_08789ee51143cf3c9db4ad1234fad55d_ch3_a39_c3_pc",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2016-02-20",
+        "sources": [
+          "nd_855de6317064746ea1dc6db930d994d9_a1_c4_2"
+        ]
+      },
+      "current": {
+        "expire_date": "2016-02-20",
+        "sources": [
+          "nd_855de6317064746ea1dc6db930d994d9_a1_c4_2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "luat_9eb57e1e4303fb67d2b233fee18b5da0_ch1_a3_c2",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2017-01-01",
+        "sources": [
+          "nq_82d6ea501b67b947899654fad813c80c_a1_c3"
+        ]
+      },
+      "current": {
+        "expire_date": "2017-01-01",
+        "sources": [
+          "nq_82d6ea501b67b947899654fad813c80c_a1_c3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_2a4ac0b0a1e009ef434009a9549dde92_a1_c1_pa_1",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2018-01-01",
+        "sources": [
+          "nq_5aec544dd364c4f124a6e8c152a9849c_a1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "bl_9f428c3b0bb453957bcc5c6e31909efd_partthu_hai_ch13_a192_c1_pb",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2012-01-01",
+        "sources": [
+          "luat_88716d1c4c0301c00b9f904c5a1915f3_a1_c31"
+        ]
+      },
+      "current": {
+        "expire_date": "2012-01-01",
+        "sources": [
+          "luat_88716d1c4c0301c00b9f904c5a1915f3_a1_c31"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_67d8674b7615994c1a7d12cbfbd750c6_a4_c11_pa",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2023-12-06",
+        "sources": [
+          "nq_05def30c38c20714c8b2a7a576c0ccbe_a1_c3"
+        ]
+      },
+      "current": {
+        "expire_date": "2023-12-17",
+        "sources": [
+          "nq_6dd247be523b71b72dd1f5d0a658882b_a1_c3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "luat_408ac80ca1031f6fc172e96bd600ef28_ch2_a8_c1_pe",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "1993-09-01",
+        "sources": [
+          "luat_793492112720fe5863717413aed9ca5c_a1"
+        ]
+      },
+      "current": {
+        "expire_date": "1996-01-01",
+        "sources": [
+          "luat_5785b54305300dbdfb84fd96719da943_a1_c2_1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_2e5fc898635a922c5836a4d627a4c6e7_ch2_sec3_a17_c2_pb",
+      "stratum": "only_previous",
+      "previous": {
+        "expire_date": "2016-01-05",
+        "sources": [
+          "nd_0fa22458f7b05ecdcdd1dc24e0ccac44_a1_c4_pc_1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "tt_96c22f5c1915ea7e036028da170176e2_a1_c6_ph",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2025-11-11",
+        "sources": [
+          "tt_2b402493cbf8625984759fb14c35de8a_a1"
+        ]
+      },
+      "current": {
+        "expire_date": "2021-10-14",
+        "sources": [
+          "tt_5635e6ddb0a3f6188f34dd6f574023b5_a2_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_7fa3fd1134ce1263997331b26ce1d817_ch3_a13_c1_pb",
+      "stratum": "changed_date",
+      "previous": {
+        "expire_date": "2019-03-15",
+        "sources": [
+          "nd_8b4d7be0b27cc28f4ea1158b13a6e101_a5"
+        ]
+      },
+      "current": {
+        "expire_date": "2021-05-15",
+        "sources": [
+          "nd_a144cc06328e3792353b368df4096076_a1_c6"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_71bbb7884da1c127e0bfe250b29097ea_ch6_sec5_a36_c4",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2018-01-15",
+        "sources": [
+          "nd_03278a86b6a5a9a095081e07d948940f_ch8_a18_c10_pa"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nq_3e6848875b414f689b3891fad88ca97a_qdinh_ch2_a3_c4",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2023-07-28",
+        "sources": [
+          "nq_8f7d096feb86357de8f3acfeb0cd8be5_a1_c1"
+        ]
+      },
+      "current": {
+        "expire_date": "2023-07-28",
+        "sources": [
+          "nq_8f7d096feb86357de8f3acfeb0cd8be5_a1_c1"
+        ]
+      }
+    },
+    {
+      "chunk_id": "qd_35431512601c8f5314be89e38172302d_qdinh_a7_c4",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2018-07-01",
+        "sources": [
+          "qd_4a8ec9a872d8bc6f02679a2748edd5ec_a1_c3",
+          "qd_4a8ec9a872d8bc6f02679a2748edd5ec_a1_c4"
+        ]
+      },
+      "current": {
+        "expire_date": "2018-07-01",
+        "sources": [
+          "qd_4a8ec9a872d8bc6f02679a2748edd5ec_a1_c3"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_1597d368285252f0abab5617705a69e4_ch2_a9_c3_pa",
+      "stratum": "only_current",
+      "current": {
+        "expire_date": "2011-11-15",
+        "sources": [
+          "nd_118b43e855caddff09956f536a14f4cc_ch5_a37_c2"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nd_37132f9efc0280a1baac922bf1ecaf68_ch1_a1_c6",
+      "stratum": "same_date",
+      "previous": {
+        "expire_date": "2005-08-07",
+        "sources": [
+          "nd_2d297da01e38fc3f12183b37cbb829c0_a1_c1"
+        ]
+      },
+      "current": {
+        "expire_date": "2005-08-07",
+        "sources": [
+          "nd_2d297da01e38fc3f12183b37cbb829c0_a1_c1"
+        ]
+      }
+    }
+  ]
+}
